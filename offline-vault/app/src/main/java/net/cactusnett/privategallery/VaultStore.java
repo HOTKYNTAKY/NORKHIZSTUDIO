@@ -4,6 +4,8 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
+import android.media.MediaMetadataRetriever;
+import java.io.ByteArrayInputStream;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
 
@@ -42,6 +44,7 @@ final class VaultStore {
     private static final int SALT_SIZE = 16;
     private static final int IV_SIZE = 12;
     private static final long MAX_VIDEO_BYTES = 500L * 1024 * 1024;
+    private static final int THUMBNAIL_BYTES = 500 * 1024;
     private static final int MAX_IMAGE_BYTES = 20 * 1024 * 1024;
     private static final byte[] CHECK = "cactus-private-gallery-v1".getBytes(StandardCharsets.UTF_8);
     private static final byte[] PIN_HEADER = "PIN2".getBytes(StandardCharsets.US_ASCII);
@@ -258,15 +261,53 @@ final class VaultStore {
         File source = mediaFile(sourceAlbum, id);
         File target = mediaFile(targetAlbum, id);
         if (target.exists() || !source.renameTo(target)) throw new IOException("Could not move media");
+        if (id.endsWith(".vid")) {
+            File thumb = thumbnailFile(sourceAlbum, id);
+            if (thumb.exists() && !thumb.renameTo(thumbnailFile(targetAlbum, id))) {
+                target.renameTo(source); // roll back the media move
+                throw new IOException("Could not move video preview");
+            }
+        }
     }
 
     void importPhoto(Uri uri, String album) throws Exception { importMedia(uri, album, false); }
 
     void importVideo(Uri uri, String album) throws Exception {
-        importMedia(uri, album, true);
+        String id = importMedia(uri, album, true);
+        try {
+            MediaMetadataRetriever retriever = new MediaMetadataRetriever();
+            try {
+                retriever.setDataSource(context, uri);
+                Bitmap frame = retriever.getFrameAtTime(0, MediaMetadataRetriever.OPTION_CLOSEST_SYNC);
+                if (frame != null) {
+                    Bitmap scaled = Bitmap.createScaledBitmap(frame, Math.min(360, frame.getWidth()),
+                            Math.max(1, Math.min(360, frame.getWidth()) * frame.getHeight() / Math.max(1, frame.getWidth())), true);
+                    ByteArrayOutputStream out = new ByteArrayOutputStream();
+                    scaled.compress(Bitmap.CompressFormat.JPEG, 75, out);
+                    byte[] bytes = out.toByteArray();
+                    if (bytes.length <= THUMBNAIL_BYTES) writeEncrypted(thumbnailFile(album, id), bytes);
+                    scaled.recycle(); if (scaled != frame) frame.recycle();
+                }
+            } finally { retriever.release(); }
+        } catch (Exception ignored) { /* Video remains importable when provider cannot supply a frame. */ }
     }
 
-    private void importMedia(Uri uri, String album, boolean video) throws Exception {
+    private File thumbnailFile(String album, String id) {
+        if (!id.matches("[0-9a-f-]{36}\\.vid")) throw new IllegalArgumentException("Bad video ID");
+        return new File(albumDirectory(album), id + ".thumb");
+    }
+
+    Bitmap videoThumbnail(String album, String id) throws Exception {
+        if (!isUnlocked()) throw new IllegalStateException("Locked");
+        byte[] bytes = Files.readAllBytes(thumbnailFile(album, id).toPath());
+        if (bytes.length < IV_SIZE + 16 || bytes.length > THUMBNAIL_BYTES + 64) throw new IOException("Invalid preview");
+        byte[] plain = cipher(Cipher.DECRYPT_MODE, key, Arrays.copyOf(bytes, IV_SIZE))
+                .doFinal(bytes, IV_SIZE, bytes.length - IV_SIZE);
+        try { return BitmapFactory.decodeByteArray(plain, 0, plain.length); }
+        finally { Arrays.fill(plain, (byte) 0); }
+    }
+
+    private String importMedia(Uri uri, String album, boolean video) throws Exception {
         if (!isUnlocked()) throw new IllegalStateException("Locked");
         File folder = albumDirectory(album);
         byte[] iv = new byte[IV_SIZE]; random.nextBytes(iv);
@@ -297,6 +338,7 @@ final class VaultStore {
                 }
             }
             if (!temp.renameTo(output)) throw new IOException("Cannot save media");
+            return output.getName();
         } finally { if (temp.exists()) temp.delete(); }
     }
 
@@ -355,6 +397,7 @@ final class VaultStore {
 
     void deleteMedia(String album, String id) throws IOException {
         if (!isUnlocked() || !mediaFile(album, id).delete()) throw new IOException("Cannot delete media");
+        if (id.endsWith(".vid")) thumbnailFile(album, id).delete();
     }
 
     void importJpeg(Uri uri) throws Exception {

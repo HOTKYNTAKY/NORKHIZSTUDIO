@@ -167,15 +167,17 @@ final class VaultStore {
         }
     }
 
-    Bitmap image(String id) throws Exception {
+    Bitmap image(String id) throws Exception { return image(id, 2048); }
+
+    Bitmap image(String id, int maxDimension) throws Exception {
         byte[] bytes = decrypt(id);
         try {
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inJustDecodeBounds = true;
             BitmapFactory.decodeByteArray(bytes, 0, bytes.length, options);
             options.inSampleSize = 1;
-            while (options.outWidth / options.inSampleSize > 2048 ||
-                   options.outHeight / options.inSampleSize > 2048) options.inSampleSize *= 2;
+            while (options.outWidth / options.inSampleSize > maxDimension ||
+                   options.outHeight / options.inSampleSize > maxDimension) options.inSampleSize *= 2;
             options.inJustDecodeBounds = false;
             Bitmap bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.length, options);
             if (bitmap == null) throw new IOException("Invalid image");

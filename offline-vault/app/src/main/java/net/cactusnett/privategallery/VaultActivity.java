@@ -2,167 +2,348 @@ package net.cactusnett.privategallery;
 
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.ClipData;
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-/** Persian-language offline image vault; deliberately has no biometric or network integration. */
+/** Original Persian RTL vault UI: local encryption, no network SDK or biometric dependency. */
 public final class VaultActivity extends Activity {
     private static final int PICK_JPEG = 10, EXPORT_JPEG = 11;
+    private static final int BACKGROUND = 0xff0a0a17, PANEL = 0xff19192d;
+    private static final int TEXT = 0xfff3f0ff, MUTED = 0xffaaa5c3;
     private final ExecutorService worker = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private VaultStore vault;
-    private LinearLayout root;
+    private FrameLayout frame;
+    private LinearLayout content;
     private String selected;
+    private int accent = 0xffa45bff;
+    private int screenToken;
     private boolean busy;
+    private boolean videoTab;
+    private int screen; // 0 login, 1 gallery, 2 image, 3 settings
+    private int visibleCount = 24;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        getWindow().setStatusBarColor(BACKGROUND);
+        getWindow().setNavigationBarColor(BACKGROUND);
         vault = new VaultStore(this);
-        root = new LinearLayout(this);
-        root.setOrientation(LinearLayout.VERTICAL);
-        root.setGravity(Gravity.CENTER_HORIZONTAL);
-        root.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
-        root.setPadding(28, 28, 28, 28);
-        root.setBackgroundColor(0xff111827);
+        frame = new FrameLayout(this);
+        frame.setBackground(background());
         ScrollView scroll = new ScrollView(this);
         scroll.setFillViewport(true);
-        scroll.addView(root);
-        setContentView(scroll);
-        title(getString(R.string.app_name));
-        title(getString(R.string.credit));
-        main.postDelayed(this::loginScreen, 1100);
+        scroll.setClipToPadding(false);
+        content = new LinearLayout(this);
+        content.setOrientation(LinearLayout.VERTICAL);
+        content.setLayoutDirection(View.LAYOUT_DIRECTION_RTL);
+        content.setPadding(dp(18), dp(42), dp(18), dp(96));
+        scroll.addView(content);
+        frame.addView(scroll);
+        setContentView(frame);
+        showSplash();
+        main.postDelayed(this::loginScreen, 1350);
     }
 
-    private void clear() { root.removeAllViews(); }
-    private TextView title(String text) {
-        TextView view = new TextView(this);
-        view.setText(text); view.setTextColor(0xffffffff);
-        view.setTextSize(22); view.setGravity(Gravity.CENTER);
-        view.setPadding(8, 18, 8, 18);
-        root.addView(view);
-        return view;
+    private int dp(float n) { return (int) (getResources().getDisplayMetrics().density * n + 0.5f); }
+    private GradientDrawable background() {
+        return new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[]{0xff1c0c37, BACKGROUND, 0xff071a2c});
     }
-    private Button button(String text, Runnable action) {
-        Button b = new Button(this); b.setText(text); b.setAllCaps(false);
-        root.addView(b, new LinearLayout.LayoutParams(-1, -2));
-        b.setOnClickListener(v -> { if (!busy) action.run(); });
-        return b;
+    private GradientDrawable surface(int color, int border, int radius) {
+        GradientDrawable drawable = new GradientDrawable();
+        drawable.setColor(color); drawable.setCornerRadius(dp(radius));
+        drawable.setStroke(dp(1), border);
+        return drawable;
     }
-    private void notice(String text) { Toast.makeText(this, text, Toast.LENGTH_LONG).show(); }
-
-    private void runTask(Work task, Runnable success) {
+    private GradientDrawable neon() {
+        GradientDrawable drawable = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{accent, 0xff478aff});
+        drawable.setCornerRadius(dp(18));
+        return drawable;
+    }
+    private void reset() { screenToken++; selected = null; content.removeAllViews(); frame.removeViews(1, frame.getChildCount() - 1); }
+    private TextView text(String value, int size, int color, boolean bold) {
+        TextView t = new TextView(this);
+        t.setText(value); t.setTextSize(size); t.setTextColor(color);
+        t.setGravity(Gravity.CENTER_VERTICAL);
+        t.setTextDirection(View.TEXT_DIRECTION_FIRST_STRONG);
+        if (bold) t.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        return t;
+    }
+    private void addText(LinearLayout parent, String value, int size, int color, boolean bold, int top) {
+        TextView t = text(value, size, color, bold);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(top); parent.addView(t, lp);
+    }
+    private LinearLayout card(LinearLayout parent, int margin) {
+        LinearLayout panel = new LinearLayout(this);
+        panel.setOrientation(LinearLayout.VERTICAL);
+        panel.setPadding(dp(18), dp(16), dp(18), dp(16));
+        panel.setBackground(surface(0xcc1c1b34, 0x668e75c5, 22));
+        panel.setElevation(dp(8));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = dp(margin); parent.addView(panel, lp);
+        return panel;
+    }
+    private Button action(LinearLayout parent, String title, Runnable click, boolean primary) {
+        Button button = new Button(this);
+        button.setText(title); button.setAllCaps(false);
+        button.setTextSize(16); button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        button.setTextColor(TEXT);
+        button.setBackground(primary ? neon() : surface(PANEL, 0x667c78a6, 16));
+        button.setPadding(dp(14), dp(8), dp(14), dp(8));
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(54));
+        lp.topMargin = dp(12); parent.addView(button, lp);
+        button.setOnClickListener(v -> { if (!busy) click.run(); });
+        return button;
+    }
+    private void toast(String message) { Toast.makeText(this, message, Toast.LENGTH_LONG).show(); }
+    private void doWork(Work work, Runnable success) {
         if (busy) return;
         busy = true;
         worker.execute(() -> {
             try {
-                task.run();
+                work.run();
                 main.post(() -> { if (isFinishing() || isDestroyed()) return; busy = false; success.run(); });
-            } catch (Exception error) {
+            } catch (Exception e) {
                 main.post(() -> {
                     if (isFinishing() || isDestroyed()) return;
-                    busy = false;
-                    notice("عملیات ناموفق: " + error.getMessage());
+                    busy = false; toast("عملیات ناموفق: " + e.getMessage());
                 });
             }
         });
     }
     private interface Work { void run() throws Exception; }
 
+    private void showSplash() {
+        reset(); content.setGravity(Gravity.CENTER);
+        addText(content, "✦", 64, accent, true, 100);
+        addText(content, "گالری مخفی", 36, TEXT, true, 10);
+        addText(content, "حریم خصوصی، به سبک خودت", 17, MUTED, false, 10);
+        LinearLayout credit = card(content, 54);
+        addText(credit, "ساخته شده توسط @CACTUSNETT", 16, TEXT, true, 0);
+    }
+
     private void loginScreen() {
         if (isFinishing() || isDestroyed()) return;
-        clear(); title("گالری مخفی");
-        title(vault.isInitialized() ? "رمز عبور را وارد کنید" : "برای گالری رمز عبور بسازید (حداقل ۱۰ نویسه)");
+        reset(); screen = 0; content.setGravity(Gravity.TOP);
+        addText(content, "✦  گالری مخفی", 30, TEXT, true, 34);
+        addText(content, "فضای امن و رمزگذاری‌شدهٔ شما", 16, MUTED, false, 5);
+        LinearLayout panel = card(content, 50);
+        addText(panel, vault.isInitialized() ? "خوش برگشتی" : "شروع یک فضای خصوصی", 25, TEXT, true, 0);
+        addText(panel, vault.isInitialized() ? "رمز عبور گالری را وارد کن" :
+                "یک رمز حداقل ۱۰ نویسه‌ای بساز؛ بازیابی رمز وجود ندارد.", 14, MUTED, false, 10);
         EditText password = new EditText(this);
         password.setHint("رمز عبور"); password.setSingleLine(true);
-        password.setTextColor(0xffffffff); password.setHintTextColor(0xffaab0c0);
-        password.setInputType(0x00000081); // TYPE_CLASS_TEXT | TYPE_TEXT_VARIATION_PASSWORD
-        root.addView(password, new LinearLayout.LayoutParams(-1, -2));
-        button(vault.isInitialized() ? "بازکردن" : "ساخت گالری", () -> {
+        password.setTextColor(TEXT); password.setHintTextColor(MUTED);
+        password.setBackground(surface(0xff25243c, 0x668e75c5, 14));
+        password.setPadding(dp(16), 0, dp(16), 0);
+        password.setInputType(0x81);
+        LinearLayout.LayoutParams input = new LinearLayout.LayoutParams(-1, dp(56));
+        input.topMargin = dp(24); panel.addView(password, input);
+        action(panel, vault.isInitialized() ? "باز کردن گالری ←" : "ساخت گالری ←", () -> {
             char[] chars = password.getText().toString().toCharArray();
             password.setText("");
-            if (chars.length == 0) { notice("رمز را وارد کنید"); return; }
-            runTask(() -> {
+            if (chars.length == 0) { toast("رمز را وارد کن"); return; }
+            doWork(() -> {
                 try {
                     if (vault.isInitialized()) {
                         if (!vault.unlock(chars)) throw new IllegalArgumentException("رمز نادرست است");
                     } else vault.create(chars);
                 } finally { Arrays.fill(chars, '\0'); }
             }, this::galleryScreen);
-        });
+        }, true);
+        addText(content, "بدون اینترنت  •  بدون اثر انگشت  •  بدون تبلیغات", 14, MUTED, false, 40);
     }
 
     private void galleryScreen() {
-        clear(); title("تصاویر رمزگذاری‌شده");
-        button("افزودن عکس JPEG", () -> {
-            Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-            pick.setType("image/jpeg"); pick.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(pick, PICK_JPEG);
-        });
-        button("قفل‌کردن گالری", () -> { vault.lock(); selected = null; loginScreen(); });
-        List<String> ids = vault.list();
-        if (ids.isEmpty()) title("هنوز عکسی وارد نشده است");
-        for (int i = 0; i < ids.size(); i++) {
-            final String id = ids.get(i);
-            button("عکس " + (i + 1), () -> showImage(id));
+        reset(); screen = 1; content.setGravity(Gravity.TOP);
+        LinearLayout top = new LinearLayout(this);
+        top.setGravity(Gravity.CENTER_VERTICAL);
+        content.addView(top, new LinearLayout.LayoutParams(-1, dp(65)));
+        TextView heading = text("✦  گالری مخفی", 25, TEXT, true);
+        top.addView(heading, new LinearLayout.LayoutParams(0, -1, 1));
+        TextView settings = text("⚙", 32, accent, true);
+        settings.setGravity(Gravity.CENTER);
+        top.addView(settings, new LinearLayout.LayoutParams(dp(52), -1));
+        settings.setOnClickListener(v -> settingsScreen());
+
+        LinearLayout hero = card(content, 24);
+        addText(hero, "گاوصندوق شخصی تو", 21, TEXT, true, 0);
+        addText(hero, "عکس‌ها فقط روی همین دستگاه رمزگذاری می‌شوند.", 14, MUTED, false, 8);
+        addText(hero, "●  محافظت فعال     AES-256-GCM", 14, 0xff77eecf, true, 22);
+
+        LinearLayout tabs = new LinearLayout(this);
+        tabs.setBackground(surface(0x884b3672, 0x668e75c5, 22));
+        tabs.setPadding(dp(4), dp(4), dp(4), dp(4));
+        LinearLayout.LayoutParams tabsLp = new LinearLayout.LayoutParams(-1, dp(55));
+        tabsLp.topMargin = dp(28); content.addView(tabs, tabsLp);
+        for (boolean videos : new boolean[]{false, true}) {
+            TextView tab = text(videos ? "ویدیوها" : "تصاویر", 17,
+                    videoTab == videos ? TEXT : MUTED, true);
+            tab.setGravity(Gravity.CENTER);
+            if (videoTab == videos) tab.setBackground(surface(accent, accent, 18));
+            tabs.addView(tab, new LinearLayout.LayoutParams(0, -1, 1));
+            tab.setOnClickListener(v -> { videoTab = videos; galleryScreen(); });
         }
+        if (videoTab) {
+            LinearLayout empty = card(content, 34);
+            addText(empty, "ویدیوها در نسخهٔ بعدی", 21, TEXT, true, 0);
+            addText(empty, "فعلاً فقط عکس JPEG را وارد کن. برای جلوگیری از ذخیرهٔ فایل ویدیوییِ رمزگشایی‌شده، پخش ویدیو را تا پیاده‌سازی امن آن غیرفعال گذاشته‌ایم.", 15, MUTED, false, 12);
+        } else {
+            List<String> ids = vault.list();
+            addText(content, "تصاویر من   •   " + ids.size(), 20, TEXT, true, 27);
+            if (ids.isEmpty()) {
+                LinearLayout empty = card(content, 20);
+                addText(empty, "✧  اینجا هنوز خالی است", 22, TEXT, true, 8);
+                addText(empty, "با دکمهٔ + اولین عکس JPEG را به گاوصندوق اضافه کن.", 15, MUTED, false, 12);
+            } else {
+                int shown = Math.min(visibleCount, ids.size());
+                for (int row = 0; row < shown; row += 2) {
+                    LinearLayout line = new LinearLayout(this);
+                    LinearLayout.LayoutParams lineLp = new LinearLayout.LayoutParams(-1, dp(170));
+                    lineLp.topMargin = dp(12); content.addView(line, lineLp);
+                    for (int col = row; col < Math.min(row + 2, shown); col++) {
+                        String id = ids.get(col);
+                        FrameLayout tile = new FrameLayout(this);
+                        tile.setBackground(surface(PANEL, 0x6661539a, 17));
+                        tile.setClipToOutline(true);
+                        LinearLayout.LayoutParams tileLp = new LinearLayout.LayoutParams(0, -1, 1);
+                        tileLp.setMargins(dp(4), 0, dp(4), 0);
+                        line.addView(tile, tileLp);
+                        ImageView preview = new ImageView(this);
+                        preview.setScaleType(ImageView.ScaleType.CENTER_CROP);
+                        tile.addView(preview, new FrameLayout.LayoutParams(-1, -1));
+                        TextView label = text("🔒  عکس " + (col + 1), 13, TEXT, true);
+                        label.setPadding(dp(8), dp(4), dp(8), dp(4));
+                        label.setBackgroundColor(0xaa10101f);
+                        FrameLayout.LayoutParams badge = new FrameLayout.LayoutParams(-1, dp(30), Gravity.BOTTOM);
+                        tile.addView(label, badge);
+                        tile.setOnClickListener(v -> imageScreen(id));
+                        int token = screenToken;
+                        worker.execute(() -> {
+                            try {
+                                Bitmap bitmap = vault.image(id, 380);
+                                main.post(() -> { if (!isDestroyed() && token == screenToken) preview.setImageBitmap(bitmap); });
+                            } catch (Exception ignored) { /* Corrupted images remain accessible for deletion. */ }
+                        });
+                    }
+                }
+                if (ids.size() > shown) action(content, "نمایش عکس‌های بیشتر", () -> {
+                    visibleCount += 24; galleryScreen();
+                }, false);
+            }
+        }
+        TextView add = text("+", 40, TEXT, false);
+        add.setGravity(Gravity.CENTER);
+        add.setBackground(neon()); add.setElevation(dp(12));
+        FrameLayout.LayoutParams floating = new FrameLayout.LayoutParams(dp(68), dp(68), Gravity.BOTTOM | Gravity.LEFT);
+        floating.setMargins(dp(22), 0, 0, dp(25)); frame.addView(add, floating);
+        add.setOnClickListener(v -> pickImages());
     }
 
-    private void showImage(String id) {
-        selected = id; clear(); title("نمایش عکس");
-        ImageView view = new ImageView(this);
-        view.setAdjustViewBounds(true);
-        root.addView(view, new LinearLayout.LayoutParams(-1, -2));
-        runTask(() -> {
-            Bitmap image = vault.image(id);
-            main.post(() -> { if (!isFinishing() && !isDestroyed() && id.equals(selected)) view.setImageBitmap(image); });
-        }, () -> {});
-        button("خروجی گرفتن از عکس", () -> {
+    private void pickImages() {
+        Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+        pick.setType("image/jpeg");
+        pick.addCategory(Intent.CATEGORY_OPENABLE);
+        pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        startActivityForResult(pick, PICK_JPEG);
+    }
+
+    private void imageScreen(String id) {
+        reset(); screen = 2; selected = id;
+        addText(content, "نمایش امن عکس", 23, TEXT, true, 18);
+        LinearLayout panel = card(content, 26);
+        ImageView image = new ImageView(this);
+        image.setAdjustViewBounds(true); image.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        panel.addView(image, new LinearLayout.LayoutParams(-1, dp(370)));
+        int token = screenToken;
+        worker.execute(() -> {
+            try {
+                Bitmap bitmap = vault.image(id);
+                main.post(() -> { if (!isDestroyed() && token == screenToken) image.setImageBitmap(bitmap); });
+            } catch (Exception e) { main.post(() -> toast("عکس قابل نمایش نیست")); }
+        });
+        action(content, "ذخیرهٔ نسخهٔ بدون رمز در گوشی", () -> {
             Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT);
             create.setType("image/jpeg"); create.addCategory(Intent.CATEGORY_OPENABLE);
             create.putExtra(Intent.EXTRA_TITLE, "gallery-photo.jpg");
             startActivityForResult(create, EXPORT_JPEG);
-        });
-        button("حذف قطعی عکس", () -> new AlertDialog.Builder(this)
-                .setMessage("این عکس برای همیشه از گالری حذف شود؟")
+        }, true);
+        action(content, "حذف قطعی عکس", () -> new AlertDialog.Builder(this)
+                .setMessage("این عکس برای همیشه حذف شود؟")
                 .setNegativeButton("انصراف", null)
-                .setPositiveButton("حذف", (d, w) -> runTask(() -> vault.delete(id), () -> {
-                    selected = null; galleryScreen();
-                })).show());
-        button("بازگشت", () -> { selected = null; view.setImageDrawable(null); galleryScreen(); });
+                .setPositiveButton("حذف", (d, w) -> doWork(() -> vault.delete(id), this::galleryScreen)).show(), false);
+        action(content, "← بازگشت به گالری", this::galleryScreen, false);
+    }
+
+    private void settingsScreen() {
+        reset(); screen = 3; addText(content, "تنظیمات", 27, TEXT, true, 18);
+        LinearLayout security = card(content, 28);
+        addText(security, "حریم خصوصی", 21, TEXT, true, 0);
+        addText(security, "●  رمزگذاری روی دستگاه: فعال", 15, 0xff77eecf, true, 16);
+        addText(security, "●  جلوگیری از اسکرین‌شات: فعال", 15, 0xff77eecf, true, 12);
+        addText(security, "●  اینترنت و اثر انگشت: غیرفعال", 15, 0xff77eecf, true, 12);
+        action(security, "قفل‌کردن فوری", () -> { vault.lock(); loginScreen(); }, false);
+        LinearLayout appearance = card(content, 22);
+        addText(appearance, "ظاهر برنامه", 21, TEXT, true, 0);
+        addText(appearance, "رنگ درخشش دکمه‌ها را انتخاب کن", 14, MUTED, false, 8);
+        action(appearance, "بنفش نئونی", () -> { accent = 0xffa45bff; settingsScreen(); }, false);
+        action(appearance, "آبی الکتریکی", () -> { accent = 0xff19b6ec; settingsScreen(); }, false);
+        LinearLayout about = card(content, 22);
+        addText(about, "گالری مخفی • نسخهٔ آزمایشی ۰.۲", 17, TEXT, true, 0);
+        addText(about, "ساخته شده توسط @CACTUSNETT", 14, MUTED, false, 8);
+        addText(about, "فقط تصاویر JPEG پشتیبانی می‌شوند. رمز فراموش‌شده قابل بازیابی نیست؛ نسخهٔ پشتیبان از عکس‌هایت نگه دار.", 14, MUTED, false, 12);
+        action(content, "← بازگشت", this::galleryScreen, false);
     }
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
-        if (result != RESULT_OK || data == null || data.getData() == null || !vault.isUnlocked()) return;
-        android.net.Uri uri = data.getData();
+        if (result != RESULT_OK || data == null || !vault.isUnlocked()) return;
         if (request == PICK_JPEG) {
-            runTask(() -> vault.importJpeg(uri), () -> { notice("عکس رمزگذاری و ذخیره شد"); galleryScreen(); });
-        } else if (request == EXPORT_JPEG && selected != null) {
+            List<Uri> uris = new ArrayList<>();
+            ClipData clip = data.getClipData();
+            if (clip != null) for (int i = 0; i < clip.getItemCount(); i++) uris.add(clip.getItemAt(i).getUri());
+            else if (data.getData() != null) uris.add(data.getData());
+            if (!uris.isEmpty()) doWork(() -> {
+                for (Uri uri : uris) vault.importJpeg(uri);
+            }, () -> { toast(uris.size() + " عکس رمزگذاری شد"); galleryScreen(); });
+        } else if (request == EXPORT_JPEG && selected != null && data.getData() != null) {
             String id = selected;
-            runTask(() -> vault.exportJpeg(id, uri), () -> notice("عکس صادر شد؛ فایل خروجی رمزگذاری‌شده نیست"));
+            doWork(() -> vault.exportJpeg(id, data.getData()),
+                    () -> toast("نسخهٔ خروجی رمزگذاری‌نشده است"));
         }
     }
 
     @Override public void onBackPressed() {
-        if (selected != null) { selected = null; galleryScreen(); }
+        if (vault.isUnlocked() && screen != 1) galleryScreen();
         else { vault.lock(); super.onBackPressed(); }
     }
     @Override protected void onDestroy() {

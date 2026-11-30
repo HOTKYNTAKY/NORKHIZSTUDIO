@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~   Copyright 2020–2026 Leon Latsch
+  ~
+  ~   Licensed under the Apache License, Version 2.0 (the "License");
+  ~   you may not use this file except in compliance with the License.
+  ~   You may obtain a copy of the License at
+  ~
+  ~        http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~   Unless required by applicable law or agreed to in writing, software
+  ~   distributed under the License is distributed on an "AS IS" BASIS,
+  ~   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~   See the License for the specific language governing permissions and
+  ~   limitations under the License.
+  -->
+
+<resources>
+    <!-- COMMON -->
+    <string name="common_copyright_notice">حقوق النشر  \u00A9 2020–2026 Leon Latsch</string>
+    <string name="common_slash">/</string>
+    <string name="common_percent">%</string>
+    <string name="common_password">كلمة السر</string>
+    <string name="common_delete">حذف</string>
+    <string name="common_export">يصدّر </string>
+    <string name="common_error">كان هناك خطأ. حاول مرة اخرى. </string>
+    <string name="common_yes">نعم </string>
+    <string name="common_no">لا </string>
+    <string name="common_ok">نعم </string>
+    <string name="common_are_you_sure">هل أنت متأكد؟ </string>
+    <string name="common_more">المزيد</string> <!-- TODO: machine translated | EN: More -->
+    <string name="common_cancel">إلغاء</string> <!-- TODO: machine translated | EN: Cancel -->
+    <string name="common_canceling">جارٍ الإلغاء…</string> <!-- TODO: machine translated | EN: Canceling… -->
+    <string name="common_create">إنشاء</string> <!-- TODO: machine translated | EN: Create -->
+    <string name="common_empty">فارغ</string> <!-- TODO: machine translated | EN: Empty -->
+    <string name="common_rename">إعادة تسمية</string> <!-- TODO: machine translated | EN: Rename -->
+    <string name="common_try_again">حاول مرة أخرى</string> <!-- TODO: machine translated | EN: Try again -->
+    <string name="common_continue">متابعة</string>
+    <string name="common_hold_to_confirm">اضغط مطولاً للتأكيد</string>
+    <string name="common_back">رجوع</string> <!-- TODO: machine translated | EN: Back -->
+    <string name="common_done">تم</string> <!-- TODO: machine translated | EN: Done -->
+    <string name="common_press_back_again_to_exit">اضغط على رجوع مرة أخرى للخروج</string> <!-- TODO: machine translated | EN: Press back again to exit -->
+
+    <!-- IMPORT -->
+    <string name="import_importing">استيراد ملف (ملفات) </string>
+    <string name="import_sharted_question">هل تريد استيراد %1$d ملف (ملفات)؟ </string>
+
+    <!-- SETUP -->
+    <string name="setup_enter_password">ادخل رقمك السري </string>
+    <string name="setup_confirm_password">أكد رقمك السري </string>
+    <string name="setup_password_match_warning">\u26A0 كلمة المرور غير مطابقة </string>
+    <string name="setup_password_strength_very_weak">ضعيفة جدًا</string> <!-- TODO: machine translated | EN: Very weak -->
+    <string name="setup_password_strength_weak">ضعيفة</string> <!-- TODO: machine translated | EN: Weak -->
+    <string name="setup_password_strength_moderate">متوسطة</string> <!-- TODO: machine translated | EN: Moderate -->
+    <string name="setup_password_strength_strong">قوية</string> <!-- TODO: machine translated | EN: Strong -->
+    <string name="setup_password_strength_very_strong">قوية جدًا</string> <!-- TODO: machine translated | EN: Very strong -->
+    <string name="setup_password_strength_crack_time">تُكسر خلال %1$s</string> <!-- TODO: machine translated | EN: Cracked in %1$s -->
+    <string name="setup_password_strength_crack_time_universe">أطول من عمر الكون</string> <!-- TODO: machine translated | EN: Longer than the universe has existed -->
+    <string name="setup_password_crack_time_info_title">كيف يُحسب وقت الكسر؟</string> <!-- TODO: machine translated | EN: How is time to crack calculated? -->
+    <string name="setup_password_crack_time_info_patterns_title">تحليل الأنماط</string> <!-- TODO: machine translated | EN: Pattern analysis -->
+    <string name="setup_password_crack_time_info_patterns_body">يبحث zxcvbn عن كلمات المرور الشائعة والكلمات والأسماء والأنماط ويحسب عدد التخمينات اللازمة.</string> <!-- TODO: machine translated | EN: zxcvbn checks for common passwords, words, names and patterns and counts the guesses needed. -->
+    <string name="setup_password_crack_time_info_attack_title">بطيء عن قصد</string> <!-- TODO: machine translated | EN: Slow by design -->
+    <string name="setup_password_crack_time_info_attack_body">تجعل PBKDF2 كل تخمين بطيئًا. نفترض بطاقة رسومات واحدة عالية الأداء بنحو %1$s تخمين في الثانية. عدة بطاقات أسرع.</string> <!-- TODO: machine translated | EN: PBKDF2 makes every guess slow. We assume one high-end graphics card with about %1$s guesses per second. Several cards are faster. -->
+    <string name="setup_password_crack_time_info_details_title">تفاصيل تقنية</string> <!-- TODO: machine translated | EN: Technical details -->
+    <string name="setup_password_crack_time_info_kdf">اشتقاق المفتاح</string> <!-- TODO: machine translated | EN: Key derivation -->
+    <string name="setup_password_crack_time_info_iterations">التكرارات</string> <!-- TODO: machine translated | EN: Iterations -->
+    <string name="setup_password_crack_time_info_attack_speed">سرعة الهجوم</string> <!-- TODO: machine translated | EN: Attack speed -->
+    <string name="setup_password_crack_time_info_attack_speed_value">%1$s تخمين/ث</string> <!-- TODO: machine translated | EN: %1$s guesses/s -->
+    <string name="setup_password_crack_time_info_learn_more">اعرف المزيد</string> <!-- TODO: machine translated | EN: Learn more -->
+    <string name="setup_password_crack_time_info_link_zxcvbn4j">zxcvbn4j على GitHub</string> <!-- TODO: machine translated | EN: zxcvbn4j on GitHub -->
+    <string name="setup_password_crack_time_info_link_zxcvbn">zxcvbn من Dropbox</string> <!-- TODO: machine translated | EN: zxcvbn by Dropbox -->
+    <string name="setup_password_crack_time_info_link_encryption">كيف يشفّر Photok ملفاتك</string> <!-- TODO: machine translated | EN: How Photok encrypts your files -->
+
+    <!-- UNLOCK -->
+    <string name="unlock_title">افتح خزنتك </string>
+    <string name="unlock_enter_password">أدخل كلمة المرور </string>
+    <string name="unlock_button">الغاء القفل </string>
+    <string name="unlock_wrong_password">\u26A0 كلمة مرور خاطئة </string>
+
+    <!-- GALLERY -->
+    <string name="gallery_placeholder">لا توجد ملفات في خزنتك </string>
+    <string name="gallery_all_photos_label">كل الملفات </string>
+    <string name="gallery_albums_label">ألبومات</string> <!-- TODO: machine translated | EN: Albums -->
+    <string name="gallery_albums_placeholder">أنشئ أول ألبوم لك</string> <!-- TODO: machine translated | EN: Create your first album -->
+    <string name="gallery_albums_create_title">إنشاء ألبوم</string> <!-- TODO: machine translated | EN: Create Album -->
+    <string name="gallery_albums_rename_title">إعادة تسمية الألبوم</string> <!-- TODO: machine translated | EN: Rename Album -->
+    <string name="gallery_albums_create_placeholder">واجب منزلي ;)</string> <!-- TODO: machine translated | EN: Homework ;) -->
+    <string name="gallery_albums_select_title">اختر ألبوماً</string> <!-- TODO: machine translated | EN: Select an Album -->
+    <string name="gallery_albums_deleted">تم حذف الألبوم</string> <!-- TODO: machine translated | EN: Album deleted -->
+    <string name="gallery_albums_photos_added">تمت إضافة %1$d عنصر</string> <!-- TODO: machine translated | EN: %1$d items added -->
+    <string name="gallery_albums_show_as_grid">عرض الألبومات كشبكة</string> <!-- TODO: machine translated | EN: Show albums as grid -->
+    <string name="gallery_albums_show_as_list">عرض الألبومات كقائمة</string> <!-- TODO: machine translated | EN: Show albums as list -->
+    <string name="gallery_albums_empty_album">ألبوم فارغ</string> <!-- TODO: machine translated | EN: Empty album -->
+    <string name="magic_fab_new_album_label">ألبوم جديد</string> <!-- TODO: machine translated | EN: New Album -->
+
+    <!-- IMPORT MENU -->
+    <string name="import_menu_fab_label">استيراد</string> <!-- TODO: machine translated | EN: Import -->
+    <string name="import_menu_new_files_title">استيراد ملفات جديدة</string> <!-- TODO: machine translated | EN: Import new files -->
+    <string name="import_menu_new_files_description">استيراد الصور ومقاطع الفيديو من معرض الصور الخاص بك.</string> <!-- TODO: machine translated | EN: Import photos and videos from your gallery. -->
+    <string name="import_menu_restore_title">استعادة نسخة احتياطية</string> <!-- TODO: machine translated | EN: Restore a backup -->
+    <string name="import_menu_restore_description">استعادة نسخة احتياطية من Photok. ستتم إضافة الملفات إلى ملفاتك الحالية.</string> <!-- TODO: machine translated | EN: Restore a Photok backup. Files will be added to your current files. -->
+    <string name="import_menu_delete_warning">سيتم حذف الملفات المستوردة</string> <!-- TODO: machine translated | EN: Imported files will be deleted -->
+    <string name="import_menu_album_tooltip">ستتم إضافة الملفات إلى \"%s\" بعد الاستيراد</string> <!-- TODO: machine translated | EN: Files will be added to \"%s\" after importing -->
+
+    <!-- PROCESS -->
+    <string name="process_close">إغلاق</string>
+    <string name="process_abort">إلغاء</string>
+    <string name="process_finished">انتهى</string>
+    <string name="process_initialize">يُجهز...</string>
+    <string name="process_aborted">لُغاَ</string>
+    <string name="process_failures_occurred">\u26A0 لا يمكن معالجة بعض العناصر</string>
+
+    <!-- VIEW PHOTO -->
+    <string name="view_photo_detail_title">تفاصيل</string>
+    <string name="view_photo_detail_file_name_label">اسم الملف</string>
+    <string name="view_photo_detail_import_at_label">مستورد في</string>
+    <string name="view_photo_detail_file_type_label">نوع الملف</string>
+    <string name="view_photo_detail_size_label">حجم الملف</string>
+    <string name="view_photo_detail_last_modified">آخر تعديل</string> <!-- TODO: machine translated | EN: Last modified -->
+    <string name="view_photo_loop_video_disabled">التكرار معطل</string> <!-- TODO: machine translated | EN: Looping disabled -->
+    <string name="view_photo_loop_video_enabled">التكرار مفعّل</string> <!-- TODO: machine translated | EN: Looping enabled -->
+    <string name="view_photo_video_playback_speed">سرعة التشغيل</string> <!-- TODO: machine translated | EN: Playback speed -->
+
+    <!-- MAIN MENU -->
+    <string name="menu_main_settings">إعدادات</string>
+
+    <!-- MULTI SELECT MENU -->
+    <string name="menu_ms_select_all">اختر الكل</string>
+    <string name="menu_ms_info">تم تحديد %1$d عنصر (عناصر)</string> <!-- TODO: machine translated | EN: %1$d item(s) selected -->
+    <string name="menu_ms_add_to_album">إضافة إلى ألبوم</string> <!-- TODO: machine translated | EN: Add to album -->
+    <string name="menu_ms_remove_from_album">إزالة من الألبوم</string> <!-- TODO: machine translated | EN: Remove from album -->
+    <string name="menu_ms_pin">تثبيت في الأعلى</string> <!-- TODO: machine translated | EN: Pin at top -->
+    <string name="menu_ms_unpin">إلغاء التثبيت</string> <!-- TODO: machine translated | EN: Unpin -->
+    <string name="viewer_pin_confirmation">تم التثبيت في الأعلى</string> <!-- TODO: machine translated | EN: Pinned at top -->
+    <string name="viewer_unpin_confirmation">تمت إزالة التثبيت</string> <!-- TODO: machine translated | EN: Removed from pinned -->
+
+    <!-- DELETE -->
+    <string name="delete_are_you_sure">هل أنت متأكد أنك تريد  <b>حذف</b> %1$d ملف (ملفات) ?</string>
+    <string name="delete_are_you_sure_this">هل أنت متأكد أنك تريد  <b>حذف</b> هذا الملف؟</string>
+    <string name="delete_deleting">جارٍ حذف الملف (الملفات) ... </string>
+
+    <!-- EXPORT -->
+    <string name="export_are_you_sure">هل أنت متأكد أنك تريد  <b>تصدير</b> %1$d file(s),إلى معرض الصور الخاص بك؟</string>
+    <string name="export_are_you_sure_this">هل أنت متأكد أنك تريد  <b>تصدير</b> هذا الملف إلى معرض الصور الخاص بك؟ </string>
+    <string name="export_and_delete_are_you_sure">هل أنت متأكد أنك تريد <b>تصدير</b> %1$d ملف (ملفات) إلى معرض الصور الخاص بك وحذفها؟</string> <!-- TODO: machine translated | EN: Are you sure, you want to <b>export</b> %1$d file(s), back to your gallery and delete them? -->
+    <string name="export_and_delete_are_you_sure_this">هل أنت متأكد أنك تريد <b>تصدير</b> هذا الملف إلى معرض الصور الخاص بك وحذفه؟</string> <!-- TODO: machine translated | EN: Are you sure, you want to <b>export</b> this file to your gallery and delete it? -->
+    <string name="export_exporting">جارٍ تصدير الملف (الملفات) ... </string>
+
+    <!-- ABOUT -->
+    <string name="about_version">إصدار:</string>
+    <string name="about_developed_by">عُرِبَ بواسطة:</string>
+    <string name="about_website_label">MRX7014</string>
+    <string name="about_website_url">https://leonlatsch.dev</string>
+    <string name="about_third_party">برامج الطرف الثالث</string>
+    <string name="about_privacy_policy">سياسة الخصوصية</string>
+    <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+
+    <!-- SETTINGS -->
+    <string name="settings_title">إعدادات</string>
+
+    <string name="settings_category_app">برنامج</string>
+    <string name="settings_app_design_title">تصميم</string>
+    <string name="settings_app_design_system_default">النظام الافتراضي</string>
+    <string name="settings_app_design_system_light">ساطع</string>
+    <string name="settings_app_design_system_dark">مظلم</string>
+
+    <string name="settings_gallery_start_page_title">صفحة البدء</string> <!-- TODO: machine translated | EN: Start page -->
+    <string name="settings_app_language_title">اللغة</string> <!-- TODO: machine translated | EN: Language -->
+    <string name="settings_app_language_summary">تغيير لغة التطبيق</string> <!-- TODO: machine translated | EN: Change the language of the app -->
+
+    <string name="settings_category_security">حماية</string>
+    <string name="settings_security_allow_screenshots_title">السماح بلقطات الشاشة</string>
+    <string name="settings_security_allow_screenshots_summary">السماح بأخذ لقطة شاشة.</string>
+    <string name="settings_security_change_password_summary">غير كلمة المرور الخاصة بك</string>
+    <string name="settings_security_biometric_title">الفتح البيومتري</string> <!-- TODO: machine translated | EN: Biometric Unlock -->
+    <string name="settings_security_biometric_summary">افتح Photok باستخدام المصادقة البيومترية.</string> <!-- TODO: machine translated | EN: Unlock Photok with biometric authentication. -->
+    <string name="settings_security_biometric_not_available">الفتح البيومتري غير متوفر</string> <!-- TODO: machine translated | EN: Biometric Unlock is not available -->
+    <string name="settings_security_recovery_phrase_title">عبارة الاسترداد</string> <!-- TODO: machine translated | EN: Recovery Phrase -->
+    <string name="settings_security_recovery_phrase_summary">إدارة عبارة الاسترداد الخاصة بك.</string> <!-- TODO: machine translated | EN: Manage your recovery phrase. -->
+    <string name="settings_security_timeout_title">مهلة القفل التلقائي</string>
+    <string name="settings_security_timeout_immediately">في الحال</string>
+    <string name="settings_security_timeout_one_minute">دقيقة واحده</string>
+    <string name="settings_security_timeout_two_minute">دقيقتين</string>
+    <string name="settings_security_timeout_five_minute">خمس دقائق</string>
+    <string name="settings_security_timeout_ten_minute">عشر دقائق</string>
+    <string name="settings_security_timeout_never">ابداً</string>
+    <string name="settings_security_launch_code_title">كود الإطلاق السري</string>
+    <string name="settings_security_launch_code_summary">رمز سري لتشغيل Photok من تطبيق الهاتف. </string>
+    <string name="settings_security_launch_code_message">أدخل * # * # [your code] # * # * في برنامج الهاتف لتشغيل Photok. </string>
+    <string name="settings_security_launch_code_prefix">*#*#</string>
+    <string name="settings_security_launch_code_suffix">#*#*</string>
+    <string name="settings_security_hide_app_title">اخفاء التطبيق</string>
+    <string name="settings_security_hide_app_summary">إخفاء التطبيق من قائمة التطبيقات.</string>
+
+    <string name="settings_category_advanced">متقدم</string>
+    <string name="settings_category_advanced_summary">استخدم بعناية</string>
+    <string name="settings_advanced_reset_title">إعادة تعيين الآمن</string>
+    <string name="settings_advanced_reset_summary">مسح البيانات وإعادة تعيين كلمة المرور</string>
+    <string name="settings_advanced_reset_confirmation">هل تريد حقًا إعادة ضبط خزنتك؟ سيتم فقدان كافة البيانات!</string>
+    <string name="settings_advanced_backup_title">نسخ إحتياطي</string>
+    <string name="settings_advanced_backup_summary">قم بإنشاء نسخة احتياطية من خزنتك </string>
+    <string name="settings_advanced_delete_imported_title">احذف الملفات المستوردة</string>
+    <string name="settings_advanced_delete_imported_summary">احذف الملفات بعد استيرادها</string>
+    <string name="settings_advanced_delete_exported_title">احذف الملفات المصدرة</string> <!-- TODO: machine translated | EN: Delete exported files -->
+    <string name="settings_advanced_delete_exported_summary">احذف الملفات بعد تصديرها</string> <!-- TODO: machine translated | EN: Delete files after exporting them -->
+
+    <string name="settings_other_title">آخر</string>
+    <string name="settings_other_feedback_title">تعليق</string>
+    <string name="settings_other_feedback_summary">أرسل لي بريدًا إلكترونيًا مع التعليقات</string>
+    <string name="settings_other_feedback_mail_subject">ردود الفعل على Photok </string>
+    <string name="settings_other_feedback_mail_body">اكتب تعليقًا عن Photok :)</string>
+    <string name="settings_other_feedback_mail_emailaddress">support@photok.app</string>
+
+    <string name="settings_other_sourcecode_title">الكود البرمجي للتطبيق</string>
+    <string name="settings_other_sourcecode_summary">المساهمة في Photok</string>
+    <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
+    <string name="settings_other_credits_title">الاعتمادات</string>
+    <string name="settings_other_credits_summary">المساهمون والاعتمادات</string>
+    <string name="settings_other_telemetry_title">جمع البيانات</string> <!-- TODO: machine translated | EN: Data collection -->
+    <string name="settings_other_telemetry_summary">إدارة جمع بيانات الاستخدام</string> <!-- TODO: machine translated | EN: Manage collection of usage data -->
+    <string name="settings_other_about_title">عن</string>
+    <string name="settings_other_about_summary">معلومات حول Photok</string>
+
+    <!-- CREDITS -->
+    <string name="credits_contributors_title">المساهمون</string>
+    <string name="credits_contributors_hint">قم بزيارة Photok على GitHub لمشاهدة جميع المساهمين</string>
+    <string name="credits_icons_title">الأيقونات</string>
+
+    <!-- CHANGE PASSWORD -->
+    <string name="change_password_title">غير كلمة المرور الخاصة بك</string>
+    <string name="change_password_old_password">كلمة المرور القديمة</string>
+    <string name="change_password_check">يفحص</string>
+    <string name="change_password_enter_new_password">أدخل كلمة المرور الجديدة </string>
+    <string name="change_password_confirm_new_password">قم بتأكيد كلمة المرور الجديدة الخاصة بك</string>
+    <string name="change_password_button">تغيير كلمة المرور</string>
+    <string name="change_password_done">تم تغيير كلمة المرور</string> <!-- TODO: machine translated | EN: Password has been changed -->
+    <string name="change_password_recovery_phrase_used">تم استخدام عبارة الاسترداد — لا حاجة للتحقق من كلمة المرور القديمة</string> <!-- TODO: machine translated | EN: Recovery phrase was used — old password check not required -->
+
+    <!-- HIDE APP -->
+    <string name="hide_app_title_hide">إخفاء فوتوك</string>
+    <string name="hide_app_title_show">عرض فوتوك</string>
+    <string name="hide_app_status_label">فوتوك حاليًا:</string>
+    <string name="hide_app_status_visible">مرئي</string>
+    <string name="hide_app_status_hidden">مختفي</string>
+    <string name="hide_app_app_name_stealth">هاتف</string>
+    <string name="hide_app_confirm_hide">هل تريد حقًا إخفاء Photok؟</string>
+    <string name="hide_app_confirm_show">هل تريد إظهار Photok مرة أخرى؟</string>
+    <string name="hide_app_hint">بمجرد إخفائه ، لا يمكن تشغيل Photok إلا من لوحة الاتصال الهاتفي ، مع رمز التشغيل السري الخاص بك. </string>
+    <string name="hide_app_hint_current_code">رمز الإطلاق الحالي:</string>
+
+    <!-- BACKUP -->
+    <string name="backup_processing_title">جارٍ إنشاء نسخة احتياطية ...</string>
+    <string name="backup_confirm_password">أكد كلمة المرور الخاصة بك لإنشاء نسخة احتياطية.</string> <!-- TODO: machine translated | EN: Confirm your password to create a backup. -->
+
+    <!-- BACKUP RESTORE -->
+    <string name="backup_restore_title">استعادة نسخة احتياطية</string> <!-- TODO: machine translated | EN: Restore Backup -->
+    <string name="backup_restore_validating">جارٍ التحقق…</string> <!-- TODO: machine translated | EN: Validating… -->
+    <string name="backup_restore_invalid">نسخة احتياطية غير صالحة</string> <!-- TODO: machine translated | EN: Invalid backup -->
+
+    <string name="backup_restore_stats">إحصائيات</string> <!-- TODO: machine translated | EN: Stats -->
+    <string name="backup_restore_stats_photos">الصور</string> <!-- TODO: machine translated | EN: Photos -->
+    <string name="backup_restore_stats_videos">مقاطع الفيديو</string> <!-- TODO: machine translated | EN: Videos -->
+    <string name="backup_restore_stats_albums">الألبومات</string> <!-- TODO: machine translated | EN: Albums -->
+    <string name="backup_restore_stats_size">الحجم</string> <!-- TODO: machine translated | EN: Size -->
+
+    <string name="backup_restore_archive">الأرشيف</string> <!-- TODO: machine translated | EN: Archive -->
+    <string name="backup_restore_archive_created">تاريخ الإنشاء</string> <!-- TODO: machine translated | EN: Created -->
+    <string name="backup_restore_archive_encryption">التشفير</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_compatibility">التوافق</string> <!-- TODO: machine translated | EN: Compatibility -->
+    <string name="backup_restore_compatibility_up_to_date">محدّثة (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
+    <string name="backup_restore_compatibility_backwards">متوافقة مع الإصدارات السابقة (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->
+
+    <string name="backup_restore_unlock_title">فتح النسخة الاحتياطية</string> <!-- TODO: machine translated | EN: Unlock Backup -->
+    <string name="backup_restore_unlock_button">فتح واستعادة</string> <!-- TODO: machine translated | EN: Unlock & Restore -->
+    <string name="backup_restore_unlock_headline">أدخل كلمة مرور النسخة الاحتياطية</string> <!-- TODO: machine translated | EN: Enter Backup Password -->
+    <string name="backup_restore_unlock_explanation">النسخة الاحتياطية مشفّرة ويجب فتحها بكلمة المرور التي أُنشئت بها.</string> <!-- TODO: machine translated | EN: The backup is encrypted and needs to be unlocked with the password that was used to create it. -->
+    <string name="backup_restore_unlock_password_notice">تُستخدم كلمة المرور هذه لفتح النسخة الاحتياطية فقط، ولا تُحفظ في أي مكان.</string> <!-- TODO: machine translated | EN: This password will only be used to unlock the backup and never be stored anywhere. -->
+
+    <string name="backup_restore_restoring_title">استعادة النسخة الاحتياطية</string> <!-- TODO: machine translated | EN: Restoring Backup -->
+    <string name="backup_restore_restoring_subtitle">جارٍ الاستعادة…</string> <!-- TODO: machine translated | EN: Restoring… -->
+    <string name="backup_restore_restoring_percent">%1$d%%</string> <!-- TODO: machine translated | EN: %1$d%% -->
+    <string name="backup_restore_restoring_bytes">%1$s من %2$s</string> <!-- TODO: machine translated | EN: %1$s of %2$s -->
+    <string name="backup_restore_restoring_speed">%1$s/ث</string> <!-- TODO: machine translated | EN: %1$s/s -->
+    <string name="backup_restore_restoring_files">%1$d / %2$d ملف</string> <!-- TODO: machine translated | EN: %1$d / %2$d files -->
+    <string name="backup_restore_restoring_estimating">جارٍ التقدير…</string> <!-- TODO: machine translated | EN: Estimating… -->
+    <string name="backup_restore_restoring_time_left">متبقٍ %1$s</string> <!-- TODO: machine translated | EN: %1$s left -->
+    <string name="backup_restore_restoring_keep_open">قد يستغرق هذا بعض الوقت. أبقِ التطبيق مفتوحاً.</string> <!-- TODO: machine translated | EN: This can take a while. Please keep the app open. -->
+    <string name="backup_restore_cancel">إلغاء الاستعادة</string> <!-- TODO: machine translated | EN: Cancel restore -->
+
+    <string name="backup_restore_indexing_title">جارٍ الفهرسة…</string> <!-- TODO: machine translated | EN: Indexing… -->
+    <string name="backup_restore_indexing_description">تمت استعادة كل الملفات، وجارٍ فهرسة صورك وألبوماتك.</string> <!-- TODO: machine translated | EN: All files restored, indexing your photos and albums. -->
+
+    <string name="backup_restore_canceled_headline">تم إلغاء الاستعادة</string> <!-- TODO: machine translated | EN: Restore canceled -->
+    <string name="backup_restore_canceled_description">لم تتم إضافة أي شيء من %1$s إلى خزنتك. وتم حذف كل الملفات التي استُعيدت بالفعل.</string> <!-- TODO: machine translated | EN: Nothing from %1$s was added to your vault. All files that were already restored have been deleted again. -->
+
+    <string name="backup_restore_finished_headline">تمت الاستعادة بنجاح</string> <!-- TODO: machine translated | EN: Restored successfully -->
+    <string name="backup_restore_finished_headline_one_issue">تمت الاستعادة مع مشكلة واحدة</string> <!-- TODO: machine translated | EN: Restored with 1 issue -->
+    <string name="backup_restore_finished_headline_issues">تمت الاستعادة مع %1$d مشكلات</string> <!-- TODO: machine translated | EN: Restored with %1$d issues -->
+    <string name="backup_restore_finished_failed_items">العناصر الفاشلة</string> <!-- TODO: machine translated | EN: Failed items -->
+    <string name="backup_restore_finished_unknown_error">خطأ غير معروف</string> <!-- TODO: machine translated | EN: Unknown error -->
+
+    <string name="backup_restore_error_cannot_open_title">تعذّر فتح النسخة الاحتياطية</string> <!-- TODO: machine translated | EN: Backup can not be opened -->
+    <string name="backup_restore_error_cannot_open_description">تعذّر فتح هذا الملف. تأكد من أنه نسخة احتياطية من Photok وأنه ما زال متوفراً على هذا الجهاز.</string> <!-- TODO: machine translated | EN: This file could not be opened. Make sure it is a Photok backup and still available on this device. -->
+    <string name="backup_restore_error_no_files_title">لا توجد صور في هذه النسخة الاحتياطية</string> <!-- TODO: machine translated | EN: No photos in this backup -->
+    <string name="backup_restore_error_no_files_description">لا يحتوي هذا الأرشيف على أي ملفات Photok، لذا لا يوجد ما يمكن استعادته.</string> <!-- TODO: machine translated | EN: This archive does not contain any Photok files, so there is nothing to restore. -->
+    <string name="backup_restore_error_no_metadata_title">النسخة الاحتياطية غير مكتملة</string> <!-- TODO: machine translated | EN: Backup is incomplete -->
+    <string name="backup_restore_error_no_metadata_description">لا تحتوي هذه النسخة الاحتياطية على بيانات وصفية، لذا لا يستطيع Photok معرفة محتواها.</string> <!-- TODO: machine translated | EN: This backup has no metadata, so Photok can not tell what is inside it. -->
+    <string name="backup_restore_error_unknown_title">تعذّرت قراءة النسخة الاحتياطية</string> <!-- TODO: machine translated | EN: Backup can not be read -->
+    <string name="backup_restore_error_unknown_description">حدث خطأ ما أثناء قراءة هذه النسخة الاحتياطية.</string> <!-- TODO: machine translated | EN: Something went wrong while reading this backup. -->
+    <string name="backup_restore_duplicates">صور موجودة بالفعل في خزنتك</string> <!-- TODO: machine translated | EN: Photos already in your Vault -->
+    <string name="backup_restore_duplicates_skip">تخطّيها</string> <!-- TODO: machine translated | EN: Skip them -->
+    <string name="backup_restore_duplicates_skip_description">الاحتفاظ بالنسخة الموجودة في خزنتك.</string> <!-- TODO: machine translated | EN: Keep the copy that is already in your Vault. -->
+    <string name="backup_restore_duplicates_import_again">استيرادها مرة أخرى</string> <!-- TODO: machine translated | EN: Import them again -->
+    <string name="backup_restore_duplicates_import_again_description">أضف النسخة من هذه النسخة الاحتياطية بجانب النسخة الموجودة بالفعل في خزنتك.</string> <!-- TODO: machine translated | EN: Add the copy from this backup next to the one already in your Vault. -->
+    <string name="backup_restore_not_enough_space">تحتاج هذه النسخة الاحتياطية إلى %1$s لكن المتوفر %2$s فقط. أفرغ بعض المساحة قبل الاستعادة.</string> <!-- TODO: machine translated | EN: This backup needs %1$s but only %2$s is free. Free up some space before restoring. -->
+    <string name="backup_restore_error_incomplete_title">ملف النسخة الاحتياطية غير مكتمل</string> <!-- TODO: machine translated | EN: Backup file is incomplete -->
+    <string name="backup_restore_error_incomplete_description">هذا الملف مبتور، على الأرجح بسبب تنزيل أو نسخ متوقف. أعد نقله مرة أخرى.</string> <!-- TODO: machine translated | EN: This file was cut short, most likely by an interrupted download or copy. Try transferring it again. -->
+    <string name="backup_restore_error_unsupported_version_title">النسخة الاحتياطية أحدث من التطبيق</string> <!-- TODO: machine translated | EN: Backup is too new -->
+    <string name="backup_restore_error_unsupported_version_description">أُنشئت هذه النسخة الاحتياطية بإصدار أحدث من Photok (التنسيق %1$d). حدّث Photok لاستعادتها.</string> <!-- TODO: machine translated | EN: This backup was created with a newer version of Photok (format %1$d). Update Photok to restore it. -->
+    <string name="backup_restore_finished_added_one">تمت إضافة %1$d ملف في %2$s.</string> <!-- TODO: machine translated | EN: %1$d file added in %2$s. -->
+    <string name="backup_restore_finished_added">تمت إضافة %1$d ملفات في %2$s.</string> <!-- TODO: machine translated | EN: %1$d files added in %2$s. -->
+    <string name="backup_restore_finished_albums_one">تمت استعادة %1$d ألبوم.</string> <!-- TODO: machine translated | EN: %1$d album restored. -->
+    <string name="backup_restore_finished_albums">تمت استعادة %1$d ألبومات.</string> <!-- TODO: machine translated | EN: %1$d albums restored. -->
+    <string name="backup_restore_finished_duplicates_one">تم تخطّي %1$d نسخة مكررة.</string> <!-- TODO: machine translated | EN: %1$d duplicate skipped. -->
+    <string name="backup_restore_finished_duplicates">تم تخطّي %1$d نسخ مكررة.</string> <!-- TODO: machine translated | EN: %1$d duplicates skipped. -->
+
+    <!-- NEWS -->
+    <string name="news_new_in_title">الجديد في</string>
+    <string name="news_view_changelog">مشاهدة ملف Changelog</string>
+    <string name="news_changelog_url">https://github.com/leonlatsch/Photok/releases</string>
+    <string name="news_change_kind_new">جديد</string> <!-- TODO: machine translated | EN: New -->
+    <string name="news_change_kind_improved">محسّن</string> <!-- TODO: machine translated | EN: Improved -->
+    <string name="news_change_kind_fixed">تم الإصلاح</string> <!-- TODO: machine translated | EN: Fixed -->
+    <string name="release_highlight_title">نسخ احتياطية جديدة كليًا</string> <!-- TODO: machine translated | EN: All New Backups -->
+    <string name="release_highlight_summary">أصبحت استعادة النسخة الاحتياطية الآن عملية موجّهة بملء الشاشة. كما أصبحت النسخ الاحتياطية والاستعادة أكثر موثوقية من أي وقت مضى.</string> <!-- TODO: machine translated | EN: Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever. -->
+    <string name="release_highlight_point_1">تقدّم مباشر مع السرعة والوقت المتبقي</string> <!-- TODO: machine translated | EN: Live progress, speed and time left -->
+    <string name="release_highlight_point_2">تخطَّ أو استبدل الملفات الموجودة لديك</string> <!-- TODO: machine translated | EN: Skip or replace files you already have -->
+    <string name="release_highlight_point_3">أخطاء واضحة بدلًا من فشل عام</string> <!-- TODO: machine translated | EN: Clear errors instead of a generic failure -->
+    <string name="release_highlight_point_4" formatted="false">متوافق 100% مع جميع نسخك الاحتياطية القديمة</string> <!-- TODO: machine translated | EN: 100% backwards compatible with all your old backups -->
+    <string name="release_change_title_2">إصلاحات وتحسينات متنوعة</string> <!-- TODO: machine translated | EN: Various Fixes and Improvements -->
+    <string name="release_change_summary_2">فتح قفل وإعداد أكثر سلاسة، ولم تعد لوحات المفاتيح تتعلم كلمة مرورك، ويُقفل التطبيق بشكل موثوق في الخلفية.</string> <!-- TODO: machine translated | EN: Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background. -->
+
+    <!-- Migration -->
+    <string name="migration_initial_title_welcome">مرحباً بك في</string> <!-- TODO: machine translated | EN: Welcome to -->
+    <string name="migration_initial_explaination">يقدم هذا الإصدار من Photok طريقة تشفير جديدة. للمتابعة إلى معرض الصور الخاص بك، يلزم إجراء عملية ترحيل.</string> <!-- TODO: machine translated | EN: This version of Photok introduces a new encryption method. In order to continue to your gallery, there is a migration required. -->
+    <string name="migration_initial_button">ابدأ</string> <!-- TODO: machine translated | EN: Get started -->
+
+    <string name="migration_initial_stage_backup_checklist">نسخ بياناتك احتياطياً</string> <!-- TODO: machine translated | EN: Backup your data -->
+    <string name="migration_initial_stage_backup_explanation">أنشئ نسخة احتياطية من بياناتك قبل المتابعة</string> <!-- TODO: machine translated | EN: Create a backup of your data before continuing -->
+    <string name="migration_initial_stage_backup_button">إنشاء نسخة احتياطية</string> <!-- TODO: machine translated | EN: Create backup -->
+
+    <string name="migration_initial_stage_permission_checklist">منح الإذن</string> <!-- TODO: machine translated | EN: Grant permission -->
+    <string name="migration_initial_stage_permission_explanation">يرجى منح إذن الإشعارات لتشغيل عملية الترحيل بشكل موثوق في الخلفية.</string> <!-- TODO: machine translated | EN: Please grant notification permissions in order to run the migration reliably in the background. -->
+    <string name="migration_initial_stage_permission_button">منح الإذن</string> <!-- TODO: machine translated | EN: Grant permission -->
+
+    <string name="migration_initial_stage_ready_explanation">أنت جاهز الآن</string> <!-- TODO: machine translated | EN: You\'re all set -->
+    <string name="migration_initial_stage_ready_button">بدء الترحيل</string> <!-- TODO: machine translated | EN: Start migration -->
+
+    <string name="migration_running_title">جارٍ ترحيل معرض الصور الخاص بك</string> <!-- TODO: machine translated | EN: Migrating your gallery -->
+    <string name="migration_running_progress">تمت معالجة %d من %d ملف</string> <!-- TODO: machine translated | EN: %d of %d files processed -->
+    <string name="migration_running_advice">إذا بقيت هذه الشاشة مفتوحة، ستكون عملية الترحيل أسرع</string> <!-- TODO: machine translated | EN: If this screen stays open, the migration will run faster -->
+
+    <string name="migration_done_title">اكتمل ترحيل معرض الصور</string> <!-- TODO: machine translated | EN: Gallery migration done -->
+    <string name="migration_done_progress">تم ترحيل جميع الملفات</string> <!-- TODO: machine translated | EN: All files migrated -->
+
+    <string name="migration_error_title">حدث خطأ أثناء ترحيل معرض الصور الخاص بك</string> <!-- TODO: machine translated | EN: Error while migrating your gallery -->
+    <string name="migration_error_button">إرسال تقرير الخطأ</string> <!-- TODO: machine translated | EN: Send error report -->
+
+    <string name="notification_channel_background_tasks">مهام الخلفية</string> <!-- TODO: machine translated | EN: Background Tasks -->
+
+
+
+    <!-- Biometric -->
+    <string name="biometric_unlock_title">فتح Photok</string> <!-- TODO: machine translated | EN: Unlock Photok -->
+    <string name="biometric_unlock_subtitle">تحقق من هويتك لفتح القفل</string> <!-- TODO: machine translated | EN: Verify your identity to unlock -->
+    <string name="biometric_unlock_cancel">استخدام كلمة مرور Photok</string> <!-- TODO: machine translated | EN: Use Photok password -->
+
+    <string name="biometric_unlock_setup_title">تفعيل الفتح البيومتري</string> <!-- TODO: machine translated | EN: Enable biometric unlock -->
+    <string name="biometric_unlock_setup_subtitle">لتفعيل الفتح البيومتري، قم بتأكيد هويتك</string> <!-- TODO: machine translated | EN: To enable biometric unlock, confirm your identity -->
+    <string name="biometric_unlock_error">فشل الفتح البيومتري. استخدم كلمة مرور Photok الخاصة بك.</string> <!-- TODO: machine translated | EN: Biometric unlock failed. Use your Photok password. -->
+    <string name="biometric_unlock_hint_button">الفتح البيومتري</string> <!-- TODO: machine translated | EN: Unlock with biometrics -->
+
+    <!-- Sorting -->
+    <string name="sorting_sort">فرز</string> <!-- TODO: machine translated | EN: Sort -->
+
+    <string name="sorting_order_asc_label">تصاعدي</string> <!-- TODO: machine translated | EN: Ascending -->
+    <string name="sorting_order_desc_label">تنازلي</string> <!-- TODO: machine translated | EN: Descending -->
+
+    <string name="sorting_field_import_date_label">تاريخ الاستيراد</string> <!-- TODO: machine translated | EN: Import date -->
+    <string name="sorting_field_filename_label">اسم الملف</string> <!-- TODO: machine translated | EN: Filename -->
+    <string name="sorting_field_size_label">حجم الملف</string> <!-- TODO: machine translated | EN: File size -->
+    <string name="sorting_field_added_to_album_label">تمت الإضافة إلى الألبوم</string> <!-- TODO: machine translated | EN: Added to album -->
+    <string name="sorting_field_last_modified">آخر تعديل</string> <!-- TODO: machine translated | EN: Last modified -->
+
+    <string name="sorting_restore_default">استعادة الافتراضي</string> <!-- TODO: machine translated | EN: Restore Default -->
+
+    <!-- Video Player -->
+    <string name="video_player_play">تشغيل</string> <!-- TODO: machine translated | EN: Play -->
+    <string name="video_player_pause">إيقاف مؤقت</string> <!-- TODO: machine translated | EN: Pause -->
+    <string name="video_player_mute">كتم الصوت</string> <!-- TODO: machine translated | EN: Mute -->
+    <string name="video_player_unmute">إلغاء كتم الصوت</string> <!-- TODO: machine translated | EN: Unmute -->
+
+    <!-- Telemetry -->
+    <string name="telemetry_sheet_title">ساعد في تحسين Photok</string> <!-- TODO: machine translated | EN: Help improve Photok -->
+    <string name="telemetry_sheet_paragraph_1">يمكن لـ Photok إرسال إحصاءات استخدام مجهولة الهوية بشكل اختياري للمساعدة في تحسين التطبيق.</string> <!-- TODO: machine translated | EN: Photok can optionally send anonymous usage statistics to help improve the app. -->
+    <string name="telemetry_sheet_paragraph_2">البيانات المعالجة مجهولة الهوية بالكامل ولا تسمح باستخلاص أي استنتاجات حول المعلومات الشخصية.</string> <!-- TODO: machine translated | EN: The data processed is completely anonymized and does not allow any conclusions to be drawn about personal information. -->
+    <string name="telemetry_sheet_paragraph_3">إرسال بيانات الاستخدام المجهولة اختياري ويمكن إيقافه في أي وقت من الإعدادات.</string> <!-- TODO: machine translated | EN: Sending anonymous usage data is optional and can be turned off at any time in the settings. -->
+    <string name="telemetry_learn_more">اعرف المزيد</string> <!-- TODO: machine translated | EN: Learn more -->
+    <string name="telemetry_choice_no">لا شكراً</string> <!-- TODO: machine translated | EN: No thanks -->
+    <string name="telemetry_choice_yes">مشاركة بيانات الاستخدام المجهولة</string> <!-- TODO: machine translated | EN: Share anonymous usage data -->
+    <string name="telemetry_toggle">السماح بجمع بيانات الاستخدام</string> <!-- TODO: machine translated | EN: Allow collection of usage data -->
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_get_started">ابدأ</string> <!-- TODO: machine translated | EN: Get started -->
+    <string name="onboarding_welcome_tagline">مكان آمن لصورك</string> <!-- TODO: machine translated | EN: A safe place for your photos -->
+    <string name="onboarding_welcome_feature_encrypted">مشفّرة على هاتفك بكلمة المرور الخاصة بك</string> <!-- TODO: machine translated | EN: Encrypted on your phone with your password -->
+    <string name="onboarding_welcome_feature_hidden">مخفية عن معرض الصور والتطبيقات الأخرى</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
+    <string name="onboarding_welcome_feature_offline">بلا حساب وبلا سحابة. بياناتك لا تغادر هذا الهاتف أبدًا</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
+    <string name="onboarding_password_title">كلمة المرور الخاصة بك</string> <!-- TODO: machine translated | EN: Your password -->
+    <string name="onboarding_password_subtitle">تذكّر كلمة المرور واحفظها في مكان آمن. لا يمكن إعادة تعيينها.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_confirm_label">أكّد كلمة المرور</string> <!-- TODO: machine translated | EN: Confirm password -->
+    <string name="onboarding_biometric_title">افتح بلمسة</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
+    <string name="onboarding_biometric_subtitle">افتح Photok ببصمة إصبعك بدلًا من كتابة كلمة المرور.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->
+    <string name="onboarding_biometric_enable">فعّل الفتح البيومتري</string> <!-- TODO: machine translated | EN: Enable biometric unlock -->
+    <string name="onboarding_not_now">ليس الآن</string> <!-- TODO: machine translated | EN: Not now -->
+    <string name="onboarding_recovery_phrase_use_12_words">استخدم 12 كلمة بدلًا من ذلك</string> <!-- TODO: machine translated | EN: Use 12 words instead -->
+    <string name="onboarding_recovery_phrase_use_24_words">استخدم 24 كلمة بدلًا من ذلك</string> <!-- TODO: machine translated | EN: Use 24 words instead -->
+    <string name="onboarding_add_photos_title">أمّن صورك الأولى</string> <!-- TODO: machine translated | EN: Secure your first photos -->
+    <string name="onboarding_add_photos_subtitle">كل ما تستورده يُشفَّر فورًا. أضف المزيد متى شئت.</string> <!-- TODO: machine translated | EN: Everything you import is encrypted right away. Add more whenever you like. -->
+    <string name="onboarding_add_photos_import">استورد الصور</string> <!-- TODO: machine translated | EN: Import photos -->
+    <string name="onboarding_done_title">كل شيء جاهز</string> <!-- TODO: machine translated | EN: You\'re all set -->
+    <string name="onboarding_done_subtitle">خزنتك مغلقة بإحكام. كل ما تضيفه يُشفَّر مباشرة على هذا الهاتف.</string> <!-- TODO: machine translated | EN: Your vault is sealed. Everything you add is encrypted right on this phone. -->
+    <string name="onboarding_done_open_vault">افتح خزنتي</string> <!-- TODO: machine translated | EN: Open my vault -->
+
+    <!-- Recovery Phrase — General -->
+    <string name="recovery_phrase_label">عبارة الاسترداد</string> <!-- TODO: machine translated | EN: Recovery Phrase -->
+    <string name="recovery_phrase_title">عبارة الاسترداد الخاصة بك</string> <!-- TODO: machine translated | EN: Your Recovery Phrase -->
+    <string name="recovery_phrase_description">اكتب هذه الكلمات بالترتيب واحتفظ بها في مكان آمن. يمكنك استخدام هذه العبارة لاستعادة الوصول إلى خزنتك.</string> <!-- TODO: machine translated | EN: Write down these words in order and store them somewhere safe. You can use this phrase to recover access to your vault. -->
+    <string name="recovery_phrase_save_warning">يرجى حفظ عبارة الاسترداد الخاصة بك</string> <!-- TODO: machine translated | EN: Please save your recovery phrase -->
+    <string name="recovery_phrase_create_new_confirm">سيؤدي إنشاء عبارة جديدة إلى استبدال عبارتك الحالية بشكل دائم. لن تعمل عبارتك الحالية بعد الآن لاستعادة خزنتك.</string> <!-- TODO: machine translated | EN: Creating a new phrase will permanently replace your current one. Your existing phrase will no longer work to restore your vault. -->
+
+    <!-- Recovery Phrase — Restore -->
+    <string name="recovery_phrase_forgot_password">نسيت كلمة المرور</string> <!-- TODO: machine translated | EN: Forgot password -->
+    <string name="recovery_phrase_restore_button">استعادة</string> <!-- TODO: machine translated | EN: Restore -->
+    <string name="recovery_phrase_restore_option_open_file">التحميل من ملف</string> <!-- TODO: machine translated | EN: Load from file -->
+    <string name="recovery_phrase_restore_option_scan_qr">مسح رمز QR</string> <!-- TODO: machine translated | EN: Scan QR Code -->
+    <string name="recovery_phrase_restore_option_paste">اللصق من الحافظة</string> <!-- TODO: machine translated | EN: Paste from Clipboard -->
+    <string name="recovery_phrase_restore_unlocked">تم الفتح</string> <!-- TODO: machine translated | EN: Unlocked -->
+    <string name="recovery_phrase_restore_error_generic">تعذرت استعادة الخزنة. يرجى التحقق من عبارتك والمحاولة مرة أخرى.</string> <!-- TODO: machine translated | EN: Could not restore vault. Please check your phrase and try again. -->
+    <string name="recovery_phrase_restore_error_invalid">عبارة استرداد غير صالحة. يرجى التحقق من الكلمات مرة أخرى.</string> <!-- TODO: machine translated | EN: Invalid recovery phrase. Please double-check the words. -->
+    <string name="recovery_phrase_restore_error_invalid_qr">لا يحتوي رمز QR على عبارة استرداد صالحة.</string> <!-- TODO: machine translated | EN: The QR code does not contain a valid recovery phrase. -->
+    <string name="recovery_phrase_restore_source_qr">تم المسح من رمز QR</string> <!-- TODO: machine translated | EN: Scanned from QR code -->
+    <string name="recovery_phrase_restore_source_file">تم التحميل من %1$s</string> <!-- TODO: machine translated | EN: Loaded from %1$s -->
+    <string name="recovery_phrase_restore_source_clipboard">تم اللصق من الحافظة</string> <!-- TODO: machine translated | EN: Pasted from clipboard -->
+    <string name="recovery_phrase_restore_subtitle">أدخل كلمات عبارة الاسترداد لفتح خزنتك.</string> <!-- TODO: machine translated | EN: Enter the words of your recovery phrase to unlock your vault. -->
+    <string name="recovery_phrase_restore_option_type">اكتب الكلمات</string> <!-- TODO: machine translated | EN: Type words -->
+
+    <!-- Recovery Phrase — Card -->
+    <string name="recovery_key_card_label">العبارة</string> <!-- TODO: machine translated | EN: PHRASE -->
+    <string name="recovery_key_card_scan_label">رمز QR</string> <!-- TODO: machine translated | EN: QR CODE -->
+    <string name="recovery_key_card_unlocked_label">الخزنة مفتوحة</string> <!-- TODO: machine translated | EN: VAULT UNLOCKED -->
+    <string name="recovery_key_card_word_count">%1$d كلمة</string> <!-- TODO: machine translated | EN: %1$d words -->
+    <string name="recovery_key_card_hint_show_words">اضغط على البطاقة لعرضها ككلمات</string> <!-- TODO: machine translated | EN: Tap the card to show as words -->
+    <string name="recovery_key_card_hint_show_qr">اضغط على البطاقة لعرضها كرمز QR</string> <!-- TODO: machine translated | EN: Tap the card to show as QR code -->
+    <string name="recovery_key_card_screenshot_hint">يمكنك أيضًا التقاط لقطة شاشة لرمز QR</string> <!-- TODO: machine translated | EN: You can also take a screenshot of the QR code -->
+    <string name="recovery_key_card_opening_vault">جارٍ فتح خزنتك</string> <!-- TODO: machine translated | EN: Opening your vault -->
+
+    <!-- Recovery Phrase — Save -->
+    <string name="recovery_phrase_save_to_photos">احفظ في المعرض</string> <!-- TODO: machine translated | EN: Save to gallery -->
+    <string name="recovery_phrase_qr_save_as_image">احفظ كصورة</string> <!-- TODO: machine translated | EN: Save as image -->
+    <string name="recovery_phrase_more_options">خيارات أخرى</string> <!-- TODO: machine translated | EN: More options -->
+    <string name="recovery_phrase_share_as_image">شارك كصورة</string> <!-- TODO: machine translated | EN: Share as image -->
+    <string name="recovery_phrase_save_as_text_file">احفظ كملف نصي</string> <!-- TODO: machine translated | EN: Save as text file -->
+    <string name="recovery_phrase_copy_to_clipboard">انسخ إلى الحافظة</string> <!-- TODO: machine translated | EN: Copy to clipboard -->
+    <string name="recovery_phrase_new_12_words">عبارة جديدة من 12 كلمة</string> <!-- TODO: machine translated | EN: New phrase with 12 words -->
+    <string name="recovery_phrase_new_24_words">عبارة جديدة من 24 كلمة</string> <!-- TODO: machine translated | EN: New phrase with 24 words -->
+    <string name="recovery_phrase_saved_photos_title">حُفظت في المعرض</string> <!-- TODO: machine translated | EN: Saved to gallery -->
+    <string name="recovery_phrase_saved_photos_description">ابحث عنها في Pictures/Photok. إذا كان معرض الصور ينسخ احتياطيًا إلى السحابة، فسيتم رفع الصورة أيضًا</string> <!-- TODO: machine translated | EN: Look for it in Pictures/Photok. If your gallery backs up to the cloud, the image is uploaded too -->
+    <string name="recovery_phrase_saved_to_file">حُفظت في %1$s</string> <!-- TODO: machine translated | EN: Saved to %1$s -->
+    <string name="recovery_phrase_saved_as_file">حُفظت كملف</string> <!-- TODO: machine translated | EN: Saved as file -->
+    <string name="recovery_phrase_saved_file_description">ستجدها في المجلد الذي اخترته</string> <!-- TODO: machine translated | EN: Find it in the folder you picked -->
+    <string name="recovery_phrase_shared_with">تمت المشاركة مع %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
+    <string name="recovery_phrase_shared">تمت المشاركة</string> <!-- TODO: machine translated | EN: Shared -->
+    <string name="recovery_phrase_shared_description">تأكّد من وصولها إلى حيث أرسلتها</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
+    <string name="recovery_phrase_copied_title">نُسخت إلى الحافظة</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
+    <string name="recovery_phrase_copied_description">الصقها في مكان آمن خارج هذا الهاتف</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
+    <string name="recovery_phrase_screenshot_title">تم التقاط لقطة الشاشة</string> <!-- TODO: machine translated | EN: Screenshot taken -->
+    <string name="recovery_phrase_screenshot_description">ابحث عنها في ألبوم لقطات الشاشة</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
+</resources>

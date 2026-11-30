@@ -1,0 +1,491 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~   Copyright 2020–2026 Leon Latsch
+  ~
+  ~   Licensed under the Apache License, Version 2.0 (the "License");
+  ~   you may not use this file except in compliance with the License.
+  ~   You may obtain a copy of the License at
+  ~
+  ~        http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~   Unless required by applicable law or agreed to in writing, software
+  ~   distributed under the License is distributed on an "AS IS" BASIS,
+  ~   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~   See the License for the specific language governing permissions and
+  ~   limitations under the License.
+  -->
+
+<resources>
+    <!-- COMMON -->
+    <string name="common_copyright_notice">Direitos autorais \u00A9 2020-2026 Leon Latsch</string>
+    <string name="common_slash">/</string>
+    <string name="common_percent">%</string>
+    <string name="common_password">Senha</string>
+    <string name="common_delete">Excluir</string>
+    <string name="common_export">Exportar</string>
+    <string name="common_error">Houve um erro. Por favor, tente de novo.</string>
+    <string name="common_yes">Sim</string>
+    <string name="common_no">Não</string>
+    <string name="common_ok">OK</string>
+    <string name="common_are_you_sure">Tem certeza?</string>
+    <string name="common_more">Mais</string>
+    <string name="common_cancel">Cancelar</string>
+    <string name="common_canceling">Cancelando…</string> <!-- TODO: machine translated | EN: Canceling… -->
+    <string name="common_create">Criar</string>
+    <string name="common_empty">Esvaziar</string>
+    <string name="common_rename">Renomear</string>
+    <string name="common_try_again">Tentar novamente</string>
+    <string name="common_continue">Continuar</string>
+    <string name="common_hold_to_confirm">Mantenha pressionado para confirmar</string>
+    <string name="common_back">Voltar</string> <!-- TODO: machine translated | EN: Back -->
+    <string name="common_done">Concluído</string> <!-- TODO: machine translated | EN: Done -->
+    <string name="common_press_back_again_to_exit">Toque em Voltar novamente para sair</string> <!-- TODO: machine translated | EN: Press back again to exit -->
+
+    <!-- IMPORT -->
+    <string name="import_importing">Importando arquivo(s)</string>
+    <string name="import_sharted_question">Você quer importar %1$d arquivo(s)?</string>
+
+    <!-- SETUP -->
+    <string name="setup_enter_password">Digitar sua senha</string>
+    <string name="setup_confirm_password">Confirmar sua senha</string>
+    <string name="setup_password_match_warning">\u26A0 Senhas não correspondem</string>
+    <string name="setup_password_strength_very_weak">Muito fraca</string> <!-- TODO: machine translated | EN: Very weak -->
+    <string name="setup_password_strength_weak">Fraca</string> <!-- TODO: machine translated | EN: Weak -->
+    <string name="setup_password_strength_moderate">Moderada</string> <!-- TODO: machine translated | EN: Moderate -->
+    <string name="setup_password_strength_strong">Forte</string> <!-- TODO: machine translated | EN: Strong -->
+    <string name="setup_password_strength_very_strong">Muito forte</string> <!-- TODO: machine translated | EN: Very strong -->
+    <string name="setup_password_strength_crack_time">Quebrada em %1$s</string> <!-- TODO: machine translated | EN: Cracked in %1$s -->
+    <string name="setup_password_strength_crack_time_universe">Mais tempo do que o universo existe</string> <!-- TODO: machine translated | EN: Longer than the universe has existed -->
+    <string name="setup_password_crack_time_info_title">Como o tempo para quebrar é calculado?</string> <!-- TODO: machine translated | EN: How is time to crack calculated? -->
+    <string name="setup_password_crack_time_info_patterns_title">Análise de padrões</string> <!-- TODO: machine translated | EN: Pattern analysis -->
+    <string name="setup_password_crack_time_info_patterns_body">O zxcvbn procura senhas comuns, palavras, nomes e padrões e conta quantas tentativas são necessárias.</string> <!-- TODO: machine translated | EN: zxcvbn checks for common passwords, words, names and patterns and counts the guesses needed. -->
+    <string name="setup_password_crack_time_info_attack_title">Lento de propósito</string> <!-- TODO: machine translated | EN: Slow by design -->
+    <string name="setup_password_crack_time_info_attack_body">O PBKDF2 deixa cada tentativa lenta. Consideramos uma placa de vídeo de ponta com cerca de %1$s tentativas por segundo. Várias placas são mais rápidas.</string> <!-- TODO: machine translated | EN: PBKDF2 makes every guess slow. We assume one high-end graphics card with about %1$s guesses per second. Several cards are faster. -->
+    <string name="setup_password_crack_time_info_details_title">Detalhes técnicos</string> <!-- TODO: machine translated | EN: Technical details -->
+    <string name="setup_password_crack_time_info_kdf">Derivação de chave</string> <!-- TODO: machine translated | EN: Key derivation -->
+    <string name="setup_password_crack_time_info_iterations">Iterações</string> <!-- TODO: machine translated | EN: Iterations -->
+    <string name="setup_password_crack_time_info_attack_speed">Velocidade de ataque</string> <!-- TODO: machine translated | EN: Attack speed -->
+    <string name="setup_password_crack_time_info_attack_speed_value">%1$s tentativas/s</string> <!-- TODO: machine translated | EN: %1$s guesses/s -->
+    <string name="setup_password_crack_time_info_learn_more">Saiba mais</string> <!-- TODO: machine translated | EN: Learn more -->
+    <string name="setup_password_crack_time_info_link_zxcvbn4j">zxcvbn4j no GitHub</string> <!-- TODO: machine translated | EN: zxcvbn4j on GitHub -->
+    <string name="setup_password_crack_time_info_link_zxcvbn">zxcvbn do Dropbox</string> <!-- TODO: machine translated | EN: zxcvbn by Dropbox -->
+    <string name="setup_password_crack_time_info_link_encryption">Como o Photok criptografa seus arquivos</string> <!-- TODO: machine translated | EN: How Photok encrypts your files -->
+
+    <!-- UNLOCK -->
+    <string name="unlock_title">Desbloquear seu cofre</string>
+    <string name="unlock_enter_password">Digitar a senha</string>
+    <string name="unlock_button">Desbloquear</string>
+    <string name="unlock_wrong_password">\u26A0 Senha incorreta</string>
+
+    <!-- GALLERY -->
+    <string name="gallery_placeholder">Não há arquivos em seu cofre</string>
+    <string name="gallery_all_photos_label">Todos os arquivos</string>
+    <string name="gallery_albums_label">Álbuns</string>
+    <string name="gallery_albums_placeholder">Criar seu primeiro álbum</string>
+    <string name="gallery_albums_create_title">Criar Álbum</string>
+    <string name="gallery_albums_rename_title">Renomear Álbum</string>
+    <string name="gallery_albums_create_placeholder">Tarefa de casa ;)</string>
+    <string name="gallery_albums_select_title">Selecionar um Álbum</string>
+    <string name="gallery_albums_deleted">Álbum excluído</string> 
+    <string name="gallery_albums_photos_added">%1$d itens adicionados</string>
+    <string name="gallery_albums_show_as_grid">Mostrar álbuns em grade</string> <!-- TODO: machine translated | EN: Show albums as grid -->
+    <string name="gallery_albums_show_as_list">Mostrar álbuns em lista</string> <!-- TODO: machine translated | EN: Show albums as list -->
+    <string name="gallery_albums_empty_album">Álbum vazio</string> <!-- TODO: machine translated | EN: Empty album -->
+    <string name="magic_fab_new_album_label">Novo Álbum</string>
+
+    <!-- IMPORT MENU -->
+    <string name="import_menu_fab_label">Importar</string>
+    <string name="import_menu_new_files_title">Importar novos arquivos</string>
+    <string name="import_menu_new_files_description">Importar fotos e vídeos da sua galeria.</string>
+    <string name="import_menu_restore_title">Restaurar backup</string>
+    <string name="import_menu_restore_description">Restaurar um backup Photok. Arquivos serão adicionados aos seus arquivos atuais.</string>
+    <string name="import_menu_delete_warning">Arquivos importados serão excluídos</string>
+    <string name="import_menu_album_tooltip">Os arquivos serão adicionados à \"%s\" depois da importação</string>
+
+    <!-- PROCESS -->
+    <string name="process_close">Fechar</string>
+    <string name="process_abort">Cancelar</string>
+    <string name="process_finished">Concluído</string>
+    <string name="process_initialize">Preparando…</string>
+    <string name="process_aborted">Cancelado</string>
+    <string name="process_failures_occurred">\u26A0 Alguns elementos não puderam ser processados</string>
+
+    <!-- VIEW PHOTO -->
+    <string name="view_photo_detail_title">Detalhes</string>
+    <string name="view_photo_detail_file_name_label">Nome do arquivo</string>
+    <string name="view_photo_detail_import_at_label">Importado em</string>
+    <string name="view_photo_detail_file_type_label">Tipo do arquivo</string>
+    <string name="view_photo_detail_size_label">Tamanho do arquivo</string>
+    <string name="view_photo_detail_last_modified">Última modificação</string>
+    <string name="view_photo_loop_video_disabled">Looping desativado</string>
+    <string name="view_photo_loop_video_enabled">Looping ativado</string>
+    <string name="view_photo_video_playback_speed">Velocidade de reprodução</string>
+
+    <!-- MAIN MENU -->
+    <string name="menu_main_settings">Configurações</string>
+
+    <!-- MULTI SELECT MENU -->
+    <string name="menu_ms_select_all">Selecionar tudo</string>
+    <string name="menu_ms_info">%1$d item(s) selecionado(s)</string>
+    <string name="menu_ms_add_to_album">Adicionar ao álbum</string>
+    <string name="menu_ms_remove_from_album">Remover do álbum</string>
+    <string name="menu_ms_pin">Fixar no topo</string>
+    <string name="menu_ms_unpin">Desfixar</string>
+    <string name="viewer_pin_confirmation">Fixado no topo</string>
+    <string name="viewer_unpin_confirmation">Removido dos fixados</string>
+
+    <!-- DELETE -->
+    <string name="delete_are_you_sure">Tem certeza que quer <b>excluir</b> %1$d o(s) arquivo(s)?</string>
+    <string name="delete_are_you_sure_this">Tem certeza que quer <b>excluir</b> este arquivo?</string>
+    <string name="delete_deleting">Excluindo o(s) arquivo(s)…</string>
+
+    <!-- EXPORT -->
+    <string name="export_are_you_sure">Tem certeza que quer <b>exportar</b> %1$d o(s) arquivo(s), de volta à sua galeria?</string>
+    <string name="export_are_you_sure_this">Tem certeza que quer <b>exportar</b> este arquivo, de volta à sua galeria?</string>
+    <string name="export_and_delete_are_you_sure">Tem certeza que quer <b>exportar</b> %1$d arquivo(s) de volta à galeria e excluí-los?</string>
+    <string name="export_and_delete_are_you_sure_this">Tem certeza que quer <b>exportar</b> esse arquivo de volta à galeria e excluí-lo?</string>
+    <string name="export_exporting">Exportando o(s) arquivo(s)…</string>
+
+    <!-- ABOUT -->
+    <string name="about_version">Versão:</string>
+    <string name="about_developed_by">Desenvolvido por:</string>
+    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_website_url">https://leonlatsch.dev</string>
+    <string name="about_third_party">Software de terceiros</string>
+    <string name="about_privacy_policy">Política de Privacidade</string>
+    <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+
+    <!-- SETTINGS -->
+    <string name="settings_title">Configurações</string>
+
+    <string name="settings_category_app">App</string>
+    <string name="settings_app_design_title">Design</string>
+    <string name="settings_app_design_system_default">Adaptado do sistema</string>
+    <string name="settings_app_design_system_light">Claro</string>
+    <string name="settings_app_design_system_dark">Escuro</string>
+    <string name="settings_gallery_start_page_title">Página inicial</string>
+    <string name="settings_app_language_title">Idioma</string> <!-- TODO: machine translated | EN: Language -->
+    <string name="settings_app_language_summary">Altere o idioma do aplicativo</string> <!-- TODO: machine translated | EN: Change the language of the app -->
+
+    <string name="settings_category_security">Segurança</string>
+    <string name="settings_security_allow_screenshots_title">Permitir as capturas da tela</string>
+    <string name="settings_security_allow_screenshots_summary">Permitir a captura da tela.</string>
+    <string name="settings_security_change_password_summary">Alterar sua senha</string>
+    <string name="settings_security_biometric_title">Desbloqueio por biometria</string>
+    <string name="settings_security_biometric_summary">Desbloqueie Photok com autentificação biométrica.</string>
+    <string name="settings_security_biometric_not_available">Desbloqueio por biometria não disponível</string>
+    <string name="settings_security_recovery_phrase_title">Frase de recuperação</string>
+    <string name="settings_security_recovery_phrase_summary">Gerenciar sua frase de recuperação.</string>
+    <string name="settings_security_timeout_title">O tempo limite de bloqueio automático</string>
+    <string name="settings_security_timeout_immediately">Imediatamente</string>
+    <string name="settings_security_timeout_one_minute">1 minuto</string>
+    <string name="settings_security_timeout_two_minute">2 minutos</string>
+    <string name="settings_security_timeout_five_minute">5 minutos</string>
+    <string name="settings_security_timeout_ten_minute">10 minutos</string>
+    <string name="settings_security_timeout_never">Nunca</string>
+    <string name="settings_security_launch_code_title">Código de iniciação secreta</string>
+    <string name="settings_security_launch_code_summary">Código secreto para iniciar o Photok direto do discador.</string>
+    <string name="settings_security_launch_code_message">Digite *#*#[seu código]#*#* em discador para iniciar o Photok.</string>
+    <string name="settings_security_hide_app_title">Ocultar o App</string>
+    <string name="settings_security_hide_app_summary">Ocultar o ícone do App de menu dos aplicativos.</string>
+
+    <string name="settings_category_advanced">Avançado</string>
+    <string name="settings_category_advanced_summary">Use com cuidado</string>
+    <string name="settings_advanced_reset_title">Resetar o cofre</string>
+    <string name="settings_advanced_reset_summary">Excluir os dados e redefinir a senha</string>
+    <string name="settings_advanced_reset_confirmation">Você REALMENTE quer resetar seu cofre? Todos os dados serão perdidos!</string>
+    <string name="settings_advanced_backup_title">Backup</string>
+    <string name="settings_advanced_backup_summary">Criar um Backup do seu cofre</string>
+    <string name="settings_advanced_delete_imported_title">Exclua os arquivos importados</string>
+    <string name="settings_advanced_delete_imported_summary">Exclua os arquivos depois de importá-los</string>
+
+    <string name="settings_other_title">Outros</string>
+    <string name="settings_other_feedback_title">Feedback</string>
+    <string name="settings_other_feedback_summary">Envie-me um e-mail com o feedback</string>
+    <string name="settings_other_feedback_mail_subject">Feedback para Photok</string>
+    <string name="settings_other_feedback_mail_body">Escreva um feedback sobre Photok :)</string>
+    <string name="settings_other_feedback_mail_emailaddress">support@photok.app</string>
+
+
+
+    <string name="settings_other_sourcecode_title">Código fonte</string>
+    <string name="settings_other_sourcecode_summary">Contribuir para o Photok</string>
+    <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
+    <string name="settings_other_credits_title">Créditos</string>
+    <string name="settings_other_credits_summary">Colaboradores e créditos</string>
+    <string name="settings_other_telemetry_title">Coleta de dados</string>
+    <string name="settings_other_telemetry_summary">Gerencie a coleta de dados de uso</string>
+    <string name="settings_other_about_title">Sobre</string>
+    <string name="settings_other_about_summary">Informações sobre o Photok</string>
+
+    <!-- CREDITS -->
+    <string name="credits_contributors_title">Colaboradores</string>
+    <string name="credits_contributors_hint">Visite o Photok no GitHub para ver todos os colaboradores</string>
+    <string name="credits_icons_title">Ícones</string>
+
+    <!-- CHANGE PASSWORD -->
+    <string name="change_password_title">Alterar sua senha</string>
+    <string name="change_password_old_password">Senha antiga</string>
+    <string name="change_password_check">Verificar</string>
+    <string name="change_password_enter_new_password">Digitar sua nova senha</string>
+    <string name="change_password_confirm_new_password">Confirmar sua nova senha</string>
+    <string name="change_password_button">Alterar a senha</string>
+    <string name="change_password_done">A senha foi alterada</string>
+    <string name="change_password_recovery_phrase_used">Frase de recuperação usada — antiga verificação por senha não necessária</string>
+
+    <!-- HIDE APP -->
+    <string name="hide_app_title_hide">Ocultar o Photok</string>
+    <string name="hide_app_title_show">Mostrar o Photok</string>
+    <string name="hide_app_status_label">Photok é atualmente:</string>
+    <string name="hide_app_status_visible">VISÍVEL</string>
+    <string name="hide_app_status_hidden">OCULTO</string>
+    <string name="hide_app_app_name_stealth">Telefone</string>
+    <string name="hide_app_confirm_hide">Você realmente quer ocultar o Photok?</string>
+    <string name="hide_app_confirm_show">Você quer mostrar o Photok de novo?</string>
+    <string name="hide_app_hint">Uma vez ocultado, o Photok só pode ser iniciado via discador, com o código secreto.</string>
+    <string name="settings_security_launch_code_prefix">*#*#</string>
+    <string name="settings_security_launch_code_suffix">#*#*</string>
+    <string name="hide_app_hint_current_code">Código de iniciação atual:</string>
+
+    <!-- BACKUP -->
+    <string name="backup_processing_title">Criando o Backup…</string>
+    <string name="backup_confirm_password">Confirme sua senha para criar um backup.</string>
+
+    <!-- BACKUP RESTORE -->
+    <string name="backup_restore_title">Restaurar Backup</string> <!-- TODO: machine translated | EN: Restore Backup -->
+    <string name="backup_restore_validating">Validando…</string> <!-- TODO: machine translated | EN: Validating… -->
+    <string name="backup_restore_invalid">Backup inválido</string> <!-- TODO: machine translated | EN: Invalid backup -->
+
+    <string name="backup_restore_stats">Estatísticas</string> <!-- TODO: machine translated | EN: Stats -->
+    <string name="backup_restore_stats_photos">Fotos</string> <!-- TODO: machine translated | EN: Photos -->
+    <string name="backup_restore_stats_videos">Vídeos</string> <!-- TODO: machine translated | EN: Videos -->
+    <string name="backup_restore_stats_albums">Álbuns</string> <!-- TODO: machine translated | EN: Albums -->
+    <string name="backup_restore_stats_size">Tamanho</string> <!-- TODO: machine translated | EN: Size -->
+
+    <string name="backup_restore_archive">Arquivo</string> <!-- TODO: machine translated | EN: Archive -->
+    <string name="backup_restore_archive_created">Criado em</string> <!-- TODO: machine translated | EN: Created -->
+    <string name="backup_restore_archive_encryption">Criptografia</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_compatibility">Compatibilidade</string> <!-- TODO: machine translated | EN: Compatibility -->
+    <string name="backup_restore_compatibility_up_to_date">Atualizado (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
+    <string name="backup_restore_compatibility_backwards">Compatível com versões anteriores (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->
+
+    <string name="backup_restore_unlock_title">Desbloquear Backup</string> <!-- TODO: machine translated | EN: Unlock Backup -->
+    <string name="backup_restore_unlock_button">Desbloquear &amp; Restaurar</string> <!-- TODO: machine translated | EN: Unlock & Restore -->
+    <string name="backup_restore_unlock_headline">Digite a senha do backup</string> <!-- TODO: machine translated | EN: Enter Backup Password -->
+    <string name="backup_restore_unlock_explanation">O backup é criptografado e precisa ser desbloqueado com a senha usada para criá-lo.</string> <!-- TODO: machine translated | EN: The backup is encrypted and needs to be unlocked with the password that was used to create it. -->
+    <string name="backup_restore_unlock_password_notice">Esta senha será usada apenas para desbloquear o backup e nunca será armazenada em lugar algum.</string> <!-- TODO: machine translated | EN: This password will only be used to unlock the backup and never be stored anywhere. -->
+
+    <string name="backup_restore_restoring_title">Restaurando Backup</string> <!-- TODO: machine translated | EN: Restoring Backup -->
+    <string name="backup_restore_restoring_subtitle">Restaurando…</string> <!-- TODO: machine translated | EN: Restoring… -->
+    <string name="backup_restore_restoring_percent">%1$d%%</string> <!-- TODO: machine translated | EN: %1$d%% -->
+    <string name="backup_restore_restoring_bytes">%1$s de %2$s</string> <!-- TODO: machine translated | EN: %1$s of %2$s -->
+    <string name="backup_restore_restoring_speed">%1$s/s</string> <!-- TODO: machine translated | EN: %1$s/s -->
+    <string name="backup_restore_restoring_files">%1$d / %2$d arquivos</string> <!-- TODO: machine translated | EN: %1$d / %2$d files -->
+    <string name="backup_restore_restoring_estimating">Calculando…</string> <!-- TODO: machine translated | EN: Estimating… -->
+    <string name="backup_restore_restoring_time_left">%1$s restantes</string> <!-- TODO: machine translated | EN: %1$s left -->
+    <string name="backup_restore_restoring_keep_open">Isso pode demorar um pouco. Mantenha o app aberto.</string> <!-- TODO: machine translated | EN: This can take a while. Please keep the app open. -->
+    <string name="backup_restore_cancel">Cancelar restauração</string> <!-- TODO: machine translated | EN: Cancel restore -->
+
+    <string name="backup_restore_indexing_title">Indexando…</string> <!-- TODO: machine translated | EN: Indexing… -->
+    <string name="backup_restore_indexing_description">Todos os arquivos foram restaurados, indexando suas fotos e álbuns.</string> <!-- TODO: machine translated | EN: All files restored, indexing your photos and albums. -->
+
+    <string name="backup_restore_canceled_headline">Restauração cancelada</string> <!-- TODO: machine translated | EN: Restore canceled -->
+    <string name="backup_restore_canceled_description">Nada de %1$s foi adicionado ao seu cofre. Todos os arquivos que já tinham sido restaurados foram excluídos novamente.</string> <!-- TODO: machine translated | EN: Nothing from %1$s was added to your vault. All files that were already restored have been deleted again. -->
+
+    <string name="backup_restore_finished_headline">Restaurado com sucesso</string> <!-- TODO: machine translated | EN: Restored successfully -->
+    <string name="backup_restore_finished_headline_one_issue">Restaurado com 1 problema</string> <!-- TODO: machine translated | EN: Restored with 1 issue -->
+    <string name="backup_restore_finished_headline_issues">Restaurado com %1$d problemas</string> <!-- TODO: machine translated | EN: Restored with %1$d issues -->
+    <string name="backup_restore_finished_failed_items">Itens com falha</string> <!-- TODO: machine translated | EN: Failed items -->
+    <string name="backup_restore_finished_unknown_error">Erro desconhecido</string> <!-- TODO: machine translated | EN: Unknown error -->
+
+    <string name="backup_restore_error_cannot_open_title">Não foi possível abrir o backup</string> <!-- TODO: machine translated | EN: Backup can not be opened -->
+    <string name="backup_restore_error_cannot_open_description">Não foi possível abrir este arquivo. Verifique se ele é um backup do Photok e se ainda está disponível neste dispositivo.</string> <!-- TODO: machine translated | EN: This file could not be opened. Make sure it is a Photok backup and still available on this device. -->
+    <string name="backup_restore_error_no_files_title">Nenhuma foto neste backup</string> <!-- TODO: machine translated | EN: No photos in this backup -->
+    <string name="backup_restore_error_no_files_description">Este arquivo não contém nenhum arquivo do Photok, então não há nada para restaurar.</string> <!-- TODO: machine translated | EN: This archive does not contain any Photok files, so there is nothing to restore. -->
+    <string name="backup_restore_error_no_metadata_title">O backup está incompleto</string> <!-- TODO: machine translated | EN: Backup is incomplete -->
+    <string name="backup_restore_error_no_metadata_description">Este backup não tem metadados, então o Photok não consegue saber o que há dentro dele.</string> <!-- TODO: machine translated | EN: This backup has no metadata, so Photok can not tell what is inside it. -->
+    <string name="backup_restore_error_unknown_title">Não foi possível ler o backup</string> <!-- TODO: machine translated | EN: Backup can not be read -->
+    <string name="backup_restore_error_unknown_description">Algo deu errado ao ler este backup.</string> <!-- TODO: machine translated | EN: Something went wrong while reading this backup. -->
+    <string name="backup_restore_duplicates">Fotos que já estão no seu cofre</string> <!-- TODO: machine translated | EN: Photos already in your Vault -->
+    <string name="backup_restore_duplicates_skip">Ignorar</string> <!-- TODO: machine translated | EN: Skip them -->
+    <string name="backup_restore_duplicates_skip_description">Manter a cópia que já está no seu cofre.</string> <!-- TODO: machine translated | EN: Keep the copy that is already in your Vault. -->
+    <string name="backup_restore_duplicates_import_again">Importar novamente</string> <!-- TODO: machine translated | EN: Import them again -->
+    <string name="backup_restore_duplicates_import_again_description">Adicionar a cópia deste backup ao lado da que já está no seu cofre.</string> <!-- TODO: machine translated | EN: Add the copy from this backup next to the one already in your Vault. -->
+    <string name="backup_restore_not_enough_space">Este backup precisa de %1$s, mas só há %2$s livres. Libere espaço antes de restaurar.</string> <!-- TODO: machine translated | EN: This backup needs %1$s but only %2$s is free. Free up some space before restoring. -->
+    <string name="backup_restore_error_incomplete_title">O arquivo de backup está incompleto</string> <!-- TODO: machine translated | EN: Backup file is incomplete -->
+    <string name="backup_restore_error_incomplete_description">Este arquivo foi cortado, provavelmente por um download ou cópia interrompida. Tente transferi-lo novamente.</string> <!-- TODO: machine translated | EN: This file was cut short, most likely by an interrupted download or copy. Try transferring it again. -->
+    <string name="backup_restore_error_unsupported_version_title">O backup é muito novo</string> <!-- TODO: machine translated | EN: Backup is too new -->
+    <string name="backup_restore_error_unsupported_version_description">Este backup foi criado com uma versão mais nova do Photok (formato %1$d). Atualize o Photok para restaurá-lo.</string> <!-- TODO: machine translated | EN: This backup was created with a newer version of Photok (format %1$d). Update Photok to restore it. -->
+    <string name="backup_restore_finished_added_one">%1$d arquivo adicionado em %2$s.</string> <!-- TODO: machine translated | EN: %1$d file added in %2$s. -->
+    <string name="backup_restore_finished_added">%1$d arquivos adicionados em %2$s.</string> <!-- TODO: machine translated | EN: %1$d files added in %2$s. -->
+    <string name="backup_restore_finished_albums_one">%1$d álbum restaurado.</string> <!-- TODO: machine translated | EN: %1$d album restored. -->
+    <string name="backup_restore_finished_albums">%1$d álbuns restaurados.</string> <!-- TODO: machine translated | EN: %1$d albums restored. -->
+    <string name="backup_restore_finished_duplicates_one">%1$d duplicata ignorada.</string> <!-- TODO: machine translated | EN: %1$d duplicate skipped. -->
+    <string name="backup_restore_finished_duplicates">%1$d duplicatas ignoradas.</string> <!-- TODO: machine translated | EN: %1$d duplicates skipped. -->
+
+    <!-- NEWS -->
+    <string name="news_new_in_title">Novo em</string>
+    <string name="news_view_changelog">Ver registro de mudanças</string>
+    <string name="news_changelog_url">https://github.com/leonlatsch/Photok/releases</string>
+    <string name="news_change_kind_new">Novo</string> <!-- TODO: machine translated | EN: New -->
+    <string name="news_change_kind_improved">Melhorado</string> <!-- TODO: machine translated | EN: Improved -->
+    <string name="news_change_kind_fixed">Corrigido</string> <!-- TODO: machine translated | EN: Fixed -->
+    <string name="release_highlight_title">Backups totalmente novos</string> <!-- TODO: machine translated | EN: All New Backups -->
+    <string name="release_highlight_summary">Restaurar um backup agora é um fluxo guiado em tela cheia. Backups e restaurações também estão mais confiáveis do que nunca.</string> <!-- TODO: machine translated | EN: Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever. -->
+    <string name="release_highlight_point_1">Progresso ao vivo, velocidade e tempo restante</string> <!-- TODO: machine translated | EN: Live progress, speed and time left -->
+    <string name="release_highlight_point_2">Pule ou substitua arquivos que você já tem</string> <!-- TODO: machine translated | EN: Skip or replace files you already have -->
+    <string name="release_highlight_point_3">Erros claros em vez de uma falha genérica</string> <!-- TODO: machine translated | EN: Clear errors instead of a generic failure -->
+    <string name="release_highlight_point_4" formatted="false">100% compatível com todos os seus backups antigos</string> <!-- TODO: machine translated | EN: 100% backwards compatible with all your old backups -->
+    <string name="release_change_title_2">Várias correções e melhorias</string> <!-- TODO: machine translated | EN: Various Fixes and Improvements -->
+    <string name="release_change_summary_2">Desbloqueio e configuração mais fluidos, os teclados não aprendem mais sua senha e o app bloqueia de forma confiável em segundo plano.</string> <!-- TODO: machine translated | EN: Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background. -->
+
+    <!-- Recovery Menu -->
+    <string name="settings_advanced_delete_exported_title">Excluir arquivos exportados</string>
+    <string name="settings_advanced_delete_exported_summary">Excluir arquivos depois de exportá-los</string>
+
+
+    <!-- Migration -->
+    <string name="migration_initial_title_welcome">Bem-vindo(a) ao</string>
+    <string name="migration_initial_explaination">Essa versão do Photok traz um novo método de encriptação. Para seguir à sua galeria, é preciso realizar uma migração de dados.</string>
+    <string name="migration_initial_button">Começar</string>
+  
+    <string name="migration_initial_stage_backup_checklist">Faça backup de seus dados</string>
+    <string name="migration_initial_stage_backup_explanation">Criar um backup de seus dados antes de continuar</string>
+    <string name="migration_initial_stage_backup_button">Criar backup</string>
+
+    <string name="migration_initial_stage_permission_checklist">Conceder permissão</string>
+    <string name="migration_initial_stage_permission_explanation">Conceda permissão às notificações para realizar a migração segura em segundo plano.</string>
+    <string name="migration_initial_stage_permission_button">Conceder permissão</string> 
+
+    <string name="migration_initial_stage_ready_explanation">Tudo pronto</string>
+    <string name="migration_initial_stage_ready_button">Começar migração</string>
+
+    <string name="migration_running_title">Migrando sua galeria</string>
+    <string name="migration_running_progress">%d de %d arquivos migrados</string>
+    <string name="migration_running_advice">Se essa tela continuar aberta, a migração será realizada mais rápido</string>
+
+    <string name="migration_done_title">Migração da galeria finalizada</string>
+    <string name="migration_done_progress">Todos os arquivos foram migrados</string>
+
+    <string name="migration_error_title">Erro durante migração de sua galeria</string> 
+    <string name="migration_error_button">Enviar relatório de erro</string>
+
+    <string name="notification_channel_background_tasks">Tarefas em segundo plano</string>
+
+
+    <!-- Biometric -->
+    <string name="biometric_unlock_title">Desbloquear Photok</string>
+    <string name="biometric_unlock_subtitle">Verifique sua identidade antes de desbloquear</string>
+    <string name="biometric_unlock_cancel">Use sua senha Photok</string>
+
+    <string name="biometric_unlock_setup_title">Ative o desbloqueio por biometria</string>
+    <string name="biometric_unlock_setup_subtitle">Para ativar o desbloqueio por biometria, confirme sua identidade</string>
+    <string name="biometric_unlock_error">O desbloqueio por biometria falhou. Use sua senha Photok.</string>
+    <string name="biometric_unlock_hint_button">Desbloqueie por biometria</string>
+
+    <!-- Sorting -->
+    <string name="sorting_sort">Organizar</string>
+
+    <string name="sorting_order_asc_label">Crescente</string>
+    <string name="sorting_order_desc_label">Decrescente</string>
+
+    <string name="sorting_field_import_date_label">Data de importação</string>
+    <string name="sorting_field_filename_label">Nome</string>
+    <string name="sorting_field_size_label">Tamanho</string>
+    <string name="sorting_field_added_to_album_label">Adicionado no álbum</string>
+    <string name="sorting_field_last_modified">Última modificação</string>
+
+    <string name="sorting_restore_default">Voltar ao padrão</string>
+
+    <!-- Video Player -->
+    <string name="video_player_play">Play</string>
+    <string name="video_player_pause">Pausar</string>
+    <string name="video_player_mute">Mutar</string>
+    <string name="video_player_unmute">Desmutar</string>
+
+    <!-- Telemetry -->
+    <string name="telemetry_sheet_title">Ajude a melhorar o Photok</string>
+    <string name="telemetry_sheet_paragraph_1">Photok pode, de forma opcional, enviar estatísticas de uso para melhorar o app.</string>
+    <string name="telemetry_sheet_paragraph_2">Os dados processados são anonimizados e não permitem a realização de nenhuma conclusão sobre o perfil do usuário.</string>
+    <string name="telemetry_sheet_paragraph_3">Enviar dados anônimos de uso é opcional e pode ser desligado a qualquer momento nas configurações.</string>
+    <string name="telemetry_learn_more">Saiba mais</string>
+    <string name="telemetry_choice_no">Não, obrigado</string>
+    <string name="telemetry_choice_yes">Compartilhar anônimamente dados de uso</string>
+    <string name="telemetry_toggle">Permitir coleta de dados de uso</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_get_started">Começar</string> <!-- TODO: machine translated | EN: Get started -->
+    <string name="onboarding_welcome_tagline">Um lugar seguro para suas fotos</string> <!-- TODO: machine translated | EN: A safe place for your photos -->
+    <string name="onboarding_welcome_feature_encrypted">Criptografadas no seu celular com a sua senha</string> <!-- TODO: machine translated | EN: Encrypted on your phone with your password -->
+    <string name="onboarding_welcome_feature_hidden">Escondidas da sua galeria e de outros apps</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
+    <string name="onboarding_welcome_feature_offline">Sem conta, sem nuvem. Seus dados nunca saem deste celular</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
+    <string name="onboarding_password_title">Sua senha</string> <!-- TODO: machine translated | EN: Your password -->
+    <string name="onboarding_password_subtitle">Lembre da sua senha e guarde-a bem. Ela não pode ser redefinida.</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_confirm_label">Confirmar senha</string> <!-- TODO: machine translated | EN: Confirm password -->
+    <string name="onboarding_biometric_title">Desbloqueie com um toque</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
+    <string name="onboarding_biometric_subtitle">Desbloqueie o Photok com sua digital em vez de digitar a senha.</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->
+    <string name="onboarding_biometric_enable">Ativar desbloqueio por biometria</string> <!-- TODO: machine translated | EN: Enable biometric unlock -->
+    <string name="onboarding_not_now">Agora não</string> <!-- TODO: machine translated | EN: Not now -->
+    <string name="onboarding_recovery_phrase_use_12_words">Usar 12 palavras</string> <!-- TODO: machine translated | EN: Use 12 words instead -->
+    <string name="onboarding_recovery_phrase_use_24_words">Usar 24 palavras</string> <!-- TODO: machine translated | EN: Use 24 words instead -->
+    <string name="onboarding_add_photos_title">Proteja suas primeiras fotos</string> <!-- TODO: machine translated | EN: Secure your first photos -->
+    <string name="onboarding_add_photos_subtitle">Tudo o que você importa é criptografado na hora. Adicione mais quando quiser.</string> <!-- TODO: machine translated | EN: Everything you import is encrypted right away. Add more whenever you like. -->
+    <string name="onboarding_add_photos_import">Importar fotos</string> <!-- TODO: machine translated | EN: Import photos -->
+    <string name="onboarding_done_title">Tudo pronto</string> <!-- TODO: machine translated | EN: You\'re all set -->
+    <string name="onboarding_done_subtitle">Seu cofre está selado. Tudo o que você adiciona é criptografado direto neste celular.</string> <!-- TODO: machine translated | EN: Your vault is sealed. Everything you add is encrypted right on this phone. -->
+    <string name="onboarding_done_open_vault">Abrir meu cofre</string> <!-- TODO: machine translated | EN: Open my vault -->
+
+    <!-- Recovery Phrase — General -->
+    <string name="recovery_phrase_label">Frase de recuração</string>
+    <string name="recovery_phrase_title">Sua frase de recuração</string>
+    <string name="recovery_phrase_description">Escreva essas palavras em ordem e guarde em algum lugar seguro. Você pode usar essa frase para recuperar acesso ao seu cofre.</string>
+    <string name="recovery_phrase_save_warning">Por favor, salve sua frase de recuração</string>
+    <string name="recovery_phrase_create_new_confirm">Criar uma nova frase vai substituir permanentemente a atual. Sua frase atual não irá mais funcionar para recuperar acesso ao seu cofre.</string>
+
+    <!-- Recovery Phrase — Restore -->
+    <string name="recovery_phrase_forgot_password">Senha esquecida</string>
+    <string name="recovery_phrase_restore_button">Restaurar</string>
+    <string name="recovery_phrase_restore_option_open_file">Carregar por arquivo</string>
+    <string name="recovery_phrase_restore_option_scan_qr">Escanear QR Code</string>
+    <string name="recovery_phrase_restore_option_paste">Colar da área de transferência</string>
+    <string name="recovery_phrase_restore_unlocked">Desbloqueado</string>
+    <string name="recovery_phrase_restore_error_generic">Não foi possível recuperar o cofre. Por favor, verifique sua frase e tente novamente.</string>
+    <string name="recovery_phrase_restore_error_invalid">Frase de recuperação inválida. Por favor, verifique as palavras.</string>
+    <string name="recovery_phrase_restore_error_invalid_qr">O QR code não tem uma frase de recuperação válida.</string>
+    <string name="recovery_phrase_restore_source_qr">Escaneado por QR code</string>
+    <string name="recovery_phrase_restore_source_file">Carregado por %1$s</string> 
+    <string name="recovery_phrase_restore_source_clipboard">Colado pela área de transferência</string>
+    <string name="recovery_phrase_restore_subtitle">Digite as palavras da sua frase de recuperação para desbloquear seu cofre.</string> <!-- TODO: machine translated | EN: Enter the words of your recovery phrase to unlock your vault. -->
+    <string name="recovery_phrase_restore_option_type">Digitar palavras</string> <!-- TODO: machine translated | EN: Type words -->
+
+    <!-- Recovery Phrase — Card -->
+    <string name="recovery_key_card_label">FRASE</string> <!-- TODO: machine translated | EN: PHRASE -->
+    <string name="recovery_key_card_scan_label">CÓDIGO QR</string> <!-- TODO: machine translated | EN: QR CODE -->
+    <string name="recovery_key_card_unlocked_label">COFRE DESBLOQUEADO</string> <!-- TODO: machine translated | EN: VAULT UNLOCKED -->
+    <string name="recovery_key_card_word_count">%1$d palavras</string> <!-- TODO: machine translated | EN: %1$d words -->
+    <string name="recovery_key_card_hint_show_words">Toque no cartão para ver as palavras</string> <!-- TODO: machine translated | EN: Tap the card to show as words -->
+    <string name="recovery_key_card_hint_show_qr">Toque no cartão para ver o código QR</string> <!-- TODO: machine translated | EN: Tap the card to show as QR code -->
+    <string name="recovery_key_card_screenshot_hint">Você também pode tirar uma captura de tela do código QR</string> <!-- TODO: machine translated | EN: You can also take a screenshot of the QR code -->
+    <string name="recovery_key_card_opening_vault">Abrindo seu cofre</string> <!-- TODO: machine translated | EN: Opening your vault -->
+
+    <!-- Recovery Phrase — Save -->
+    <string name="recovery_phrase_save_to_photos">Salvar na galeria</string> <!-- TODO: machine translated | EN: Save to gallery -->
+    <string name="recovery_phrase_qr_save_as_image">Salvar como imagem</string> <!-- TODO: machine translated | EN: Save as image -->
+    <string name="recovery_phrase_more_options">Mais opções</string> <!-- TODO: machine translated | EN: More options -->
+    <string name="recovery_phrase_share_as_image">Compartilhar como imagem</string> <!-- TODO: machine translated | EN: Share as image -->
+    <string name="recovery_phrase_save_as_text_file">Salvar como arquivo de texto</string> <!-- TODO: machine translated | EN: Save as text file -->
+    <string name="recovery_phrase_copy_to_clipboard">Copiar para a área de transferência</string> <!-- TODO: machine translated | EN: Copy to clipboard -->
+    <string name="recovery_phrase_new_12_words">Nova frase com 12 palavras</string> <!-- TODO: machine translated | EN: New phrase with 12 words -->
+    <string name="recovery_phrase_new_24_words">Nova frase com 24 palavras</string> <!-- TODO: machine translated | EN: New phrase with 24 words -->
+    <string name="recovery_phrase_saved_photos_title">Salvo na galeria</string> <!-- TODO: machine translated | EN: Saved to gallery -->
+    <string name="recovery_phrase_saved_photos_description">Procure em Pictures/Photok. Se sua galeria faz backup na nuvem, a imagem também é enviada</string> <!-- TODO: machine translated | EN: Look for it in Pictures/Photok. If your gallery backs up to the cloud, the image is uploaded too -->
+    <string name="recovery_phrase_saved_to_file">Salvo em %1$s</string> <!-- TODO: machine translated | EN: Saved to %1$s -->
+    <string name="recovery_phrase_saved_as_file">Salvo como arquivo</string> <!-- TODO: machine translated | EN: Saved as file -->
+    <string name="recovery_phrase_saved_file_description">Procure na pasta que você escolheu</string> <!-- TODO: machine translated | EN: Find it in the folder you picked -->
+    <string name="recovery_phrase_shared_with">Compartilhado com %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
+    <string name="recovery_phrase_shared">Compartilhado</string> <!-- TODO: machine translated | EN: Shared -->
+    <string name="recovery_phrase_shared_description">Confira se chegou onde você enviou</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
+    <string name="recovery_phrase_copied_title">Copiado para a área de transferência</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
+    <string name="recovery_phrase_copied_description">Cole em um lugar seguro fora deste celular</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
+    <string name="recovery_phrase_screenshot_title">Captura de tela feita</string> <!-- TODO: machine translated | EN: Screenshot taken -->
+    <string name="recovery_phrase_screenshot_description">Procure no seu álbum de capturas de tela</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
+</resources>

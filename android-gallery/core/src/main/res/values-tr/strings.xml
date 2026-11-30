@@ -1,0 +1,489 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+~   Copyright 2020–2026 Leon Latsch
+~
+~   Licensed under the Apache License, Version 2.0 (the "License");
+~   you may not use this file except in compliance with the License.
+~   You may obtain a copy of the License at
+~
+~        http://www.apache.org/licenses/LICENSE-2.0
+~
+~   Unless required by applicable law or agreed to in writing, software
+~   distributed under the License is distributed on an "AS IS" BASIS,
+~   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+~   See the License for the specific language governing permissions and
+~   limitations under the License.
+-->
+
+<resources>
+    <!-- COMMON -->
+    <string name="common_copyright_notice">Telif Hakkı \u00A9 2020–2026 Leon Latsch</string>
+    <string name="common_slash">/</string>
+    <string name="common_percent">%</string>
+    <string name="common_password">Şifre</string>
+    <string name="common_delete">Sil</string>
+    <string name="common_export">Dışa Aktar</string>
+    <string name="common_error">Bir hata oluştu. Lütfen tekrar deneyin.</string>
+    <string name="common_yes">Evet</string>
+    <string name="common_no">Hayır</string>
+    <string name="common_ok">Tamam</string>
+    <string name="common_are_you_sure">Emin misiniz?</string>
+    <string name="common_more">Daha Fazla</string>
+    <string name="common_cancel">İptal</string>
+    <string name="common_canceling">İptal ediliyor…</string>
+    <string name="common_create">Oluştur</string>
+    <string name="common_empty">Boş</string>
+    <string name="common_rename">Yeniden Adlandır</string>
+    <string name="common_try_again">Tekrar deneyin</string>
+    <string name="common_continue">Devam Et</string>
+    <string name="common_hold_to_confirm">Onaylamak için basılı tutun</string>
+    <string name="common_back">Geri</string>
+    <string name="common_done">Bitti</string>
+    <string name="common_press_back_again_to_exit">Çıkmak için Geri tuşuna tekrar bas</string> <!-- TODO: machine translated | EN: Press back again to exit -->
+
+    <!-- IMPORT -->
+    <string name="import_importing">Dosya(lar) İçe Aktarılıyor</string>
+    <string name="import_sharted_question">%1$d dosya(ları) içe aktarmak istiyor musunuz?</string>
+
+    <!-- SETUP -->
+    <string name="setup_enter_password">Şifrenizi girin</string>
+    <string name="setup_confirm_password">Şifrenizi onaylayın</string>
+    <string name="setup_password_match_warning">\u26A0 Şifreler eşleşmiyor</string>
+    <string name="setup_password_strength_very_weak">Çok zayıf</string> 
+    <string name="setup_password_strength_weak">Zayıf</string> 
+    <string name="setup_password_strength_moderate">Orta</string>
+    <string name="setup_password_strength_strong">Güçlü</string> 
+    <string name="setup_password_strength_very_strong">Çok güçlü</string>
+    <string name="setup_password_strength_crack_time">Kırılma süresi: %1$s</string>
+    <string name="setup_password_strength_crack_time_universe">Evrenin yaşından daha uzun</string> 
+    <string name="setup_password_crack_time_info_title">Kırılma süresi nasıl hesaplanır?</string>
+    <string name="setup_password_crack_time_info_patterns_title">Örüntü analizi</string>
+    <string name="setup_password_crack_time_info_patterns_body">zxcvbn yaygın şifreleri, kelimeleri, isimleri ve örüntüleri kontrol eder ve gereken tahmin sayısını hesaplar.</string> 
+    <string name="setup_password_crack_time_info_attack_title">Bilerek yavaş</string>
+    <string name="setup_password_crack_time_info_attack_body">PBKDF2 her tahmini yavaşlatır. Saniyede yaklaşık %1$s tahmin yapan tek bir üst düzey ekran kartı varsayıyoruz. Birden fazla kart daha hızlıdır.</string> 
+    <string name="setup_password_crack_time_info_details_title">Teknik ayrıntılar</string> 
+    <string name="setup_password_crack_time_info_kdf">Anahtar türetme</string> 
+    <string name="setup_password_crack_time_info_iterations">Yineleme</string>
+    <string name="setup_password_crack_time_info_attack_speed">Saldırı hızı</string> 
+    <string name="setup_password_crack_time_info_attack_speed_value">%1$s tahmin/sn</string>
+    <string name="setup_password_crack_time_info_learn_more">Daha fazla bilgi</string> 
+    <string name="setup_password_crack_time_info_link_zxcvbn4j">GitHub\'da zxcvbn4j</string> 
+    <string name="setup_password_crack_time_info_link_zxcvbn">Dropbox\'ta zxcvbn</string> 
+    <string name="setup_password_crack_time_info_link_encryption">Photok dosyalarını nasıl şifreler</string>
+
+    <!-- UNLOCK -->
+    <string name="unlock_title">Kasayı Aç</string>
+    <string name="unlock_enter_password">Şifreyi girin</string>
+    <string name="unlock_button">Kilidi Aç</string>
+    <string name="unlock_wrong_password">\u26A0 Yanlış şifre</string>
+
+    <!-- GALLERY -->
+    <string name="gallery_placeholder">Kasada dosya yok</string>
+    <string name="gallery_all_photos_label">Tüm Dosyalar</string>
+    <string name="gallery_albums_label">Albümler</string>
+    <string name="gallery_albums_placeholder">İlk albümünüzü oluşturun</string>
+    <string name="gallery_albums_create_title">Albüm Oluştur</string>
+    <string name="gallery_albums_rename_title">Albümü Yeniden Adlandır</string>
+    <string name="gallery_albums_create_placeholder">Belgeseller ;)</string>
+    <string name="gallery_albums_select_title">Bir Albüm Seçin</string>
+    <string name="gallery_albums_deleted">Albüm silindi</string>
+    <string name="gallery_albums_photos_added">%1$d öğe eklendi</string>
+    <string name="gallery_albums_show_as_grid">Albümleri ızgara olarak göster</string>
+    <string name="gallery_albums_show_as_list">Albümleri liste olarak göster</string>
+    <string name="gallery_albums_empty_album">Boş albüm</string>
+    <string name="magic_fab_new_album_label">Yeni Albüm</string>
+
+    <!-- IMPORT MENU -->
+    <string name="import_menu_fab_label">İçeri Aktar</string>
+    <string name="import_menu_new_files_title">Yeni dosyaları içe aktar</string>
+    <string name="import_menu_new_files_description">Galeri\'nizden fotoğraf ve videoları içe aktarın.</string>
+    <string name="import_menu_restore_title">Yedeklemeyi geri yükle</string>
+    <string name="import_menu_restore_description">Photok yedeklemesini geri yükleyin. Dosyalar mevcut dosyalarınıza eklenecektir.</string>
+    <string name="import_menu_delete_warning">İçe aktarılan dosyalar silinecektir</string>
+    <string name="import_menu_album_tooltip"> Dosyalar içe aktarıldıktan sonra \"%s\" konumuna eklenecektir.</string>
+
+    <!-- PROCESS -->
+    <string name="process_close">Kapat</string>
+    <string name="process_abort">İptal Et</string>
+    <string name="process_finished">Tamamlandı</string>
+    <string name="process_initialize">Hazırlanıyor…</string>
+    <string name="process_aborted">İptal Edildi</string>
+    <string name="process_failures_occurred">\u26A0 Bazı öğeler işlenemedi</string>
+
+    <!-- VIEW PHOTO -->
+    <string name="view_photo_detail_title">Detaylar</string>
+    <string name="view_photo_detail_file_name_label">Dosya Adı</string>
+    <string name="view_photo_detail_import_at_label">İçe Aktarma Tarihi</string>
+    <string name="view_photo_detail_file_type_label">Dosya Türü</string>
+    <string name="view_photo_detail_size_label">Dosya Boyutu</string>
+    <string name="view_photo_detail_last_modified">Son düzenleme</string>
+    <string name="view_photo_loop_video_disabled">Döngü kapalı</string>
+    <string name="view_photo_loop_video_enabled">Döngü açık</string>
+    <string name="view_photo_video_playback_speed">Oynatma hızı</string>
+    <!-- MAIN MENU -->
+    <string name="menu_main_settings">Ayarlar</string>
+
+    <!-- MULTI SELECT MENU -->
+    <string name="menu_ms_select_all">Tümünü Seç</string>
+    <string name="menu_ms_info">%1$d öğe seçildi</string>
+    <string name="menu_ms_add_to_album">Albüme Ekle</string>
+    <string name="menu_ms_remove_from_album">Albümden Kaldır</string>
+    <string name="menu_ms_pin">Başa sabitle</string>
+    <string name="menu_ms_unpin">Sabitlemeyi Kaldır</string>
+    <string name="viewer_pin_confirmation">Başa sabitlendi</string>
+    <string name="viewer_unpin_confirmation">Sabitlemelerden kaldırıldı</string>
+
+    <!-- DELETE -->
+    <string name="delete_are_you_sure">Emin misiniz, <b>%1$d dosya(ları)</b> silmek istiyor musunuz?</string>
+    <string name="delete_are_you_sure_this">Emin misiniz, bu <b>dosyayı</b> silmek istiyor musunuz?</string>
+    <string name="delete_deleting">Dosya(lar) siliniyor…</string>
+
+    <!-- EXPORT -->
+    <string name="export_are_you_sure">Emin misiniz, <b>%1$d dosya(ları)</b> galerinizde dışa aktarmak istiyor musunuz?</string>
+    <string name="export_and_delete_are_you_sure">Emin misiniz, <b>%1$d dosya(ları)</b> galerinizde dışa aktarmak ve silmek istiyor musunuz?</string>
+    <string name="export_are_you_sure_this">Emin misiniz, bu <b>dosyayı</b> galerinizde dışa aktarmak istiyor musunuz?</string>
+    <string name="export_and_delete_are_you_sure_this">Emin misiniz, bu <b>dosyayı</b> galerinizde dışa aktarmak ve silmek istiyor musunuz?</string>
+    <string name="export_exporting">Dosya(lar) dışa aktarılıyor…</string>
+
+    <!-- ABOUT -->
+    <string name="about_version">Sürüm:</string>
+    <string name="about_developed_by">Geliştirici:</string>
+    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_website_url">https://leonlatsch.dev</string>
+    <string name="about_third_party">Üçüncü Parti Yazılımlar</string>
+    <string name="about_privacy_policy">Gizlilik Politikası</string>
+    <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+
+    <!-- SETTINGS -->
+    <string name="settings_title">Ayarlar</string>
+
+    <string name="settings_category_app">Uygulama</string>
+    <string name="settings_app_design_title">Tasarım</string>
+    <string name="settings_app_design_system_default">Sistem Varsayılanı</string>
+    <string name="settings_app_design_system_light">Açık</string>
+    <string name="settings_app_design_system_dark">Koyu</string>
+    <string name="settings_gallery_start_page_title">Başlangıç Sayfası</string>
+    <string name="settings_app_language_title">Dil</string>
+    <string name="settings_app_language_summary">Uygulamanın dilini değiştir</string>
+
+    <string name="settings_category_security">Güvenlik</string>
+    <string name="settings_security_allow_screenshots_title">Ekran Görüntülerine İzin Ver</string>
+    <string name="settings_security_allow_screenshots_summary">Ekran görüntüsü alınmasına izin ver.</string>
+    <string name="settings_security_change_password_summary">Şifrenizi değiştirin</string>
+    <string name="settings_security_biometric_title">Biyometrik Kilit Açma</string>
+    <string name="settings_security_biometric_summary">Biyometrik kimlik doğrulama ile Photok\'un kilidini açın.</string>
+    <string name="settings_security_biometric_not_available">Biyometrik Kilit Açma özelliği mevcut değildir.</string>
+    <string name="settings_security_recovery_phrase_title">Kurtarma Kelimeleri</string>
+    <string name="settings_security_recovery_phrase_summary">Kurtalma kelimelerini yönetin.</string>
+    <string name="settings_security_timeout_title">Otomatik Kilit Zaman Aşımı</string>
+    <string name="settings_security_timeout_immediately">Hemen</string>
+    <string name="settings_security_timeout_one_minute">1 Dakika</string>
+    <string name="settings_security_timeout_two_minute">2 Dakika</string>
+    <string name="settings_security_timeout_five_minute">5 Dakika</string>
+    <string name="settings_security_timeout_ten_minute">10 Dakika</string>
+    <string name="settings_security_timeout_never">Asla</string>
+    <string name="settings_security_launch_code_title">Gizli Başlatma Kodu</string>
+    <string name="settings_security_launch_code_summary">Photok\'u telefon çeviricisinden başlatmak için gizli kod.</string>
+    <string name="settings_security_launch_code_message">Photok\'u başlatmak için telefon çeviricisinde *#*#[kodu girin]#*#* yazın.</string>
+    <string name="settings_security_launch_code_prefix">*#*#</string>
+    <string name="settings_security_launch_code_suffix">#*#*</string>
+    <string name="settings_security_hide_app_title">Uygulamayı Gizle</string>
+    <string name="settings_security_hide_app_summary">Uygulama simgesini uygulama çekmecesinden gizle.</string>
+
+    <string name="settings_category_advanced">Gelişmiş</string>
+    <string name="settings_category_advanced_summary">Dikkatli kullanın</string>
+    <string name="settings_advanced_reset_title">Kasayı Sıfırla</string>
+    <string name="settings_advanced_reset_summary">Verileri sil ve şifreyi sıfırla</string>
+    <string name="settings_advanced_reset_confirmation">Kasayı GERÇEKTEN sıfırlamak istiyor musunuz? Tüm veriler silinecek!</string>
+    <string name="settings_advanced_backup_title">Yedekleme</string>
+    <string name="settings_advanced_backup_summary">Kasayı yedekleyin</string>
+    <string name="settings_advanced_delete_imported_title">İçe Aktarılan Dosyaları Sil</string>
+    <string name="settings_advanced_delete_imported_summary">İçe aktarıldıktan sonra dosyaları sil</string>
+    <string name="settings_advanced_delete_exported_title">Dışa Aktarılan Dosyaları Sil</string>
+    <string name="settings_advanced_delete_exported_summary">Dışa aktarıldıktan sonra dosyaları sil</string>
+
+    <string name="settings_other_title">Diğer</string>
+    <string name="settings_other_feedback_title">Geri Bildirim</string>
+    <string name="settings_other_feedback_summary">Geri bildirim içeren bir e-posta gönder</string>
+    <string name="settings_other_feedback_mail_subject">Photok Hakkında Geri Bildirim</string>
+    <string name="settings_other_feedback_mail_body">Photok hakkında geri bildiriminizi yazın :)</string>
+    <string name="settings_other_feedback_mail_emailaddress">support@photok.app</string>
+
+
+
+    <string name="settings_other_sourcecode_title">Kaynak Kod</string>
+    <string name="settings_other_sourcecode_summary">Photok\'a katkıda bulunun</string>
+    <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
+    <string name="settings_other_credits_title">Katkıda Bulunanlar</string>
+    <string name="settings_other_credits_summary">Katkıda bulunanlar ve teşekkürler</string>
+    <string name="settings_other_telemetry_title">Veri toplama</string>
+    <string name="settings_other_telemetry_summary">Kullanım verilerinin toplanmasını yönet</string>
+    <string name="settings_other_about_title">Hakkında</string>
+    <string name="settings_other_about_summary">Photok hakkında bilgi</string>
+
+    <!-- CREDITS -->
+    <string name="credits_contributors_title">Katkıda Bulunanlar</string>
+    <string name="credits_contributors_hint">Tüm katkıda bulunanları görmek için GitHub\'da Photok\'u ziyaret edin</string>
+    <string name="credits_icons_title">Simgeler</string>
+
+    <!-- CHANGE PASSWORD -->
+    <string name="change_password_title">Şifrenizi Değiştirin</string>
+    <string name="change_password_old_password">Eski Şifre</string>
+    <string name="change_password_check">Kontrol Et</string>
+    <string name="change_password_enter_new_password">Yeni şifrenizi girin</string>
+    <string name="change_password_confirm_new_password">Yeni şifrenizi onaylayın</string>
+    <string name="change_password_button">Şifreyi Değiştir</string>
+    <string name="change_password_done">Şifre değiştirildi</string>
+    <string name="change_password_recovery_phrase_used">Kurtarma kelimeleri kullanıldı — eski şifre kontrolü gerekmiyor</string>
+
+    <!-- HIDE APP -->
+    <string name="hide_app_title_hide">Photok\'u Gizle</string>
+    <string name="hide_app_title_show">Photok\'u Göster</string>
+    <string name="hide_app_status_label">Photok şu anda:</string>
+    <string name="hide_app_status_visible">GÖRÜNÜR</string>
+    <string name="hide_app_status_hidden">GİZLİ</string>
+    <string name="hide_app_app_name_stealth">Telefon</string>
+    <string name="hide_app_confirm_hide">Photok\'u gerçekten gizlemek istiyor musunuz?</string>
+    <string name="hide_app_confirm_show">Photok\'u tekrar göstermek istiyor musunuz?</string>
+    <string name="hide_app_hint">Gizlendikten sonra, Photok yalnızca telefon çeviricisinden gizli başlatma kodunuz ile açılabilir.</string>
+    <string name="hide_app_hint_current_code">Mevcut başlatma kodu:</string>
+
+    <!-- BACKUP -->
+    <string name="backup_processing_title">Yedekleme oluşturuluyor…</string>
+    <string name="backup_confirm_password">Yedekleme oluşturmak için şifrenizi onaylayın.</string>
+
+    <!-- BACKUP RESTORE -->
+    <string name="backup_restore_title">Yedeklemeyi Geri Yükle</string>
+    <string name="backup_restore_validating">Doğrulanıyor…</string> 
+    <string name="backup_restore_invalid">Geçersiz yedek dosyası</string>
+
+    <string name="backup_restore_stats">İstatistikler</string> 
+    <string name="backup_restore_stats_photos">Fotoğraflar</string> 
+    <string name="backup_restore_stats_videos">Videolar</string>
+    <string name="backup_restore_stats_albums">Albümler</string>
+    <string name="backup_restore_stats_size">Boyut</string> 
+
+    <string name="backup_restore_archive">Arşiv</string> 
+    <string name="backup_restore_archive_created">Oluşturulma</string>
+    <string name="backup_restore_archive_encryption">Şifreleme</string> 
+    <string name="backup_restore_archive_compatibility">Uyumluluk</string>
+    <string name="backup_restore_compatibility_up_to_date">Güncel (V%1$d)</string>
+    <string name="backup_restore_compatibility_backwards">Geriye dönük uyumlu (V%1$d)</string> 
+
+    <string name="backup_restore_unlock_title">Yedeklemenin Kilidini Aç</string>
+    <string name="backup_restore_unlock_button">Kilidi Aç &amp; Geri Yükle</string>
+    <string name="backup_restore_unlock_headline">Yedekleme Şifresini Girin</string> 
+    <string name="backup_restore_unlock_explanation">Yedekleme şifrelenmiştir ve oluşturulurken kullanılan şifre ile açılması gerekir.</string> 
+    <string name="backup_restore_unlock_password_notice">Bu şifre yalnızca yedeklemenin kilidini açmak için kullanılır ve hiçbir yerde saklanmaz.</string> 
+
+    <string name="backup_restore_restoring_title">Yedekleme Geri Yükleniyor</string>
+    <string name="backup_restore_restoring_subtitle">Geri yükleniyor…</string> 
+    <string name="backup_restore_restoring_percent">%1$d%%</string>
+    <string name="backup_restore_restoring_bytes">%1$s / %2$s</string>
+    <string name="backup_restore_restoring_speed">%1$s/sn</string> 
+    <string name="backup_restore_restoring_files">%1$d / %2$d dosya</string>
+    <string name="backup_restore_restoring_estimating">Hesaplanıyor…</string>
+    <string name="backup_restore_restoring_time_left">%1$s kaldı</string>
+    <string name="backup_restore_restoring_keep_open">Bu işlem biraz zaman alabilir. Uygulamayı açık tutun.</string> 
+    <string name="backup_restore_cancel">Geri yüklemeyi iptal et</string> 
+
+    <string name="backup_restore_indexing_title">Dizinleniyor…</string> 
+    <string name="backup_restore_indexing_description">Tüm dosyalar geri yüklendi, fotoğraflarınız ve albümleriniz dizinleniyor.</string> 
+
+    <string name="backup_restore_canceled_headline">Geri yükleme iptal edildi</string> 
+    <string name="backup_restore_canceled_description">%1$s içeriğinden kasanıza hiçbir şey eklenmedi. Daha önce geri yüklenen tüm dosyalar tekrar silindi.</string>
+
+    <string name="backup_restore_finished_headline">Başarıyla geri yüklendi</string>
+    <string name="backup_restore_finished_headline_one_issue">1 sorunla geri yüklendi</string> 
+    <string name="backup_restore_finished_headline_issues">%1$d sorunla geri yüklendi</string>
+    <string name="backup_restore_finished_failed_items">Başarısız öğeler</string>
+    <string name="backup_restore_finished_unknown_error">Bilinmeyen hata</string>
+
+    <string name="backup_restore_error_cannot_open_title">Yedekleme açılamıyor</string> 
+    <string name="backup_restore_error_cannot_open_description">Bu dosya açılamadı. Bir Photok yedeklemesi olduğundan ve bu cihazda hâlâ mevcut olduğundan emin olun.</string> 
+    <string name="backup_restore_error_no_files_title">Bu yedeklemede fotoğraf yok</string> 
+    <string name="backup_restore_error_no_files_description">Bu arşiv hiçbir Photok dosyası içermiyor, bu yüzden geri yüklenecek bir şey yok.</string>
+    <string name="backup_restore_error_no_metadata_title">Yedekleme eksik</string>
+    <string name="backup_restore_error_no_metadata_description">Bu yedeklemede meta veri yok, bu yüzden Photok içinde ne olduğunu belirleyemiyor.</string>
+    <string name="backup_restore_error_unknown_title">Yedekleme okunamıyor</string>
+    <string name="backup_restore_error_unknown_description">Bu yedekleme okunurken bir şeyler ters gitti.</string>
+    <string name="backup_restore_duplicates">Kasanızda zaten bulunan fotoğraflar</string> 
+    <string name="backup_restore_duplicates_skip">Atla</string> 
+    <string name="backup_restore_duplicates_skip_description">Kasanızda zaten bulunan kopyayı tut.</string>
+    <string name="backup_restore_duplicates_import_again">Yeniden içe aktar</string> 
+    <string name="backup_restore_duplicates_import_again_description">Bu yedeklemedeki kopyayı kasanızda zaten bulunan kopyanın yanına ekle.</string> 
+    <string name="backup_restore_not_enough_space">Bu yedekleme %1$s alan gerektiriyor ancak yalnızca %2$s boş. Geri yüklemeden önce yer açın.</string> 
+    <string name="backup_restore_error_incomplete_title">Yedekleme dosyası eksik</string> 
+    <string name="backup_restore_error_incomplete_description">Bu dosya yarıda kesilmiş, büyük olasılıkla indirme veya kopyalama işlemi yarım kalmış. Dosyayı tekrar aktarmayı deneyin.</string> 
+    <string name="backup_restore_error_unsupported_version_title">Yedekleme çok yeni</string> 
+    <string name="backup_restore_error_unsupported_version_description">Bu yedekleme Photok\'un daha yeni bir sürümüyle oluşturulmuş (format %1$d). Geri yüklemek için Photok\'u güncelleyin.</string> 
+    <string name="backup_restore_finished_added_one">%1$d dosya %2$s içinde eklendi.</string>
+    <string name="backup_restore_finished_added">%1$d dosya %2$s içinde eklendi.</string> 
+    <string name="backup_restore_finished_albums_one">%1$d albüm geri yüklendi.</string> 
+    <string name="backup_restore_finished_albums">%1$d albüm geri yüklendi.</string> 
+    <string name="backup_restore_finished_duplicates_one">%1$d kopya atlandı.</string>
+    <string name="backup_restore_finished_duplicates">%1$d kopya atlandı.</string> 
+
+    <!-- NEWS -->
+    <string name="news_new_in_title">Yenilikler</string>
+    <string name="news_view_changelog">Değişiklik Günlüğünü Görüntüle</string>
+    <string name="news_changelog_url">https://github.com/leonlatsch/Photok/releases</string>
+    <string name="news_change_kind_new">Yeni</string> 
+    <string name="news_change_kind_improved">Geliştirildi</string>
+    <string name="news_change_kind_fixed">Düzeltildi</string> 
+    <string name="release_highlight_title">Yepyeni Yedekler</string>
+    <string name="release_highlight_summary">Yedeği geri yüklemek artık rehberli, tam ekran bir akış. Yedekleme ve geri yükleme de hiç olmadığı kadar güvenilir.</string> 
+    <string name="release_highlight_point_1">Canlı ilerleme, hız ve kalan süre</string> 
+    <string name="release_highlight_point_2">Zaten sahip olduğun dosyaları atla veya değiştir</string> 
+    <string name="release_highlight_point_3">Genel bir hata yerine anlaşılır hatalar</string> 
+    <string name="release_highlight_point_4" formatted="false">Tüm eski yedeklerinle %100 uyumlu</string> 
+    <string name="release_change_title_2">Çeşitli Düzeltmeler ve İyileştirmeler</string> 
+    <string name="release_change_summary_2">Daha akıcı kilit açma ve kurulum, klavyeler artık şifreni öğrenmiyor ve uygulama arka planda güvenilir şekilde kilitleniyor.</string> 
+
+    <!-- Migration -->
+    <string name="migration_initial_title_welcome">Hoşgeldiniz</string>
+    <string name="migration_initial_explaination">Bu Photok sürümü yeni bir şifreleme yöntemi sunmaktadır. Galerinize devam etmek için bir geçiş işlemi gereklidir.</string>
+    <string name="migration_initial_button">Başlayın</string>
+
+    <string name="migration_initial_stage_backup_checklist">Verilerinizi yedekleyin</string>
+    <string name="migration_initial_stage_backup_explanation">Devam etmeden önce verilerinizin yedeğini alın.</string>
+    <string name="migration_initial_stage_backup_button">Yedek oluşturun</string>
+
+    <string name="migration_initial_stage_permission_checklist">İzin ver</string>
+    <string name="migration_initial_stage_permission_explanation">Arka planda güvenilir bir şekilde geçiş işlemini gerçekleştirmek için lütfen bildirim izinlerini verin.</string>
+    <string name="migration_initial_stage_permission_button">İzin ver</string>
+
+    <string name="migration_initial_stage_ready_explanation">Her şey hazır.</string>
+    <string name="migration_initial_stage_ready_button">Taşıma işlemini başlat</string>
+
+    <string name="migration_running_title">Galerinizi taşıma</string>
+    <string name="migration_running_progress">%d dosyadan %d dosyası işlendi</string>
+    <string name="migration_running_advice">Bu ekran açık kalırsa, geçiş işlemi daha hızlı gerçekleşir.</string>
+
+    <string name="migration_done_title">Galeri taşıma işlemi tamamlandı</string>
+    <string name="migration_done_progress">Tüm dosyalar taşındı</string>
+
+    <string name="migration_error_title">Galerinizi taşırken hata oluştu</string>
+    <string name="migration_error_button">Hata raporu gönder</string>
+
+    <string name="notification_channel_background_tasks">Arka Plan İşlemleri</string>
+
+
+
+
+    <string name="biometric_unlock_title">Photok Kilidini Aç</string>
+    <string name="biometric_unlock_subtitle">Kilidi açmak için kimliğini doğrula</string>
+    <string name="biometric_unlock_cancel">Photok şifresini kullan</string>
+
+    <string name="biometric_unlock_setup_title">Biyometrik kilidi etkinleştir</string>
+    <string name="biometric_unlock_setup_subtitle">Biyometrik kilidi etkinleştirmek için kimliğini onayla</string>
+    <string name="biometric_unlock_error">Biyometrik kilit başarısız. Photok şifreni kullan.</string>
+    <string name="biometric_unlock_hint_button">Biyometri ile kilidi aç</string>
+
+
+    <!-- Sorting -->
+    <string name="sorting_sort">Sırala</string>
+
+    <string name="sorting_order_asc_label">Artan</string>
+    <string name="sorting_order_desc_label">Azalan</string>
+
+    <string name="sorting_field_import_date_label">Ekleme Tarihi</string>
+    <string name="sorting_field_filename_label">Dosya adı</string>
+    <string name="sorting_field_size_label">Dosya boyutu</string>
+    <string name="sorting_field_added_to_album_label">Albüme eklendi</string>
+    <string name="sorting_field_last_modified">Son düzenleme</string>
+
+    <string name="sorting_restore_default">Varsayılanı Geri Yükle</string>
+
+    <!-- Video Player -->
+    <string name="video_player_play">Oynat</string>
+    <string name="video_player_pause">Duraklat</string>
+    <string name="video_player_mute">Sesi kapat</string>
+    <string name="video_player_unmute">Sesi aç</string>
+
+    <!-- Telemetry -->
+    <string name="telemetry_sheet_title">Photok\'un gelişmesine destek ol</string>
+    <string name="telemetry_sheet_paragraph_1">Photok, isteğe bağlı olarak anonim şekilde kullanım istatisliklerini uygulamayı geliştirmek için toplar.</string>
+    <string name="telemetry_sheet_paragraph_2">İşlenen veriler tamamen anonimleştirilmiştir ve kişisel bilgiler hakkında herhangi bir sonuca varılmasına izin vermez.</string>
+    <string name="telemetry_sheet_paragraph_3">Anonim kullanım verilerinin gönderilmesi isteğe bağlıdır ve ayarlardan istediğiniz zaman kapatılabilir.</string>
+    <string name="telemetry_learn_more">Daha fazla bilgi</string>
+    <string name="telemetry_choice_no">Hayır teşekkürler</string>
+    <string name="telemetry_choice_yes">Anonim kullanım verilerini paylaş</string>
+    <string name="telemetry_toggle">Kullanım verilerinin toplanmasına izin ver</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_get_started">Başla</string> 
+    <string name="onboarding_welcome_tagline">Fotoğrafların için güvenli bir yer</string>
+    <string name="onboarding_welcome_feature_encrypted">Telefonunda şifrenle şifrelenir</string>
+    <string name="onboarding_welcome_feature_hidden">Galerinden ve diğer uygulamalardan gizlenir</string>
+    <string name="onboarding_welcome_feature_offline">Hesap yok, bulut yok. Verilerin bu telefondan asla çıkmaz</string>
+    <string name="onboarding_password_title">Şifren</string>
+    <string name="onboarding_password_subtitle">Şifreni unutma ve güvenli bir yerde sakla. Daha sonra sıfırlanamaz.</string>
+    <string name="onboarding_password_confirm_label">Şifreyi onayla</string>
+    <string name="onboarding_biometric_title">Tek dokunuşla kilidi aç</string>
+    <string name="onboarding_biometric_subtitle">Şifreni yazmak yerine parmak izinle Photok\'un kilidini aç.</string>
+    <string name="onboarding_biometric_enable">Biyometrik kilit açmayı etkinleştir</string>
+    <string name="onboarding_not_now">Şimdi değil</string>
+    <string name="onboarding_recovery_phrase_use_12_words">Bunun yerine 12 kelime kullan</string>
+    <string name="onboarding_recovery_phrase_use_24_words">Bunun yerine 24 kelime kullan</string>
+    <string name="onboarding_add_photos_title">İlk fotoğraflarını koru</string>
+    <string name="onboarding_add_photos_subtitle">İçe aktardığın her şey hemen şifrelenir. İstediğin zaman daha fazlasını ekle.</string>
+    <string name="onboarding_add_photos_import">Fotoğrafları içe aktar</string>
+    <string name="onboarding_done_title">Her şey hazır</string>
+    <string name="onboarding_done_subtitle">Kasan mühürlendi. Eklediğin her şey doğrudan bu telefonda şifrelenir.</string>
+    <string name="onboarding_done_open_vault">Kasamı aç</string>
+
+    <!-- Recovery Phrase — General -->
+    <string name="recovery_phrase_label">Kurtarma Kelimeleri</string>
+    <string name="recovery_phrase_title">Kurtarma Kelimeleri</string>
+    <string name="recovery_phrase_description">Bu kelimeleri sırayla yazın ve güvenli bir yerde saklayın. Bu ifadeyi, kasanıza yeniden erişim sağlamak için kullanabilirsiniz.</string>
+    <string name="recovery_phrase_save_warning">Lütfen kurtarma kelimelerinizi not alın</string>
+    <string name="recovery_phrase_create_new_confirm">Yeni bir kurtarma kelimeleri oluşturmak, mevcut kelimelerinizin kalıcı olarak yerine geçecektir. Eski kelimeleriniz artık kasanızı kurtarmak için kullanılamaz</string>
+
+    <!-- Recovery Phrase — Restore -->
+    <string name="recovery_phrase_forgot_password">Şifremi Unuttum</string>
+    <string name="recovery_phrase_restore_button">Kurtar</string>
+    <string name="recovery_phrase_restore_option_open_file">Dosyadan yükle</string>
+    <string name="recovery_phrase_restore_option_scan_qr">QR Kod Tarat</string>
+    <string name="recovery_phrase_restore_option_paste">Panodan Yapıştır</string>
+    <string name="recovery_phrase_restore_unlocked">Kilit Açıldı</string>
+    <string name="recovery_phrase_restore_error_generic">Kasa kurtalılamadı. Lütfen kelimelerinizi kontrol edin ve tekrar deneyin.</string>
+    <string name="recovery_phrase_restore_error_invalid">Geçersiz kurtrma kelimeleri. Lütfen kelimeleri tekrar kontrol edin.</string>
+    <string name="recovery_phrase_restore_error_invalid_qr">QR Kod, kurtarma kelimeleri içermiyor.</string>
+    <string name="recovery_phrase_restore_source_qr">QR Kodundan Taratıldı</string>
+    <string name="recovery_phrase_restore_source_file">%1$s Adlı Dosyadan Yüklendi</string>
+    <string name="recovery_phrase_restore_source_clipboard">Panodan Yapıştırıldı</string>
+    <string name="recovery_phrase_restore_subtitle">Kasanın kilidini açmak için kurtarma kelimelerini gir.</string>
+    <string name="recovery_phrase_restore_option_type">Kelimeleri yaz</string>
+
+    <!-- Recovery Phrase — Card -->
+    <string name="recovery_key_card_label">KELİMELER</string>
+    <string name="recovery_key_card_scan_label">QR KOD</string>
+    <string name="recovery_key_card_unlocked_label">KASA AÇILDI</string>
+    <string name="recovery_key_card_word_count">%1$d kelime</string>
+    <string name="recovery_key_card_hint_show_words">Kelimeleri göstermek için karta dokun</string>
+    <string name="recovery_key_card_hint_show_qr">QR kodu göstermek için karta dokun</string>
+    <string name="recovery_key_card_screenshot_hint">QR kodun ekran görüntüsünü de alabilirsin</string>
+    <string name="recovery_key_card_opening_vault">Kasan açılıyor</string>
+
+    <!-- Recovery Phrase — Save -->
+    <string name="recovery_phrase_save_to_photos">Galeriye kaydet</string>
+    <string name="recovery_phrase_qr_save_as_image">Görsel olarak kaydet</string>
+    <string name="recovery_phrase_more_options">Diğer seçenekler</string>
+    <string name="recovery_phrase_share_as_image">Görsel olarak paylaş</string>
+    <string name="recovery_phrase_save_as_text_file">Metin dosyası olarak kaydet</string>
+    <string name="recovery_phrase_copy_to_clipboard">Panoya kopyala</string>
+    <string name="recovery_phrase_new_12_words">12 kelimelik yeni kurtarma kelimeleri</string>
+    <string name="recovery_phrase_new_24_words">24 kelimelik yeni kurtarma kelimeleri</string>
+    <string name="recovery_phrase_saved_photos_title">Galeriye kaydedildi</string>
+    <string name="recovery_phrase_saved_photos_description">Pictures/Photok klasörüne bak. Galerin buluta yedekleniyorsa görsel de yüklenir</string>
+    <string name="recovery_phrase_saved_to_file">%1$s konumuna kaydedildi</string>
+    <string name="recovery_phrase_saved_as_file">Dosya olarak kaydedildi</string>
+    <string name="recovery_phrase_saved_file_description">Seçtiğin klasörde bulabilirsin</string>
+    <string name="recovery_phrase_shared_with">%1$s ile paylaşıldı</string>
+    <string name="recovery_phrase_shared">Paylaşıldı</string>
+    <string name="recovery_phrase_shared_description">Gönderdiğin yere ulaştığından emin ol</string>
+    <string name="recovery_phrase_copied_title">Panoya kopyalandı</string>
+    <string name="recovery_phrase_copied_description">Bu telefonun dışında güvenli bir yere yapıştır</string>
+    <string name="recovery_phrase_screenshot_title">Ekran görüntüsü alındı</string>
+    <string name="recovery_phrase_screenshot_description">Ekran görüntüleri albümünde bulabilirsin</string>
+</resources>

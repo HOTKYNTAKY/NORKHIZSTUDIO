@@ -1,0 +1,66 @@
+/*
+ *   Copyright 2020–2026 Leon Latsch
+ *
+ *   Licensed under the Apache License, Version 2.0 (the "License");
+ *   you may not use this file except in compliance with the License.
+ *   You may obtain a copy of the License at
+ *
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ *
+ *   Unless required by applicable law or agreed to in writing, software
+ *   distributed under the License is distributed on an "AS IS" BASIS,
+ *   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *   See the License for the specific language governing permissions and
+ *   limitations under the License.
+ */
+
+package dev.leonlatsch.photok.gallery.albums.detail.ui
+
+import android.net.Uri
+import android.widget.Toast
+import androidx.fragment.app.FragmentActivity
+import androidx.fragment.app.FragmentManager
+import dev.leonlatsch.photok.gallery.ui.importing.ImportBottomSheetDialogFragment
+import dev.leonlatsch.photok.main.ui.navigation.AppRoute
+import dev.leonlatsch.photok.model.repositories.ImportSource
+import dev.leonlatsch.photok.navigation.Navigator
+import dev.leonlatsch.photok.other.extensions.show
+
+object AlbumDetailNavigator {
+
+    fun navigate(event: NavigationEvent, activity: FragmentActivity, navigator: Navigator) {
+        when (event) {
+            NavigationEvent.Close -> navigator.goBack()
+            is NavigationEvent.ShowToast -> showToast(event, activity)
+            is NavigationEvent.StartImport -> startImport(event, activity.supportFragmentManager)
+            is NavigationEvent.StartRestoreBackup -> startRestoreBackup(event.backupUri, navigator)
+        }
+    }
+
+    private fun startRestoreBackup(backupUri: Uri, navigator: Navigator) {
+        navigator.navigate(AppRoute.RestoreBackup(backupUri.toString()))
+    }
+
+    private fun startImport(
+        event: NavigationEvent.StartImport,
+        fragmentManager: FragmentManager
+    ) {
+       ImportBottomSheetDialogFragment.newInstance(
+           uris = event.fileUris,
+           albumUUID = event.albumUuid,
+           importSource = ImportSource.InApp,
+       ).show(fragmentManager)
+    }
+
+    private fun showToast(event: NavigationEvent.ShowToast, activity: FragmentActivity) {
+        Toast.makeText(activity, event.text, Toast.LENGTH_LONG).show()
+    }
+
+    sealed interface NavigationEvent {
+        data object Close : NavigationEvent
+        data class ShowToast(val text: String) : NavigationEvent
+        data class StartImport(val fileUris: List<Uri>, val albumUuid: String) : NavigationEvent
+        data class StartRestoreBackup(val backupUri: Uri) : NavigationEvent
+    }
+}
+

@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~   Copyright 2020–2026 Leon Latsch
+  ~
+  ~   Licensed under the Apache License, Version 2.0 (the "License");
+  ~   you may not use this file except in compliance with the License.
+  ~   You may obtain a copy of the License at
+  ~
+  ~        http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~   Unless required by applicable law or agreed to in writing, software
+  ~   distributed under the License is distributed on an "AS IS" BASIS,
+  ~   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~   See the License for the specific language governing permissions and
+  ~   limitations under the License.
+  -->
+
+<resources>
+    <!-- COMMON -->
+    <string name="common_copyright_notice">Copyright \u00A9 2020-2026 Leon Latsch</string>
+    <string name="common_slash">/</string>
+    <string name="common_percent">%</string>
+    <string name="common_password">Passwort</string>
+    <string name="common_delete">Löschen</string>
+    <string name="common_export">Exportieren</string>
+    <string name="common_error">Ein Fehler ist aufgetreten. Bitte versuche es erneut.</string>
+    <string name="common_yes">Ja</string>
+    <string name="common_no">Nein</string>
+    <string name="common_ok">OK</string>
+    <string name="common_are_you_sure">Bist du sicher?</string>
+    <string name="common_more">Mehr</string>
+    <string name="common_cancel">Abbrechen</string>
+    <string name="common_canceling">Wird abgebrochen…</string>
+    <string name="common_create">Erstellen</string>
+    <string name="common_empty">Leer</string>
+    <string name="common_rename">Umbenennen</string>
+    <string name="common_try_again">Erneut versuchen</string>
+    <string name="common_continue">Weiter</string>
+    <string name="common_hold_to_confirm">Zum Bestätigen gedrückt halten</string>
+    <string name="common_back">Zurück</string>
+    <string name="common_done">Fertig</string>
+    <string name="common_press_back_again_to_exit">Drücke zum Beenden erneut auf Zurück</string>
+
+    <!-- IMPORT -->
+    <string name="import_importing">Importiere Dateien</string>
+    <string name="import_sharted_question">Willst du %1$d Dateien importieren?</string>
+
+    <!-- SETUP -->
+    <string name="setup_enter_password">Passwort eingeben</string>
+    <string name="setup_confirm_password">Passwort bestätigen</string>
+    <string name="setup_password_match_warning">\u26A0 Die Passwörter stimmen nicht überein</string>
+    <string name="setup_password_strength_very_weak">Sehr schwach</string>
+    <string name="setup_password_strength_weak">Schwach</string>
+    <string name="setup_password_strength_moderate">Mittel</string>
+    <string name="setup_password_strength_strong">Stark</string>
+    <string name="setup_password_strength_very_strong">Sehr stark</string>
+    <string name="setup_password_strength_crack_time">Geknackt in %1$s</string>
+    <string name="setup_password_strength_crack_time_universe">Länger, als es das Universum gibt</string>
+    <string name="setup_password_crack_time_info_title">Wie wird die Zeit zum Knacken berechnet?</string>
+    <string name="setup_password_crack_time_info_patterns_title">Musteranalyse</string>
+    <string name="setup_password_crack_time_info_patterns_body">zxcvbn sucht nach häufigen Passwörtern, Wörtern, Namen und Mustern und zählt die nötigen Versuche.</string>
+    <string name="setup_password_crack_time_info_attack_title">Absichtlich langsam</string>
+    <string name="setup_password_crack_time_info_attack_body">PBKDF2 macht jeden Versuch langsam. Wir gehen von einer High-End-Grafikkarte mit etwa %1$s Versuchen pro Sekunde aus. Viele Karten sind schneller.</string>
+    <string name="setup_password_crack_time_info_details_title">Technische Details</string>
+    <string name="setup_password_crack_time_info_kdf">Schlüsselableitung</string>
+    <string name="setup_password_crack_time_info_iterations">Iterationen</string>
+    <string name="setup_password_crack_time_info_attack_speed">Angriffsgeschwindigkeit</string>
+    <string name="setup_password_crack_time_info_attack_speed_value">%1$s Versuche/s</string>
+    <string name="setup_password_crack_time_info_learn_more">Mehr erfahren</string>
+    <string name="setup_password_crack_time_info_link_zxcvbn4j">zxcvbn4j auf GitHub</string>
+    <string name="setup_password_crack_time_info_link_zxcvbn">zxcvbn von Dropbox</string>
+    <string name="setup_password_crack_time_info_link_encryption">Wie Photok deine Dateien verschlüsselt</string>
+
+    <!-- UNLOCK -->
+    <string name="unlock_title">Entsperre deinen Safe</string>
+    <string name="unlock_enter_password">Passwort eingeben</string>
+    <string name="unlock_button">Entsperren</string>
+    <string name="unlock_wrong_password">\u26A0 Falsches Passwort</string>
+
+    <!-- GALLERY -->
+    <string name="gallery_placeholder">In deinem Safe sind kein Dateien</string>
+    <string name="gallery_all_photos_label">Alle Dateien</string>
+    <string name="gallery_albums_label">Alben</string>
+    <string name="gallery_albums_placeholder">Erstelle dein erstes Album</string>
+    <string name="gallery_albums_create_title">Album erstellen</string>
+    <string name="gallery_albums_rename_title">Album Umbenennen</string>
+    <string name="gallery_albums_create_placeholder">Hausaufgaben ;)</string>
+    <string name="gallery_albums_select_title">Wähle ein Album</string>
+    <string name="gallery_albums_deleted">Album gelöscht</string>
+    <string name="gallery_albums_photos_added">%1$d elemente hinzugefügt</string>
+    <string name="gallery_albums_show_as_grid">Alben als Raster anzeigen</string>
+    <string name="gallery_albums_show_as_list">Alben als Liste anzeigen</string>
+    <string name="gallery_albums_empty_album">Leeres Album</string>
+    <string name="magic_fab_new_album_label">Neues Album</string>
+
+    <!-- IMPORT MENU -->
+    <string name="import_menu_fab_label">Importieren</string>
+    <string name="import_menu_new_files_title">Neue Dateien importieren</string>
+    <string name="import_menu_new_files_description">Importiere Fotos und Videos aus deiner Galerie.</string>
+    <string name="import_menu_restore_title">Ein Backup wiederherstellen</string>
+    <string name="import_menu_restore_description">Stelle ein Photok Backup wieder her. Die Dateien werden zu den aktuellen Dateien hinzugefügt.</string>
+    <string name="import_menu_delete_warning">Importierte Dateien werden gelöscht</string>
+    <string name="import_menu_album_tooltip">Dateien werden nach dem Importieren zu \"%s\" hinzugefügt</string>
+
+    <!-- PROCESS -->
+    <string name="process_close">Schließen</string>
+    <string name="process_abort">Abbrechen</string>
+    <string name="process_finished">Abgeschlossen</string>
+    <string name="process_initialize">Vorbereiten…</string>
+    <string name="process_aborted">Abgebrochen</string>
+    <string name="process_failures_occurred">\u26A0 Einige Elemente konnten nicht verarbeitet werden</string>
+
+    <!-- VIEW PHOTO -->
+    <string name="view_photo_detail_title">Details</string>
+    <string name="view_photo_detail_file_name_label">Dateiname</string>
+    <string name="view_photo_detail_import_at_label">Importiert am</string>
+    <string name="view_photo_detail_file_type_label">Datei Typ</string>
+    <string name="view_photo_detail_size_label">Dateigröße</string>
+    <string name="view_photo_detail_last_modified">Zuletzt geändert</string>
+    <string name="view_photo_loop_video_disabled">Wiederholung deaktiviert</string>
+    <string name="view_photo_loop_video_enabled">Wiederholdung aktiviert</string>
+    <string name="view_photo_video_playback_speed">Wiedergabegeschwindigkeit</string>
+
+    <!-- MAIN MENU -->
+    <string name="menu_main_settings">Einstellungen</string>
+
+    <!-- MULTI SELECT MENU -->
+    <string name="menu_ms_select_all">Alle auswählen</string>
+    <string name="menu_ms_info">%1$d Element(e) ausgewählt</string>
+    <string name="menu_ms_add_to_album">Zu Album hinzufügen</string>
+    <string name="menu_ms_remove_from_album">Aus Album entfernen</string>
+    <string name="menu_ms_pin">Oben anheften</string>
+    <string name="menu_ms_unpin">Lösen</string>
+    <string name="viewer_pin_confirmation">Oben angeheftet</string>
+    <string name="viewer_unpin_confirmation">Anheftung entfernt</string>
+
+    <!-- DELETE -->
+    <string name="delete_are_you_sure">Bist du sicher, dass du %1$d Dateien <b>löschen</b> willst?</string>
+    <string name="delete_are_you_sure_this">Bist du sicher, dass du diese Datei <b>löschen</b> willst?</string>
+    <string name="delete_deleting">Lösche Dateien…</string>
+
+    <!-- EXPORT -->
+    <string name="export_are_you_sure">Bist du sicher, dass du %1$d Dateien, zurück in deine Galerie, <b>exportieren</b> willst?</string>
+    <string name="export_are_you_sure_this">Bist du sicher, dass du diese Datei, zurück in deine Galerie, <b>exportieren</b> willst?</string>
+    <string name="export_and_delete_are_you_sure">Bist du sicher, dass du %1$d Dateien, zurück in deine Galerie, <b>exportieren</b> und <b>löschen</b> willst?</string>
+    <string name="export_and_delete_are_you_sure_this">Bist du sicher, dass du diese Datei, zurück in deine Galerie, <b>exportieren</b> und <b>löschen</b> willst?</string>
+    <string name="export_exporting">Exportiere Dateien…</string>
+
+    <!-- ABOUT -->
+    <string name="about_version">Version:</string>
+    <string name="about_developed_by">Entwickelt von:</string>
+    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_website_url">https://leonlatsch.dev</string>
+    <string name="about_third_party">Drittanbietersoftware</string>
+    <string name="about_privacy_policy">Datenschutzerklärung</string>
+    <string name="about_privacy_policy_url">https://photok.app/privacy/de</string>
+
+
+    <!-- SETTINGS -->
+    <string name="settings_title">Einstellungen</string>
+
+    <string name="settings_category_app">App</string>
+    <string name="settings_app_design_title">Erscheinungsbild</string>
+    <string name="settings_app_design_system_default">System Standard</string>
+    <string name="settings_app_design_system_light">Hell</string>
+    <string name="settings_app_design_system_dark">Dunkel</string>
+    <string name="settings_gallery_start_page_title">Startseite</string>
+    <string name="settings_app_language_title">Sprache</string>
+    <string name="settings_app_language_summary">Ändere die Sprache der App</string>
+
+    <string name="settings_category_security">Sicherheit</string>
+    <string name="settings_security_allow_screenshots_title">Erlaube Screenshots</string>
+    <string name="settings_security_allow_screenshots_summary">Erlaube das Erstellen von Screenshots.</string>
+    <string name="settings_security_change_password_summary">Ändere dein Passwort</string>
+    <string name="settings_security_biometric_title">Mit Biometrie entsperren</string>
+    <string name="settings_security_biometric_summary">Entsperre Photok mit Biometrie.</string>
+    <string name="settings_security_biometric_not_available">Biometrisches entsperren ist nicht verfügbar</string>
+    <string name="settings_security_recovery_phrase_title">Wiederherstellungswörter</string>
+    <string name="settings_security_recovery_phrase_summary">Wiederherstellungswörter verwalten.</string>
+    <string name="settings_security_timeout_title">Automatischer Sperr-Timeout</string>
+    <string name="settings_security_timeout_immediately">Sofort</string>
+    <string name="settings_security_timeout_one_minute">1 Minute</string>
+    <string name="settings_security_timeout_two_minute">2 Minuten</string>
+    <string name="settings_security_timeout_five_minute">5 Minuten</string>
+    <string name="settings_security_timeout_ten_minute">10 Minuten</string>
+    <string name="settings_security_timeout_never">Niemals</string>
+    <string name="settings_security_launch_code_title">Geheimer Start-Code</string>
+    <string name="settings_security_launch_code_summary">Geheimer Code um Photok von der Wahltastatur aus zu starten.</string>
+    <string name="settings_security_launch_code_message">Gib *#*#[dein code]#*#* in die Wahltastatur ein, um Photok zu starten.</string>
+    <string name="settings_security_launch_code_prefix">*#*#</string>
+    <string name="settings_security_launch_code_suffix">#*#*</string>
+    <string name="settings_security_hide_app_title">App Verstecken</string>
+    <string name="settings_security_hide_app_summary">Verstecket App Icon aus dem App Menu.</string>
+
+    <string name="settings_category_advanced">Erweitert</string>
+    <string name="settings_category_advanced_summary">Vorsichtig verwenden</string>
+    <string name="settings_advanced_reset_title">Safe zurücksetzen</string>
+    <string name="settings_advanced_reset_summary">Daten löschen und Passwort zurücksetzen</string>
+    <string name="settings_advanced_reset_confirmation">Wilst du deinen Safe WIRKLICH zurücksetzen? Alle Daten gehen verloren!</string>
+    <string name="settings_advanced_backup_title">Backup</string>
+    <string name="settings_advanced_backup_summary">Erstelle ein Backup von deinem Safe</string>
+    <string name="settings_advanced_delete_imported_title">Lösche importierte Dateien</string>
+    <string name="settings_advanced_delete_imported_summary">Lösche Dateien nach dem Importieren</string>
+    <string name="settings_advanced_delete_exported_title">Lösche exportierte Dateien</string>
+    <string name="settings_advanced_delete_exported_summary">Lösche Dateien nach dem Exportieren</string>
+
+    <string name="settings_other_title">Andere</string>
+    <string name="settings_other_feedback_title">Feedback</string>
+    <string name="settings_other_feedback_summary">Sende ein Feedback über Photok</string>
+    <string name="settings_other_feedback_mail_subject">Feedback zu Photok</string>
+    <string name="settings_other_feedback_mail_body">Schreibe ein Feedback zu Photok :)</string>
+    <string name="settings_other_feedback_mail_emailaddress">support@photok.app</string>
+
+
+
+    <string name="settings_other_sourcecode_title">Quellcode</string>
+    <string name="settings_other_sourcecode_summary">Beteilige dich an Photok</string>
+    <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
+    <string name="settings_other_credits_title">Credits</string>
+    <string name="settings_other_credits_summary">Mitwirkende und Credits</string>
+    <string name="settings_other_telemetry_title">Nutzungsstatistiken</string>
+    <string name="settings_other_telemetry_summary">Verwaltung der Erfassung von Nutzungsstatistiken</string>
+    <string name="settings_other_about_title">Über</string>
+    <string name="settings_other_about_summary">Informationen über Photok</string>
+
+    <!-- CREDITS -->
+    <string name="credits_contributors_title">Mitwirkende</string>
+    <string name="credits_contributors_hint">Besuche Photok auf GitHub um alle Mitwirkenden zu sehen</string>
+    <string name="credits_icons_title">Icons</string>
+
+    <!-- CHANGE PASSWORD -->
+    <string name="change_password_title">Passwort ändern</string>
+    <string name="change_password_old_password">Altes Passwort</string>
+    <string name="change_password_check">Prüfen</string>
+    <string name="change_password_enter_new_password">Neues Passwort eingeben</string>
+    <string name="change_password_confirm_new_password">Neues Passwort bestätigen</string>
+    <string name="change_password_button">Passwort ändern</string>
+    <string name="change_password_done">Passwort wurde geändert</string>
+    <string name="change_password_recovery_phrase_used">Wiederherstellungswörter verwendet — altes Passwort nicht nötig</string>
+
+    <!-- HIDE APP -->
+    <string name="hide_app_title_hide">Photok verstecken</string>
+    <string name="hide_app_title_show">Photok zeigen</string>
+    <string name="hide_app_status_label">Photok ist momentan:</string>
+    <string name="hide_app_status_visible">SICHTBAR</string>
+    <string name="hide_app_status_hidden">VERSTECKT</string>
+    <string name="hide_app_app_name_stealth">Telefon</string>
+    <string name="hide_app_confirm_hide">Willst du Photok wirklich verstecken?</string>
+    <string name="hide_app_confirm_show">Willst du Photok wieder anzeigen?</string>
+    <string name="hide_app_hint">Sobald es versteckt ist, kann Photok nur über die Telefon Wahltastatur, mit deinem geheimen Start-Code gestartet werden.</string>
+    <string name="hide_app_hint_current_code">Momentaner Start-Code:</string>
+
+    <!-- BACKUP -->
+    <string name="backup_processing_title">Erstelle Backup…</string>
+    <string name="backup_confirm_password">Bestätige dein Passwort um ein Backup zu erstellen.</string>
+
+    <!-- BACKUP RESTORE -->
+    <string name="backup_restore_title">Backup wiederherstellen</string>
+    <string name="backup_restore_validating">Wird geprüft…</string>
+    <string name="backup_restore_invalid">Ungültiges Backup</string>
+
+    <string name="backup_restore_stats">Statistiken</string>
+    <string name="backup_restore_stats_photos">Fotos</string>
+    <string name="backup_restore_stats_videos">Videos</string>
+    <string name="backup_restore_stats_albums">Alben</string>
+    <string name="backup_restore_stats_size">Größe</string>
+
+    <string name="backup_restore_archive">Archiv</string>
+    <string name="backup_restore_archive_created">Erstellt</string>
+    <string name="backup_restore_archive_encryption">Verschlüsselung</string>
+    <string name="backup_restore_archive_compatibility">Kompatibilität</string>
+    <string name="backup_restore_compatibility_up_to_date">Aktuell (V%1$d)</string>
+    <string name="backup_restore_compatibility_backwards">Abwärtskompatibel (V%1$d)</string>
+
+    <string name="backup_restore_unlock_title">Backup entsperren</string>
+    <string name="backup_restore_unlock_button">Entsperren &amp; wiederherstellen</string>
+    <string name="backup_restore_unlock_headline">Backup-Passwort eingeben</string>
+    <string name="backup_restore_unlock_explanation">Das Backup ist verschlüsselt und muss mit dem Passwort entsperrt werden, mit dem es erstellt wurde.</string>
+    <string name="backup_restore_unlock_password_notice">Dieses Passwort wird nur zum Entsperren des Backups verwendet und nirgendwo gespeichert.</string>
+
+    <string name="backup_restore_restoring_title">Backup wird wiederhergestellt</string>
+    <string name="backup_restore_restoring_subtitle">Wird wiederhergestellt…</string>
+    <string name="backup_restore_restoring_percent">%1$d%%</string>
+    <string name="backup_restore_restoring_bytes">%1$s von %2$s</string>
+    <string name="backup_restore_restoring_speed">%1$s/s</string>
+    <string name="backup_restore_restoring_files">%1$d / %2$d Dateien</string>
+    <string name="backup_restore_restoring_estimating">Wird berechnet…</string>
+    <string name="backup_restore_restoring_time_left">Noch %1$s</string>
+    <string name="backup_restore_restoring_keep_open">Das kann eine Weile dauern. Lass die App geöffnet.</string>
+    <string name="backup_restore_cancel">Wiederherstellung abbrechen</string>
+
+    <string name="backup_restore_indexing_title">Indizieren…</string>
+    <string name="backup_restore_indexing_description">Alle Dateien wiederhergestellt, deine Fotos und Alben werden indiziert.</string>
+
+    <string name="backup_restore_canceled_headline">Wiederherstellung abgebrochen</string>
+    <string name="backup_restore_canceled_description">Nichts aus %1$s wurde zu deinem Safe hinzugefügt. Alle bereits wiederhergestellten Dateien wurden wieder gelöscht.</string>
+
+    <string name="backup_restore_finished_headline">Erfolgreich wiederhergestellt</string>
+    <string name="backup_restore_finished_headline_one_issue">Wiederhergestellt mit 1 Problem</string>
+    <string name="backup_restore_finished_headline_issues">Wiederhergestellt mit %1$d Problemen</string>
+    <string name="backup_restore_finished_failed_items">Fehlgeschlagene Elemente</string>
+    <string name="backup_restore_finished_unknown_error">Unbekannter Fehler</string>
+
+    <string name="backup_restore_error_cannot_open_title">Backup kann nicht geöffnet werden</string>
+    <string name="backup_restore_error_cannot_open_description">Diese Datei konnte nicht geöffnet werden. Stell sicher, dass es ein Photok Backup ist und noch auf diesem Gerät liegt.</string>
+    <string name="backup_restore_error_no_files_title">Keine Fotos in diesem Backup</string>
+    <string name="backup_restore_error_no_files_description">Dieses Archiv enthält keine Photok Dateien, es gibt also nichts wiederherzustellen.</string>
+    <string name="backup_restore_error_no_metadata_title">Backup ist unvollständig</string>
+    <string name="backup_restore_error_no_metadata_description">Dieses Backup hat keine Metadaten, Photok kann also nicht erkennen, was darin ist.</string>
+    <string name="backup_restore_error_unknown_title">Backup kann nicht gelesen werden</string>
+    <string name="backup_restore_error_unknown_description">Beim Lesen dieses Backups ist etwas schiefgelaufen.</string>
+    <string name="backup_restore_duplicates">Fotos, die schon in deinem Safe sind</string>
+    <string name="backup_restore_duplicates_skip">Überspringen</string>
+    <string name="backup_restore_duplicates_skip_description">Die Kopie behalten, die schon in deinem Safe ist.</string>
+    <string name="backup_restore_duplicates_import_again">Erneut importieren</string>
+    <string name="backup_restore_duplicates_import_again_description">Die Kopie aus diesem Backup zusätzlich zu der in deinem Safe hinzufügen.</string>
+    <string name="backup_restore_not_enough_space">Dieses Backup braucht %1$s, aber nur %2$s sind frei. Schaff Platz, bevor du wiederherstellst.</string>
+    <string name="backup_restore_error_incomplete_title">Backup-Datei ist unvollständig</string>
+    <string name="backup_restore_error_incomplete_description">Diese Datei wurde abgeschnitten, wahrscheinlich durch einen unterbrochenen Download oder Kopiervorgang. Übertrage sie noch mal.</string>
+    <string name="backup_restore_error_unsupported_version_title">Backup ist zu neu</string>
+    <string name="backup_restore_error_unsupported_version_description">Dieses Backup wurde mit einer neueren Version von Photok erstellt (Format %1$d). Aktualisiere Photok, um es wiederherzustellen.</string>
+    <string name="backup_restore_finished_added_one">%1$d Datei in %2$s hinzugefügt.</string>
+    <string name="backup_restore_finished_added">%1$d Dateien in %2$s hinzugefügt.</string>
+    <string name="backup_restore_finished_albums_one">%1$d Album wiederhergestellt.</string>
+    <string name="backup_restore_finished_albums">%1$d Alben wiederhergestellt.</string>
+    <string name="backup_restore_finished_duplicates_one">%1$d Duplikat übersprungen.</string>
+    <string name="backup_restore_finished_duplicates">%1$d Duplikate übersprungen.</string>
+
+    <!-- NEWS -->
+    <string name="news_new_in_title">Neu bei</string>
+    <string name="news_view_changelog">Changelog ansehen</string>
+    <string name="news_changelog_url">https://github.com/leonlatsch/Photok/releases</string>
+    <string name="news_change_kind_new">Neu</string>
+    <string name="news_change_kind_improved">Verbessert</string>
+    <string name="news_change_kind_fixed">Behoben</string>
+    <string name="release_highlight_title">Ganz neue Backups</string>
+    <string name="release_highlight_summary">Ein Backup wiederherzustellen ist jetzt ein geführter Ablauf. Backups und Wiederherstellungen sind außerdem zuverlässiger als je zuvor.</string>
+    <string name="release_highlight_point_1">Live-Fortschritt, Geschwindigkeit und Restzeit</string>
+    <string name="release_highlight_point_2">Überspringe oder ersetze Dateien, die du schon hast</string>
+    <string name="release_highlight_point_3">Klare Fehlermeldungen statt eines allgemeinen Fehlers</string>
+    <string name="release_highlight_point_4" formatted="false">100% kompatibel mit all deinen alten Backups</string>
+    <string name="release_change_title_2">Diverse Fehlerbehebungen und Verbesserungen</string>
+    <string name="release_change_summary_2">Flüssigeres Entsperren und Einrichten, Tastaturen lernen dein Passwort nicht mehr und die App sperrt sich im Hintergrund zuverlässig.</string>
+
+    <!-- Migration -->
+    <string name="migration_initial_title_welcome">Willkommen bei</string>
+    <string name="migration_initial_explaination">Diese Version von Photok führt eine neue Verschlüsselungsmethode ein. Um zu deiner Galerie zu gelangen, ist eine Migration erforderlich.</string>
+    <string name="migration_initial_button">Los geht’s</string>
+
+    <string name="migration_initial_stage_backup_checklist">Sichere deine Daten</string>
+    <string name="migration_initial_stage_backup_explanation">Erstelle eine Sicherung deiner Daten, bevor du fortfährst</string>
+    <string name="migration_initial_stage_backup_button">Sicherung erstellen</string>
+
+    <string name="migration_initial_stage_permission_checklist">Berechtigung erteilen</string>
+    <string name="migration_initial_stage_permission_explanation">Bitte erteile die Benachrichtigungsberechtigung, damit die Migration zuverlässig im Hintergrund ausgeführt werden kann.</string>
+    <string name="migration_initial_stage_permission_button">Berechtigung erteilen</string>
+
+    <string name="migration_initial_stage_ready_explanation">Alles ist bereit</string>
+    <string name="migration_initial_stage_ready_button">Migration starten</string>
+
+    <string name="migration_running_title">Galerie wird migriert</string>
+    <string name="migration_running_progress">%d von %d Dateien verarbeitet</string>
+    <string name="migration_running_advice">Bleibt dieser Bildschirm geöffnet, verläuft die Migration schneller.</string>
+
+
+    <string name="migration_done_title">Galerie-Migration abgeschlossen</string>
+    <string name="migration_done_progress">Alle Dateien migriert</string>
+
+    <string name="migration_error_title">Fehler bei der Migration deiner Galerie</string>
+    <string name="migration_error_button">Fehlerbericht senden</string>
+
+    <string name="notification_channel_background_tasks">Hintergrundprozesse</string>
+
+
+    <!-- Biometric -->
+    <string name="biometric_unlock_title">Photok entsperren</string>"
+    <string name="biometric_unlock_subtitle">Bestätige deine Identität zum entsperren</string>
+    <string name="biometric_unlock_cancel">Photok Passwort benutzen</string>
+
+    <string name="biometric_unlock_setup_title">Biometrisches Entsperren aktivieren</string>
+    <string name="biometric_unlock_setup_subtitle">Bestätige deine Identität zum aktivieren</string>
+
+    <string name="biometric_unlock_error">Biometrisches entsperren fehlgeschlagen. Benutze dein Photok Passwort.</string>
+    <string name="biometric_unlock_hint_button">Mit Biometrie entsperren</string>
+
+
+    <!-- Sorting -->
+    <string name="sorting_sort">Sortierung</string>
+
+    <string name="sorting_order_asc_label">Aufsteigend</string>
+    <string name="sorting_order_desc_label">Absteigend</string>
+
+    <string name="sorting_field_import_date_label">Import Datum</string>
+    <string name="sorting_field_filename_label">Dateiname</string>
+    <string name="sorting_field_size_label">Dateigröße</string>
+    <string name="sorting_field_added_to_album_label">Zum Album hinzugefügt</string>
+    <string name="sorting_field_last_modified">Zuletzt geändert</string>
+
+    <string name="sorting_restore_default">Standard wiederherstellen</string>
+
+    <!-- Video Player -->
+    <string name="video_player_play">Play</string>
+    <string name="video_player_pause">Pause</string>
+    <string name="video_player_mute">Stummschalten</string>
+    <string name="video_player_unmute">Stummschaltung aufheben</string>
+
+    <!-- Telemetry -->
+    <string name="telemetry_sheet_title">Hilf mit, Photok zu verbessern</string>
+    <string name="telemetry_sheet_paragraph_1">Photok kann optional anonyme Nutzungsstatistiken senden, um die App zu verbessern.</string>
+    <string name="telemetry_sheet_paragraph_2">Die verarbeiteten Daten sind vollständig anonymisiert und lassen keine Rückschlüsse auf personenbezogene Daten zu.</string>
+    <string name="telemetry_sheet_paragraph_3">Das Senden anonymer Nutzungsdaten ist optional und kann jederzeit in den Einstellungen deaktiviert werden.</string>
+    <string name="telemetry_learn_more">Mehr erfahren</string>
+    <string name="telemetry_choice_no">Nein danke</string>
+    <string name="telemetry_choice_yes">Anonyme Nutzungsdaten teilen</string>
+    <string name="telemetry_toggle">Teilen von Nutzungsdaten erlauben</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_get_started">Los geht\'s</string>
+    <string name="onboarding_welcome_tagline">Ein sicherer Ort für deine Fotos</string>
+    <string name="onboarding_welcome_feature_encrypted">Auf deinem Handy mit deinem Passwort verschlüsselt</string>
+    <string name="onboarding_welcome_feature_hidden">Versteckt vor deiner Galerie und anderen Apps</string>
+    <string name="onboarding_welcome_feature_offline">Kein Konto, keine Cloud. Deine Daten verlassen nie dieses Handy</string>
+    <string name="onboarding_password_title">Dein Passwort</string>
+    <string name="onboarding_password_subtitle">Merk dir dein Passwort und bewahre es sicher auf. Es kann nicht zurückgesetzt werden.</string>
+    <string name="onboarding_password_confirm_label">Passwort bestätigen</string>
+    <string name="onboarding_biometric_title">Per Fingerabdruck entsperren</string>
+    <string name="onboarding_biometric_subtitle">Entsperre Photok mit deinem Fingerabdruck, statt dein Passwort einzugeben.</string>
+    <string name="onboarding_biometric_enable">Biometrisches Entsperren aktivieren</string>
+    <string name="onboarding_not_now">Nicht jetzt</string>
+    <string name="onboarding_recovery_phrase_use_12_words">Stattdessen 12 Wörter verwenden</string>
+    <string name="onboarding_recovery_phrase_use_24_words">Stattdessen 24 Wörter verwenden</string>
+    <string name="onboarding_add_photos_title">Sichere deine ersten Fotos</string>
+    <string name="onboarding_add_photos_subtitle">Alles, was du importierst, wird sofort verschlüsselt. Füge jederzeit mehr hinzu.</string>
+    <string name="onboarding_add_photos_import">Fotos importieren</string>
+    <string name="onboarding_done_title">Alles bereit</string>
+    <string name="onboarding_done_subtitle">Dein Safe ist versiegelt. Alles, was du hinzufügst, wird direkt auf diesem Handy verschlüsselt.</string>
+    <string name="onboarding_done_open_vault">Meinen Safe öffnen</string>
+
+    <!-- Recovery Phrase — General -->
+    <string name="recovery_phrase_label">Wiederherstellungswörter</string>
+    <string name="recovery_phrase_title">Deine Wiederherstellungswörter</string>
+    <string name="recovery_phrase_description">Schreib diese Wörter der Reihe nach auf und bewahre sie sicher auf. Mit diesen Wörtern kommst du wieder in deinen Safe.</string>
+    <string name="recovery_phrase_save_warning">Bitte speichere deine Wiederherstellungswörter</string>
+    <string name="recovery_phrase_create_new_confirm">Neue Wörter ersetzen deine aktuellen dauerhaft. Die alten Wörter funktionieren danach nicht mehr.</string>
+
+    <!-- Recovery Phrase — Restore -->
+    <string name="recovery_phrase_forgot_password">Passwort vergessen</string>
+    <string name="recovery_phrase_restore_button">Wiederherstellen</string>
+    <string name="recovery_phrase_restore_option_open_file">Aus Datei laden</string>
+    <string name="recovery_phrase_restore_option_scan_qr">QR-Code scannen</string>
+    <string name="recovery_phrase_restore_option_paste">Aus Zwischenablage einfügen</string>
+    <string name="recovery_phrase_restore_unlocked">Entsperrt</string>
+    <string name="recovery_phrase_restore_error_generic">Der Safe konnte nicht entsperrt werden. Überprüfe die Wörter und versuch es nochmal.</string>
+    <string name="recovery_phrase_restore_error_invalid">Ungültige Wiederherstellungswörter. Überprüfe sie nochmal.</string>
+    <string name="recovery_phrase_restore_error_invalid_qr">Der QR-Code enthält keine gültigen Wiederherstellungswörter.</string>
+    <string name="recovery_phrase_restore_source_qr">Vom QR-Code gescannt</string>
+    <string name="recovery_phrase_restore_source_file">Geladen von %1$s</string>
+    <string name="recovery_phrase_restore_source_clipboard">Aus Zwischenablage eingefügt</string>
+    <string name="recovery_phrase_restore_subtitle">Gib deine Wiederherstellungswörter ein, um deinen Safe zu entsperren.</string>
+    <string name="recovery_phrase_restore_option_type">Wörter eingeben</string>
+
+    <!-- Recovery Phrase — Card -->
+    <string name="recovery_key_card_label">WÖRTER</string>
+    <string name="recovery_key_card_scan_label">QR-CODE</string>
+    <string name="recovery_key_card_unlocked_label">SAFE ENTSPERRT</string>
+    <string name="recovery_key_card_word_count">%1$d Wörter</string>
+    <string name="recovery_key_card_hint_show_words">Tippe auf die Karte, um die Wörter anzuzeigen</string>
+    <string name="recovery_key_card_hint_show_qr">Tippe auf die Karte, um den QR-Code anzuzeigen</string>
+    <string name="recovery_key_card_screenshot_hint">Du kannst auch einen Screenshot vom QR-Code machen</string>
+    <string name="recovery_key_card_opening_vault">Dein Safe wird geöffnet</string>
+
+    <!-- Recovery Phrase — Save -->
+    <string name="recovery_phrase_save_to_photos">In Galerie speichern</string>
+    <string name="recovery_phrase_qr_save_as_image">Als Bild speichern</string>
+    <string name="recovery_phrase_more_options">Weitere Optionen</string>
+    <string name="recovery_phrase_share_as_image">Als Bild teilen</string>
+    <string name="recovery_phrase_save_as_text_file">Als Textdatei speichern</string>
+    <string name="recovery_phrase_copy_to_clipboard">In Zwischenablage kopieren</string>
+    <string name="recovery_phrase_new_12_words">12 neue Wiederherstellungswörter</string>
+    <string name="recovery_phrase_new_24_words">24 neue Wiederherstellungswörter</string>
+    <string name="recovery_phrase_saved_photos_title">In Galerie gespeichert</string>
+    <string name="recovery_phrase_saved_photos_description">Du findest es unter Bilder/Photok. Wenn deine Galerie in die Cloud sichert, wird das Bild auch hochgeladen</string>
+    <string name="recovery_phrase_saved_to_file">In %1$s gespeichert</string>
+    <string name="recovery_phrase_saved_as_file">Als Datei gespeichert</string>
+    <string name="recovery_phrase_saved_file_description">Du findest sie im ausgewählten Ordner</string>
+    <string name="recovery_phrase_shared_with">Mit %1$s geteilt</string>
+    <string name="recovery_phrase_shared">Geteilt</string>
+    <string name="recovery_phrase_shared_description">Prüfe, ob alles dort angekommen ist, wohin du es geschickt hast</string>
+    <string name="recovery_phrase_copied_title">In Zwischenablage kopiert</string>
+    <string name="recovery_phrase_copied_description">Füge sie an einem sicheren Ort außerhalb dieses Handys ein</string>
+    <string name="recovery_phrase_screenshot_title">Screenshot erstellt</string>
+    <string name="recovery_phrase_screenshot_description">Du findest ihn in deinem Screenshots-Album</string>
+</resources>

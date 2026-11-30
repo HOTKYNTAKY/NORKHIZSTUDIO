@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+  ~   Copyright 2020–2026 Leon Latsch
+  ~
+  ~   Licensed under the Apache License, Version 2.0 (the "License");
+  ~   you may not use this file except in compliance with the License.
+  ~   You may obtain a copy of the License at
+  ~
+  ~        http://www.apache.org/licenses/LICENSE-2.0
+  ~
+  ~   Unless required by applicable law or agreed to in writing, software
+  ~   distributed under the License is distributed on an "AS IS" BASIS,
+  ~   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  ~   See the License for the specific language governing permissions and
+  ~   limitations under the License.
+  -->
+
+<resources>
+    <!-- COMMON -->
+    <string name="common_copyright_notice">版权所有 \u00A9 2020-2026 Leon Latsch</string>
+    <string name="common_slash">/</string>
+    <string name="common_percent">%</string>
+    <string name="common_password">密码</string>
+    <string name="common_delete">删除</string>
+    <string name="common_export">导出</string>
+    <string name="common_error">有一个错误。请再试。</string>
+    <string name="common_yes">是</string>
+    <string name="common_no">否</string>
+    <string name="common_ok">好</string>
+    <string name="common_are_you_sure">你确定吗？</string>
+    <string name="common_more">更多</string>
+    <string name="common_cancel">取消</string>
+    <string name="common_canceling">正在取消…</string> <!-- TODO: machine translated | EN: Canceling… -->
+    <string name="common_create">创建</string>
+    <string name="common_empty">空</string>
+    <string name="common_rename">重命名</string>
+    <string name="common_try_again">重试</string>
+    <string name="common_continue">继续</string>
+    <string name="common_hold_to_confirm">长按确认</string>
+    <string name="common_back">返回</string> <!-- TODO: machine translated | EN: Back -->
+    <string name="common_done">完成</string> <!-- TODO: machine translated | EN: Done -->
+    <string name="common_press_back_again_to_exit">再按一次返回键退出</string> <!-- TODO: machine translated | EN: Press back again to exit -->
+
+    <!-- IMPORT -->
+    <string name="import_importing">正在导入文件</string>
+    <string name="import_sharted_question">你想导入 %1$d 个文件吗？</string>
+
+    <!-- SETUP -->
+    <string name="setup_enter_password">输入你的密码</string>
+    <string name="setup_confirm_password">确认你的密码</string>
+    <string name="setup_password_match_warning">\u26A0 密码不匹配</string>
+    <string name="setup_password_strength_very_weak">非常弱</string> <!-- TODO: machine translated | EN: Very weak -->
+    <string name="setup_password_strength_weak">弱</string> <!-- TODO: machine translated | EN: Weak -->
+    <string name="setup_password_strength_moderate">中等</string> <!-- TODO: machine translated | EN: Moderate -->
+    <string name="setup_password_strength_strong">强</string> <!-- TODO: machine translated | EN: Strong -->
+    <string name="setup_password_strength_very_strong">非常强</string> <!-- TODO: machine translated | EN: Very strong -->
+    <string name="setup_password_strength_crack_time">破解需要 %1$s</string> <!-- TODO: machine translated | EN: Cracked in %1$s -->
+    <string name="setup_password_strength_crack_time_universe">比宇宙存在的时间还长</string> <!-- TODO: machine translated | EN: Longer than the universe has existed -->
+    <string name="setup_password_crack_time_info_title">破解时间是如何计算的？</string> <!-- TODO: machine translated | EN: How is time to crack calculated? -->
+    <string name="setup_password_crack_time_info_patterns_title">模式分析</string> <!-- TODO: machine translated | EN: Pattern analysis -->
+    <string name="setup_password_crack_time_info_patterns_body">zxcvbn 会检查常见密码、单词、姓名和模式，并计算所需的猜测次数。</string> <!-- TODO: machine translated | EN: zxcvbn checks for common passwords, words, names and patterns and counts the guesses needed. -->
+    <string name="setup_password_crack_time_info_attack_title">刻意放慢</string> <!-- TODO: machine translated | EN: Slow by design -->
+    <string name="setup_password_crack_time_info_attack_body">PBKDF2 让每次猜测都很慢。我们假设攻击者使用一块高端显卡，每秒约 %1$s 次猜测。多块显卡会更快。</string> <!-- TODO: machine translated | EN: PBKDF2 makes every guess slow. We assume one high-end graphics card with about %1$s guesses per second. Several cards are faster. -->
+    <string name="setup_password_crack_time_info_details_title">技术细节</string> <!-- TODO: machine translated | EN: Technical details -->
+    <string name="setup_password_crack_time_info_kdf">密钥派生</string> <!-- TODO: machine translated | EN: Key derivation -->
+    <string name="setup_password_crack_time_info_iterations">迭代次数</string> <!-- TODO: machine translated | EN: Iterations -->
+    <string name="setup_password_crack_time_info_attack_speed">攻击速度</string> <!-- TODO: machine translated | EN: Attack speed -->
+    <string name="setup_password_crack_time_info_attack_speed_value">每秒 %1$s 次猜测</string> <!-- TODO: machine translated | EN: %1$s guesses/s -->
+    <string name="setup_password_crack_time_info_learn_more">了解更多</string> <!-- TODO: machine translated | EN: Learn more -->
+    <string name="setup_password_crack_time_info_link_zxcvbn4j">GitHub 上的 zxcvbn4j</string> <!-- TODO: machine translated | EN: zxcvbn4j on GitHub -->
+    <string name="setup_password_crack_time_info_link_zxcvbn">Dropbox 出品的 zxcvbn</string> <!-- TODO: machine translated | EN: zxcvbn by Dropbox -->
+    <string name="setup_password_crack_time_info_link_encryption">Photok 如何加密你的文件</string> <!-- TODO: machine translated | EN: How Photok encrypts your files -->
+
+    <!-- UNLOCK -->
+    <string name="unlock_title">解锁你的文件库</string>
+    <string name="unlock_enter_password">输入密码</string>
+    <string name="unlock_button">解锁</string>
+    <string name="unlock_wrong_password">\u26A0 密码错误</string>
+
+    <!-- GALLERY -->
+    <string name="gallery_placeholder">你的库里没有文件</string>
+    <string name="gallery_all_photos_label">所有文件</string>
+    <string name="gallery_albums_label">相簿</string>
+    <string name="gallery_albums_placeholder">创建你的首个相簿</string>
+    <string name="gallery_albums_create_title">创建相簿</string>
+    <string name="gallery_albums_rename_title">重命名相簿</string>
+    <string name="gallery_albums_create_placeholder">家庭作业 ;)</string>
+    <string name="gallery_albums_select_title">选择相簿</string>
+    <string name="gallery_albums_deleted">已删除相簿</string>
+    <string name="gallery_albums_photos_added">添加了 %1$d 个项目 </string>
+    <string name="gallery_albums_show_as_grid">以网格显示相册</string> <!-- TODO: machine translated | EN: Show albums as grid -->
+    <string name="gallery_albums_show_as_list">以列表显示相册</string> <!-- TODO: machine translated | EN: Show albums as list -->
+    <string name="gallery_albums_empty_album">空相册</string> <!-- TODO: machine translated | EN: Empty album -->
+    <string name="magic_fab_new_album_label">新相簿</string>
+
+    <!-- IMPORT MENU -->
+    <string name="import_menu_fab_label">导入</string>
+    <string name="import_menu_new_files_title">导入新文件</string>
+    <string name="import_menu_new_files_description">从图库中导入相片和视频</string>
+    <string name="import_menu_restore_title">恢复备份</string>
+    <string name="import_menu_restore_description">恢复 Photok 备份。恢复的文件将被添加至当前文件中。</string>
+    <string name="import_menu_delete_warning">导入的文件将被删除</string>
+    <string name="import_menu_album_tooltip">导入后文件将被添加到 \"%s\"</string>
+
+    <!-- PROCESS -->
+    <string name="process_close">关闭</string>
+    <string name="process_abort">中断</string>
+    <string name="process_finished">已完成</string>
+    <string name="process_initialize">准备中……</string>
+    <string name="process_aborted">已中断</string>
+    <string name="process_failures_occurred">\u26A0 无法处理一些元素</string>
+
+    <!-- VIEW PHOTO -->
+    <string name="view_photo_detail_title">细节</string>
+    <string name="view_photo_detail_file_name_label">文件名</string>
+    <string name="view_photo_detail_import_at_label">导入于</string>
+    <string name="view_photo_detail_file_type_label">文件类型</string>
+    <string name="view_photo_detail_size_label">文件大小</string>
+    <string name="view_photo_detail_last_modified">上次修改</string>
+    <string name="view_photo_loop_video_disabled">禁用了循环播放</string>
+    <string name="view_photo_loop_video_enabled">启用了循环播放</string>
+    <string name="view_photo_video_playback_speed">播放速度</string>
+
+    <!-- MAIN MENU -->
+    <string name="menu_main_settings">设置</string>
+
+    <!-- MULTI SELECT MENU -->
+    <string name="menu_ms_select_all">选择全部</string>
+    <string name="menu_ms_info">选中了 %1$d 个项目 </string>
+    <string name="menu_ms_add_to_album">添加到相簿</string>
+    <string name="menu_ms_remove_from_album">从相簿中删除</string>
+    <string name="menu_ms_pin">固定在顶部</string>
+    <string name="menu_ms_unpin">取消固定</string>
+    <string name="viewer_pin_confirmation">已固定在顶部</string>
+    <string name="viewer_unpin_confirmation">已取消固定</string>
+
+    <!-- DELETE -->
+    <string name="delete_are_you_sure">你确定要 <b>删除</b> %1$d 个文件吗？</string>
+    <string name="delete_are_you_sure_this">你确定要 <b>删除</b> 这个文件吗？</string>
+    <string name="delete_deleting">删除文件中……</string>
+
+    <!-- EXPORT -->
+    <string name="export_are_you_sure">你确定要把 %1$d 个文件 <b>导</b> 回到系统图库吗？</string>
+    <string name="export_are_you_sure_this">你确定要把这个文件 <b>导</b> 回到系统图库吗？</string>
+    <string name="export_and_delete_are_you_sure">你确定要把  %1$d 个文件<b>导回</b>图库并删除它们吗？</string>
+    <string name="export_and_delete_are_you_sure_this">你确定要把这个文件<b>导入</b>图库并删除它吗？</string>
+    <string name="export_exporting">导出文件中……</string>
+
+    <!-- ABOUT -->
+    <string name="about_version">版本号:</string>
+    <string name="about_developed_by">开发者:</string>
+    <string name="about_website_label">leonlatsch.dev</string>
+    <string name="about_website_url">https://leonlatsch.dev</string>
+    <string name="about_third_party">第三方软件</string>
+    <string name="about_privacy_policy">隐私政策</string>
+    <string name="about_privacy_policy_url">https://photok.app/privacy</string>
+
+    <!-- SETTINGS -->
+    <string name="settings_title">设置</string>
+
+    <string name="settings_category_app">应用程序</string>
+    <string name="settings_app_design_title">设计</string>
+    <string name="settings_app_design_system_default">系统默认</string>
+    <string name="settings_app_design_system_light">浅色</string>
+    <string name="settings_app_design_system_dark">深色</string>
+    <string name="settings_gallery_start_page_title">启动页</string>
+    <string name="settings_app_language_title">语言</string> <!-- TODO: machine translated | EN: Language -->
+    <string name="settings_app_language_summary">更改应用的语言</string> <!-- TODO: machine translated | EN: Change the language of the app -->
+
+    <string name="settings_category_security">安全</string>
+    <string name="settings_security_allow_screenshots_title">允许截屏</string>
+    <string name="settings_security_allow_screenshots_summary">允许截屏。</string>
+    <string name="settings_security_change_password_summary">更改你的密码</string>
+    <string name="settings_security_biometric_title">生物特征解锁</string>
+    <string name="settings_security_biometric_summary">使用生物识别解锁 Photok</string>
+    <string name="settings_security_biometric_not_available">生物特征解锁不可用</string>
+    <string name="settings_security_recovery_phrase_title">恢复短语</string>
+    <string name="settings_security_recovery_phrase_summary">管理恢复短语</string>
+    <string name="settings_security_timeout_title">自动锁定超时</string>
+    <string name="settings_security_timeout_immediately">立即</string>
+    <string name="settings_security_timeout_one_minute">1 分钟</string>
+    <string name="settings_security_timeout_two_minute">2 分钟</string>
+    <string name="settings_security_timeout_five_minute">5 分钟</string>
+    <string name="settings_security_timeout_ten_minute">10 分钟</string>
+    <string name="settings_security_timeout_never">永不</string>
+    <string name="settings_security_launch_code_title">秘密启动代码</string>
+    <string name="settings_security_launch_code_summary">从拨号器启动 Photok 的秘密代码</string>
+    <string name="settings_security_launch_code_message">在拨号器中输入 *#*#[your code]#*#* 来启动 Photok</string>
+    <string name="settings_security_hide_app_title">隐藏应用</string>
+    <string name="settings_security_hide_app_summary">在应用抽屉中隐藏应用图标</string>
+
+    <string name="settings_category_advanced">高级设置</string>
+    <string name="settings_category_advanced_summary">小心使用</string>
+    <string name="settings_advanced_reset_title">重置文件保险库</string>
+    <string name="settings_advanced_reset_summary">抹去数据并重置密码</string>
+    <string name="settings_advanced_reset_confirmation">你真想要重置保险库吗？ 你将失去所有数据！</string>
+    <string name="settings_advanced_backup_title">备份</string>
+    <string name="settings_advanced_backup_summary">创建文件保险库的备份</string>
+    <string name="settings_advanced_delete_imported_title">删除导入的文件</string>
+    <string name="settings_advanced_delete_imported_summary">导入文件后删除它们</string>
+    <string name="settings_advanced_delete_exported_title">删除已导出的文件</string>
+    <string name="settings_advanced_delete_exported_summary">导出文件后删除它们</string>
+
+    <string name="settings_other_title">其他</string>
+    <string name="settings_other_feedback_title">反馈</string>
+    <string name="settings_other_feedback_summary">给我发送一封带反馈的电子邮件</string>
+    <string name="settings_other_feedback_mail_subject">向 Photok 提供反馈</string>
+    <string name="settings_other_feedback_mail_body">写一则 Photok 的反馈 :)</string>
+    <string name="settings_other_feedback_mail_emailaddress">support@photok.app</string>
+
+
+
+    <string name="settings_other_sourcecode_title">源代码</string>
+    <string name="settings_other_sourcecode_summary">给 Photok 作贡献</string>
+    <string name="settings_other_sourcecode_url">https://github.com/leonlatsch/Photok</string>
+    <string name="settings_other_credits_title">致谢</string>
+    <string name="settings_other_credits_summary">贡献者和致谢</string>
+    <string name="settings_other_telemetry_title">数据收集</string>
+    <string name="settings_other_telemetry_summary">管理使用情况数据收集</string>
+    <string name="settings_other_about_title">关于</string>
+    <string name="settings_other_about_summary">有关 Photok 的信息</string>
+
+    <!-- CREDITS -->
+    <string name="credits_contributors_title">贡献者</string>
+    <string name="credits_contributors_hint">访问 Github 上的 Photok 代码库查看所有贡献者</string>
+    <string name="credits_icons_title">图标</string>
+
+    <!-- CHANGE PASSWORD -->
+    <string name="change_password_title">更改你的密码</string>
+    <string name="change_password_old_password">旧密码</string>
+    <string name="change_password_check">检查</string>
+    <string name="change_password_enter_new_password">输入你的新密码</string>
+    <string name="change_password_confirm_new_password">确认你的新密码</string>
+    <string name="change_password_button">更改密码</string>
+    <string name="change_password_done">已更改密码</string>
+    <string name="change_password_recovery_phrase_used">使用了恢复短语 — 无需检查旧密码</string>
+
+    <!-- HIDE APP -->
+    <string name="hide_app_title_hide">隐藏 Photok</string>
+    <string name="hide_app_title_show">显示 Photok</string>
+    <string name="hide_app_status_label">Photok 当前状态：</string>
+    <string name="hide_app_status_visible">可见</string>
+    <string name="hide_app_status_hidden">隐藏</string>
+    <string name="hide_app_app_name_stealth">电话</string>
+    <string name="hide_app_confirm_hide">你真想隐藏 Photok 吗？</string>
+    <string name="hide_app_confirm_show">你想再次显示 Photok 吗？</string>
+    <string name="hide_app_hint">一旦隐藏起来，Photok 只能用你的秘密启动代码从手机拨号器启动。</string>
+    <string name="settings_security_launch_code_prefix">*#*#</string>
+    <string name="settings_security_launch_code_suffix">#*#*</string>
+    <string name="hide_app_hint_current_code">当前启动代码：</string>
+
+    <!-- BACKUP -->
+    <string name="backup_processing_title">创建备份中……</string>
+    <string name="backup_confirm_password">确认密码来创建备份</string>
+
+    <!-- BACKUP RESTORE -->
+    <string name="backup_restore_title">恢复备份</string> <!-- TODO: machine translated | EN: Restore Backup -->
+    <string name="backup_restore_validating">正在验证…</string> <!-- TODO: machine translated | EN: Validating… -->
+    <string name="backup_restore_invalid">备份无效</string> <!-- TODO: machine translated | EN: Invalid backup -->
+
+    <string name="backup_restore_stats">统计</string> <!-- TODO: machine translated | EN: Stats -->
+    <string name="backup_restore_stats_photos">照片</string> <!-- TODO: machine translated | EN: Photos -->
+    <string name="backup_restore_stats_videos">视频</string> <!-- TODO: machine translated | EN: Videos -->
+    <string name="backup_restore_stats_albums">相簿</string> <!-- TODO: machine translated | EN: Albums -->
+    <string name="backup_restore_stats_size">大小</string> <!-- TODO: machine translated | EN: Size -->
+
+    <string name="backup_restore_archive">归档文件</string> <!-- TODO: machine translated | EN: Archive -->
+    <string name="backup_restore_archive_created">创建时间</string> <!-- TODO: machine translated | EN: Created -->
+    <string name="backup_restore_archive_encryption">加密方式</string> <!-- TODO: machine translated | EN: Encryption -->
+    <string name="backup_restore_archive_compatibility">兼容性</string> <!-- TODO: machine translated | EN: Compatibility -->
+    <string name="backup_restore_compatibility_up_to_date">最新版本 (V%1$d)</string> <!-- TODO: machine translated | EN: Up to date (V%1$d) -->
+    <string name="backup_restore_compatibility_backwards">向后兼容 (V%1$d)</string> <!-- TODO: machine translated | EN: Backwards compatible (V%1$d) -->
+
+    <string name="backup_restore_unlock_title">解锁备份</string> <!-- TODO: machine translated | EN: Unlock Backup -->
+    <string name="backup_restore_unlock_button">解锁并恢复</string> <!-- TODO: machine translated | EN: Unlock & Restore -->
+    <string name="backup_restore_unlock_headline">输入备份密码</string> <!-- TODO: machine translated | EN: Enter Backup Password -->
+    <string name="backup_restore_unlock_explanation">此备份已加密，需要用创建时使用的密码解锁。</string> <!-- TODO: machine translated | EN: The backup is encrypted and needs to be unlocked with the password that was used to create it. -->
+    <string name="backup_restore_unlock_password_notice">此密码只用于解锁备份，不会存储在任何地方。</string> <!-- TODO: machine translated | EN: This password will only be used to unlock the backup and never be stored anywhere. -->
+
+    <string name="backup_restore_restoring_title">正在恢复备份</string> <!-- TODO: machine translated | EN: Restoring Backup -->
+    <string name="backup_restore_restoring_subtitle">恢复中…</string> <!-- TODO: machine translated | EN: Restoring… -->
+    <string name="backup_restore_restoring_percent">%1$d%%</string> <!-- TODO: machine translated | EN: %1$d%% -->
+    <string name="backup_restore_restoring_bytes">%1$s / %2$s</string> <!-- TODO: machine translated | EN: %1$s of %2$s -->
+    <string name="backup_restore_restoring_speed">%1$s/s</string> <!-- TODO: machine translated | EN: %1$s/s -->
+    <string name="backup_restore_restoring_files">%1$d / %2$d 个文件</string> <!-- TODO: machine translated | EN: %1$d / %2$d files -->
+    <string name="backup_restore_restoring_estimating">正在估算…</string> <!-- TODO: machine translated | EN: Estimating… -->
+    <string name="backup_restore_restoring_time_left">剩余 %1$s</string> <!-- TODO: machine translated | EN: %1$s left -->
+    <string name="backup_restore_restoring_keep_open">这可能需要一些时间。保持应用开启。</string> <!-- TODO: machine translated | EN: This can take a while. Please keep the app open. -->
+    <string name="backup_restore_cancel">取消恢复</string> <!-- TODO: machine translated | EN: Cancel restore -->
+
+    <string name="backup_restore_indexing_title">正在建立索引…</string> <!-- TODO: machine translated | EN: Indexing… -->
+    <string name="backup_restore_indexing_description">所有文件已恢复，正在为你的照片和相簿建立索引。</string> <!-- TODO: machine translated | EN: All files restored, indexing your photos and albums. -->
+
+    <string name="backup_restore_canceled_headline">恢复已取消</string> <!-- TODO: machine translated | EN: Restore canceled -->
+    <string name="backup_restore_canceled_description">%1$s 中没有任何内容被添加到你的保险库。已经恢复的文件都已被删除。</string> <!-- TODO: machine translated | EN: Nothing from %1$s was added to your vault. All files that were already restored have been deleted again. -->
+
+    <string name="backup_restore_finished_headline">恢复成功</string> <!-- TODO: machine translated | EN: Restored successfully -->
+    <string name="backup_restore_finished_headline_one_issue">恢复完成，有 1 个问题</string> <!-- TODO: machine translated | EN: Restored with 1 issue -->
+    <string name="backup_restore_finished_headline_issues">恢复完成，有 %1$d 个问题</string> <!-- TODO: machine translated | EN: Restored with %1$d issues -->
+    <string name="backup_restore_finished_failed_items">失败的项目</string> <!-- TODO: machine translated | EN: Failed items -->
+    <string name="backup_restore_finished_unknown_error">未知错误</string> <!-- TODO: machine translated | EN: Unknown error -->
+
+    <string name="backup_restore_error_cannot_open_title">无法打开备份</string> <!-- TODO: machine translated | EN: Backup can not be opened -->
+    <string name="backup_restore_error_cannot_open_description">无法打开此文件。确认它是 Photok 备份，并且仍在此设备上。</string> <!-- TODO: machine translated | EN: This file could not be opened. Make sure it is a Photok backup and still available on this device. -->
+    <string name="backup_restore_error_no_files_title">此备份中没有照片</string> <!-- TODO: machine translated | EN: No photos in this backup -->
+    <string name="backup_restore_error_no_files_description">此归档文件不包含任何 Photok 文件，没有可恢复的内容。</string> <!-- TODO: machine translated | EN: This archive does not contain any Photok files, so there is nothing to restore. -->
+    <string name="backup_restore_error_no_metadata_title">备份不完整</string> <!-- TODO: machine translated | EN: Backup is incomplete -->
+    <string name="backup_restore_error_no_metadata_description">此备份没有元数据，Photok 无法得知其中的内容。</string> <!-- TODO: machine translated | EN: This backup has no metadata, so Photok can not tell what is inside it. -->
+    <string name="backup_restore_error_unknown_title">无法读取备份</string> <!-- TODO: machine translated | EN: Backup can not be read -->
+    <string name="backup_restore_error_unknown_description">读取此备份时出错。</string> <!-- TODO: machine translated | EN: Something went wrong while reading this backup. -->
+    <string name="backup_restore_duplicates">保险库中已有的照片</string> <!-- TODO: machine translated | EN: Photos already in your Vault -->
+    <string name="backup_restore_duplicates_skip">跳过</string> <!-- TODO: machine translated | EN: Skip them -->
+    <string name="backup_restore_duplicates_skip_description">保留保险库中已有的副本。</string> <!-- TODO: machine translated | EN: Keep the copy that is already in your Vault. -->
+    <string name="backup_restore_duplicates_import_again">再次导入</string> <!-- TODO: machine translated | EN: Import them again -->
+    <string name="backup_restore_duplicates_import_again_description">将此备份中的副本添加到保险库中已有副本的旁边。</string> <!-- TODO: machine translated | EN: Add the copy from this backup next to the one already in your Vault. -->
+    <string name="backup_restore_not_enough_space">此备份需要 %1$s，但只有 %2$s 可用空间。恢复前先释放一些空间。</string> <!-- TODO: machine translated | EN: This backup needs %1$s but only %2$s is free. Free up some space before restoring. -->
+    <string name="backup_restore_error_incomplete_title">备份文件不完整</string> <!-- TODO: machine translated | EN: Backup file is incomplete -->
+    <string name="backup_restore_error_incomplete_description">此文件被截断了，很可能是下载或复制中断导致的。重新传输一次试试。</string> <!-- TODO: machine translated | EN: This file was cut short, most likely by an interrupted download or copy. Try transferring it again. -->
+    <string name="backup_restore_error_unsupported_version_title">备份版本过新</string> <!-- TODO: machine translated | EN: Backup is too new -->
+    <string name="backup_restore_error_unsupported_version_description">此备份由更新版本的 Photok 创建（格式 %1$d）。更新 Photok 后才能恢复。</string> <!-- TODO: machine translated | EN: This backup was created with a newer version of Photok (format %1$d). Update Photok to restore it. -->
+    <string name="backup_restore_finished_added_one">已在 %2$s 内添加 %1$d 个文件。</string> <!-- TODO: machine translated | EN: %1$d file added in %2$s. -->
+    <string name="backup_restore_finished_added">已在 %2$s 内添加 %1$d 个文件。</string> <!-- TODO: machine translated | EN: %1$d files added in %2$s. -->
+    <string name="backup_restore_finished_albums_one">已恢复 %1$d 个相册。</string> <!-- TODO: machine translated | EN: %1$d album restored. -->
+    <string name="backup_restore_finished_albums">已恢复 %1$d 个相册。</string> <!-- TODO: machine translated | EN: %1$d albums restored. -->
+    <string name="backup_restore_finished_duplicates_one">已跳过 %1$d 个重复项。</string> <!-- TODO: machine translated | EN: %1$d duplicate skipped. -->
+    <string name="backup_restore_finished_duplicates">已跳过 %1$d 个重复项。</string> <!-- TODO: machine translated | EN: %1$d duplicates skipped. -->
+
+    <!-- NEWS -->
+    <string name="news_new_in_title">新功能</string>
+    <string name="news_view_changelog">查看变更记录</string>
+    <string name="news_changelog_url">https://github.com/leonlatsch/Photok/releases</string>
+    <string name="news_change_kind_new">新增</string> <!-- TODO: machine translated | EN: New -->
+    <string name="news_change_kind_improved">改进</string> <!-- TODO: machine translated | EN: Improved -->
+    <string name="news_change_kind_fixed">修复</string> <!-- TODO: machine translated | EN: Fixed -->
+    <string name="release_highlight_title">全新的备份</string> <!-- TODO: machine translated | EN: All New Backups -->
+    <string name="release_highlight_summary">恢复备份现在是一个全屏引导流程。备份和恢复也比以往更加可靠。</string> <!-- TODO: machine translated | EN: Restoring a backup is now a guided full screen flow. Backups and restores are also more reliable than ever. -->
+    <string name="release_highlight_point_1">实时进度、速度和剩余时间</string> <!-- TODO: machine translated | EN: Live progress, speed and time left -->
+    <string name="release_highlight_point_2">跳过或替换已有的文件</string> <!-- TODO: machine translated | EN: Skip or replace files you already have -->
+    <string name="release_highlight_point_3">清晰的错误提示，而不是笼统的失败</string> <!-- TODO: machine translated | EN: Clear errors instead of a generic failure -->
+    <string name="release_highlight_point_4" formatted="false">100% 兼容你所有的旧备份</string> <!-- TODO: machine translated | EN: 100% backwards compatible with all your old backups -->
+    <string name="release_change_title_2">多项修复与改进</string> <!-- TODO: machine translated | EN: Various Fixes and Improvements -->
+    <string name="release_change_summary_2">解锁和设置更加流畅，键盘不再学习你的密码，应用在后台也能可靠地锁定。</string> <!-- TODO: machine translated | EN: Smoother unlock and setup, keyboards no longer learn your password and the app locks reliably in the background. -->
+
+    <!-- Migration -->
+    <string name="migration_initial_title_welcome">欢迎来到</string>
+    <string name="migration_initial_explaination">此版 Photok 引入新的加密方法。为了继续使用现有图库，需要进行迁移。</string>
+    <string name="migration_initial_button">开始</string>
+
+    <string name="migration_initial_stage_backup_checklist">备份数据</string>
+    <string name="migration_initial_stage_backup_explanation">继续前创建数据备份</string>
+    <string name="migration_initial_stage_backup_button">创建备份</string>
+
+    <string name="migration_initial_stage_permission_checklist">授予权限</string>
+    <string name="migration_initial_stage_permission_explanation">请授予通知权限以可靠地在后台运行迁移</string>
+    <string name="migration_initial_stage_permission_button">授予权限</string>
+
+    <string name="migration_initial_stage_ready_explanation">准备好了</string>
+    <string name="migration_initial_stage_ready_button">开始迁移</string>
+
+    <string name="migration_running_title">迁移图库</string>
+    <string name="migration_running_progress">已经处理了 %d 个文件，共 %d 个</string>
+    <string name="migration_running_advice">保持此屏幕开启，迁移会更快。</string>
+
+    <string name="migration_done_title">图库迁移完毕</string>
+    <string name="migration_done_progress">所有文件已迁移</string>
+
+    <string name="migration_error_title">迁移图库时出错</string>
+    <string name="migration_error_button">发送错误报告</string>
+
+    <string name="notification_channel_background_tasks">后台任务</string>
+
+
+    <!-- Biometric -->
+    <string name="biometric_unlock_title">解锁 Photok</string>
+    <string name="biometric_unlock_subtitle">验证身份以解锁</string>
+    <string name="biometric_unlock_cancel">使用 Photok 密码</string>
+
+    <string name="biometric_unlock_setup_title">启用生物特征解锁</string>
+    <string name="biometric_unlock_setup_subtitle">要启用生物特征解锁，请确认身份</string>
+    <string name="biometric_unlock_error">生物特征解锁失败了。请使用 Photok 密码。</string>
+    <string name="biometric_unlock_hint_button">用生物特征解锁</string>
+
+    <!-- Sorting -->
+    <string name="sorting_sort">排序</string>
+
+    <string name="sorting_order_asc_label">降序</string>
+    <string name="sorting_order_desc_label">升序</string>
+
+    <string name="sorting_field_import_date_label">导入日期</string>
+    <string name="sorting_field_filename_label">文件名</string>
+    <string name="sorting_field_size_label">文件大小</string>
+    <string name="sorting_field_added_to_album_label">已添加到相册</string>
+    <string name="sorting_field_last_modified">上次修改</string>
+
+    <string name="sorting_restore_default">恢复默认</string>
+
+    <!-- Video Player -->
+    <string name="video_player_play">播放</string>
+    <string name="video_player_pause">暂停</string>
+    <string name="video_player_mute">静音</string>
+    <string name="video_player_unmute">取消静音</string>
+
+    <!-- Telemetry -->
+    <string name="telemetry_sheet_title">帮助改进 Photok</string>
+    <string name="telemetry_sheet_paragraph_1">Photok 可以可选地发送匿名的使用统计数据帮助改进应用。</string>
+    <string name="telemetry_sheet_paragraph_2">所处理的数据完全匿名不允许得出任何有关个人数据的结论。</string>
+    <string name="telemetry_sheet_paragraph_3">发送匿名的使用情况数据是可选的，可随时在设置中关闭。</string>
+    <string name="telemetry_learn_more">了解更多</string>
+    <string name="telemetry_choice_no">不，谢谢</string>
+    <string name="telemetry_choice_yes">分享匿名使用情况数据</string>
+    <string name="telemetry_toggle">允许收集使用情况数据</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_welcome_get_started">开始使用</string> <!-- TODO: machine translated | EN: Get started -->
+    <string name="onboarding_welcome_tagline">安放照片的安全之处</string> <!-- TODO: machine translated | EN: A safe place for your photos -->
+    <string name="onboarding_welcome_feature_encrypted">在你的手机上用你的密码加密</string> <!-- TODO: machine translated | EN: Encrypted on your phone with your password -->
+    <string name="onboarding_welcome_feature_hidden">对图库和其他应用隐藏</string> <!-- TODO: machine translated | EN: Hidden from your gallery and other apps -->
+    <string name="onboarding_welcome_feature_offline">无需账户，没有云端。你的数据永远不会离开这部手机</string> <!-- TODO: machine translated | EN: No account, no cloud. Your data never leaves this phone -->
+    <string name="onboarding_password_title">你的密码</string> <!-- TODO: machine translated | EN: Your password -->
+    <string name="onboarding_password_subtitle">记住你的密码并妥善保管。密码无法重置。</string> <!-- TODO: machine translated | EN: Remember your password and keep it safe. It cannot be reset. -->
+    <string name="onboarding_password_confirm_label">确认密码</string> <!-- TODO: machine translated | EN: Confirm password -->
+    <string name="onboarding_biometric_title">轻触即可解锁</string> <!-- TODO: machine translated | EN: Unlock with a touch -->
+    <string name="onboarding_biometric_subtitle">用指纹解锁 Photok，无需输入密码。</string> <!-- TODO: machine translated | EN: Unlock Photok with your fingerprint instead of typing your password. -->
+    <string name="onboarding_biometric_enable">启用生物特征解锁</string> <!-- TODO: machine translated | EN: Enable biometric unlock -->
+    <string name="onboarding_not_now">以后再说</string> <!-- TODO: machine translated | EN: Not now -->
+    <string name="onboarding_recovery_phrase_use_12_words">改用 12 个单词</string> <!-- TODO: machine translated | EN: Use 12 words instead -->
+    <string name="onboarding_recovery_phrase_use_24_words">改用 24 个单词</string> <!-- TODO: machine translated | EN: Use 24 words instead -->
+    <string name="onboarding_add_photos_title">保护你的第一批照片</string> <!-- TODO: machine translated | EN: Secure your first photos -->
+    <string name="onboarding_add_photos_subtitle">你导入的所有内容都会立即加密。随时可以添加更多。</string> <!-- TODO: machine translated | EN: Everything you import is encrypted right away. Add more whenever you like. -->
+    <string name="onboarding_add_photos_import">导入照片</string> <!-- TODO: machine translated | EN: Import photos -->
+    <string name="onboarding_done_title">一切就绪</string> <!-- TODO: machine translated | EN: You\'re all set -->
+    <string name="onboarding_done_subtitle">你的保险库已封存。你添加的所有内容都会直接在这部手机上加密。</string> <!-- TODO: machine translated | EN: Your vault is sealed. Everything you add is encrypted right on this phone. -->
+    <string name="onboarding_done_open_vault">打开我的保险库</string> <!-- TODO: machine translated | EN: Open my vault -->
+
+    <!-- Recovery Phrase — General -->
+    <string name="recovery_phrase_label">恢复短语</string> 
+    <string name="recovery_phrase_title">你的恢复短语</string>
+    <string name="recovery_phrase_description">按顺序写下这些单词并将它们存储在某个安全之处。可以使用此短语恢复对文件保险库的访问。</string>
+    <string name="recovery_phrase_save_warning">请保存恢复短语</string>
+    <string name="recovery_phrase_create_new_confirm">创建新短语会永久替代当前短语。 现有短语无法再用于还原保险库。</string> 
+
+    <!-- Recovery Phrase — Restore -->
+    <string name="recovery_phrase_forgot_password">忘记密码</string>
+    <string name="recovery_phrase_restore_button">恢复</string>
+    <string name="recovery_phrase_restore_option_open_file">从文件加载</string>
+    <string name="recovery_phrase_restore_option_scan_qr">扫描二维码</string>
+    <string name="recovery_phrase_restore_option_paste">从剪贴板粘贴</string>
+    <string name="recovery_phrase_restore_unlocked">已解锁</string>
+    <string name="recovery_phrase_restore_error_generic">无法恢复保险库。 请检查短语并重试。</string>
+    <string name="recovery_phrase_restore_error_invalid">恢复短语无效。请仔细检查输入的单词。</string>
+    <string name="recovery_phrase_restore_error_invalid_qr">二维码不含有效恢复短语。</string>
+    <string name="recovery_phrase_restore_source_qr">从二维码扫描</string>
+    <string name="recovery_phrase_restore_source_file">从 %1$s 加载</string>
+    <string name="recovery_phrase_restore_source_clipboard">从剪贴板粘贴</string>
+    <string name="recovery_phrase_restore_subtitle">输入恢复短语中的单词来解锁你的保险库。</string> <!-- TODO: machine translated | EN: Enter the words of your recovery phrase to unlock your vault. -->
+    <string name="recovery_phrase_restore_option_type">输入单词</string> <!-- TODO: machine translated | EN: Type words -->
+
+    <!-- Recovery Phrase — Card -->
+    <string name="recovery_key_card_label">短语</string> <!-- TODO: machine translated | EN: PHRASE -->
+    <string name="recovery_key_card_scan_label">二维码</string> <!-- TODO: machine translated | EN: QR CODE -->
+    <string name="recovery_key_card_unlocked_label">保险库已解锁</string> <!-- TODO: machine translated | EN: VAULT UNLOCKED -->
+    <string name="recovery_key_card_word_count">%1$d 个单词</string> <!-- TODO: machine translated | EN: %1$d words -->
+    <string name="recovery_key_card_hint_show_words">轻触卡片以单词显示</string> <!-- TODO: machine translated | EN: Tap the card to show as words -->
+    <string name="recovery_key_card_hint_show_qr">轻触卡片以二维码显示</string> <!-- TODO: machine translated | EN: Tap the card to show as QR code -->
+    <string name="recovery_key_card_screenshot_hint">你也可以截取二维码的屏幕截图</string> <!-- TODO: machine translated | EN: You can also take a screenshot of the QR code -->
+    <string name="recovery_key_card_opening_vault">正在打开你的保险库</string> <!-- TODO: machine translated | EN: Opening your vault -->
+
+    <!-- Recovery Phrase — Save -->
+    <string name="recovery_phrase_save_to_photos">保存到相册</string> <!-- TODO: machine translated | EN: Save to gallery -->
+    <string name="recovery_phrase_qr_save_as_image">保存为图片</string> <!-- TODO: machine translated | EN: Save as image -->
+    <string name="recovery_phrase_more_options">更多选项</string> <!-- TODO: machine translated | EN: More options -->
+    <string name="recovery_phrase_share_as_image">以图片分享</string> <!-- TODO: machine translated | EN: Share as image -->
+    <string name="recovery_phrase_save_as_text_file">保存为文本文件</string> <!-- TODO: machine translated | EN: Save as text file -->
+    <string name="recovery_phrase_copy_to_clipboard">复制到剪贴板</string> <!-- TODO: machine translated | EN: Copy to clipboard -->
+    <string name="recovery_phrase_new_12_words">12 个单词的新短语</string> <!-- TODO: machine translated | EN: New phrase with 12 words -->
+    <string name="recovery_phrase_new_24_words">24 个单词的新短语</string> <!-- TODO: machine translated | EN: New phrase with 24 words -->
+    <string name="recovery_phrase_saved_photos_title">已保存到相册</string> <!-- TODO: machine translated | EN: Saved to gallery -->
+    <string name="recovery_phrase_saved_photos_description">在 Pictures/Photok 中查找。如果你的图库会备份到云端，这张图片也会被上传</string> <!-- TODO: machine translated | EN: Look for it in Pictures/Photok. If your gallery backs up to the cloud, the image is uploaded too -->
+    <string name="recovery_phrase_saved_to_file">已保存到 %1$s</string> <!-- TODO: machine translated | EN: Saved to %1$s -->
+    <string name="recovery_phrase_saved_as_file">已保存为文件</string> <!-- TODO: machine translated | EN: Saved as file -->
+    <string name="recovery_phrase_saved_file_description">在你选择的文件夹中查找</string> <!-- TODO: machine translated | EN: Find it in the folder you picked -->
+    <string name="recovery_phrase_shared_with">已分享到 %1$s</string> <!-- TODO: machine translated | EN: Shared with %1$s -->
+    <string name="recovery_phrase_shared">已分享</string> <!-- TODO: machine translated | EN: Shared -->
+    <string name="recovery_phrase_shared_description">确认它已送达你发送的地方</string> <!-- TODO: machine translated | EN: Make sure it arrived where you sent it -->
+    <string name="recovery_phrase_copied_title">已复制到剪贴板</string> <!-- TODO: machine translated | EN: Copied to clipboard -->
+    <string name="recovery_phrase_copied_description">把它粘贴到这部手机以外的安全之处</string> <!-- TODO: machine translated | EN: Paste it somewhere safe outside this phone -->
+    <string name="recovery_phrase_screenshot_title">已截屏</string> <!-- TODO: machine translated | EN: Screenshot taken -->
+    <string name="recovery_phrase_screenshot_description">在你的“截屏”相簿中查找</string> <!-- TODO: machine translated | EN: Look for it in your Screenshots album -->
+</resources>

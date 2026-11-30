@@ -1,0 +1,33 @@
+name: Build hidden gallery (FOSS debug)
+
+on:
+  push:
+    branches: [arena/a76505aa-norkhizstudio]
+    paths:
+      - 'android-gallery/**'
+      - '.github/workflows/build-android-gallery.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install Android SDK platform
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.0.0'
+      - name: Build FOSS debug APK
+        working-directory: android-gallery
+        run: ./gradlew --no-daemon :app:assembleFossDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: hidden-gallery-foss-debug
+          path: android-gallery/app/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error

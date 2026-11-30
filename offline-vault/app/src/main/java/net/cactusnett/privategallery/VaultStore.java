@@ -4,6 +4,11 @@ import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
+import android.security.keystore.KeyGenParameterSpec;
+import android.security.keystore.KeyProperties;
+
+import java.security.KeyStore;
+import javax.crypto.KeyGenerator;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -38,6 +43,8 @@ final class VaultStore {
     private static final int IV_SIZE = 12;
     private static final int MAX_IMAGE_BYTES = 20 * 1024 * 1024;
     private static final byte[] CHECK = "cactus-private-gallery-v1".getBytes(StandardCharsets.UTF_8);
+    private static final byte[] PIN_HEADER = "PIN2".getBytes(StandardCharsets.US_ASCII);
+    private static final String PEPPER_ALIAS = "net.cactusnett.privategallery.vault.pepper.v2";
     private final Context context;
     private final File directory;
     private final File header;
@@ -53,6 +60,56 @@ final class VaultStore {
 
     boolean isInitialized() { return header.exists(); }
     boolean isUnlocked() { return key != null; }
+    boolean isPinVault() throws IOException {
+        if (!header.exists()) return true;
+        try (FileInputStream in = new FileInputStream(header)) {
+            byte[] marker = new byte[PIN_HEADER.length];
+            return in.read(marker) == marker.length && Arrays.equals(marker, PIN_HEADER);
+        }
+    }
+
+    /** Keystore-protected random pepper makes a copied PIN vault harder to attack offline.
+     * The Keystore key is device/app-install bound: uninstalling or resetting the device
+     * makes this vault permanently unreadable. This is not a backup/recovery mechanism. */
+    private byte[] pepper(boolean create) throws Exception {
+        File pepperFile = new File(context.getFilesDir(), "vault.pepper");
+        KeyStore store = KeyStore.getInstance("AndroidKeyStore");
+        store.load(null);
+        if (!store.containsAlias(PEPPER_ALIAS)) {
+            if (!create || pepperFile.exists()) throw new IOException("Device key is missing; vault cannot be recovered");
+            KeyGenerator generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+            generator.init(new KeyGenParameterSpec.Builder(PEPPER_ALIAS,
+                    KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+                    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                    .setRandomizedEncryptionRequired(true).build());
+            generator.generateKey();
+        }
+        SecretKey deviceKey = (SecretKey) store.getKey(PEPPER_ALIAS, null);
+        if (!pepperFile.exists()) {
+            if (!create) throw new IOException("Device secret missing; vault cannot be recovered");
+            byte[] secret = new byte[32]; random.nextBytes(secret);
+            byte[] iv = new byte[IV_SIZE]; random.nextBytes(iv);
+            byte[] encrypted = cipher(Cipher.ENCRYPT_MODE, deviceKey, iv).doFinal(secret);
+            try (FileOutputStream out = new FileOutputStream(pepperFile)) {
+                out.write(iv); out.write(encrypted); out.getFD().sync();
+            }
+            Arrays.fill(secret, (byte) 0);
+        }
+        byte[] data = Files.readAllBytes(pepperFile.toPath());
+        if (data.length < IV_SIZE + 16) throw new IOException("Invalid device secret");
+        return cipher(Cipher.DECRYPT_MODE, deviceKey, Arrays.copyOfRange(data, 0, IV_SIZE))
+                .doFinal(data, IV_SIZE, data.length - IV_SIZE);
+    }
+
+    private SecretKey derivePin(char[] pin, byte[] salt, boolean create) throws Exception {
+        byte[] secret = pepper(create);
+        byte[] combined = new byte[salt.length + secret.length];
+        System.arraycopy(salt, 0, combined, 0, salt.length);
+        System.arraycopy(secret, 0, combined, salt.length, secret.length);
+        try { return derive(pin, combined); }
+        finally { Arrays.fill(secret, (byte) 0); Arrays.fill(combined, (byte) 0); }
+    }
 
     private SecretKey derive(char[] password, byte[] salt) throws GeneralSecurityException {
         PBEKeySpec spec = new PBEKeySpec(password, salt, ITERATIONS, 256);
@@ -64,17 +121,18 @@ final class VaultStore {
 
     void create(char[] password) throws Exception {
         if (isInitialized()) throw new IllegalStateException("Already initialized");
-        if (password.length < 10) throw new IllegalArgumentException("Password needs at least 10 characters");
+        if (password.length != 4 || !new String(password).matches("[0-9]{4}"))
+            throw new IllegalArgumentException("PIN must be exactly four digits");
         byte[] salt = new byte[SALT_SIZE];
         random.nextBytes(salt);
-        SecretKey candidate = derive(password, salt);
+        SecretKey candidate = derivePin(password, salt, true);
         byte[] iv = new byte[IV_SIZE];
         random.nextBytes(iv);
         byte[] check = cipher(Cipher.ENCRYPT_MODE, candidate, iv).doFinal(CHECK);
         File temp = new File(context.getFilesDir(), "vault.key.tmp");
         try {
             try (FileOutputStream out = new FileOutputStream(temp)) {
-                out.write(salt); out.write(iv); out.write(check); out.getFD().sync();
+                out.write(PIN_HEADER); out.write(salt); out.write(iv); out.write(check); out.getFD().sync();
             }
             if (!temp.renameTo(header)) throw new IOException("Could not save vault header");
             key = candidate;
@@ -83,12 +141,16 @@ final class VaultStore {
 
     boolean unlock(char[] password) throws Exception {
         byte[] data = Files.readAllBytes(header.toPath());
-        if (data.length < SALT_SIZE + IV_SIZE + 16) throw new IOException("Invalid vault header");
-        SecretKey candidate = derive(password, Arrays.copyOfRange(data, 0, SALT_SIZE));
+        boolean pinVault = isPinVault();
+        int start = pinVault ? PIN_HEADER.length : 0;
+        if (data.length < start + SALT_SIZE + IV_SIZE + 16) throw new IOException("Invalid vault header");
+        if (pinVault && (password.length != 4 || !new String(password).matches("[0-9]{4}"))) return false;
+        byte[] salt = Arrays.copyOfRange(data, start, start + SALT_SIZE);
+        SecretKey candidate = pinVault ? derivePin(password, salt, false) : derive(password, salt);
         try {
             byte[] plain = cipher(Cipher.DECRYPT_MODE, candidate,
-                    Arrays.copyOfRange(data, SALT_SIZE, SALT_SIZE + IV_SIZE))
-                    .doFinal(data, SALT_SIZE + IV_SIZE, data.length - SALT_SIZE - IV_SIZE);
+                    Arrays.copyOfRange(data, start + SALT_SIZE, start + SALT_SIZE + IV_SIZE))
+                    .doFinal(data, start + SALT_SIZE + IV_SIZE, data.length - start - SALT_SIZE - IV_SIZE);
             if (!Arrays.equals(plain, CHECK)) return false;
             key = candidate;
             return true;

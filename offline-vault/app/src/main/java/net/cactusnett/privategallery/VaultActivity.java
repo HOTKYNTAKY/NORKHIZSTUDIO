@@ -12,6 +12,9 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.InputFilter;
+import android.text.InputType;
+import android.content.SharedPreferences;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,6 +31,8 @@ import android.widget.Toast;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -48,6 +53,10 @@ public final class VaultActivity extends Activity {
     private boolean videoTab;
     private int screen; // 0 login, 1 gallery, 2 image, 3 settings
     private int visibleCount = 24;
+    private final Set<String> marked = new HashSet<>();
+    private boolean externalPicker;
+    private long pickerStartedAt;
+    private boolean foreground = true;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -131,11 +140,18 @@ public final class VaultActivity extends Activity {
         worker.execute(() -> {
             try {
                 work.run();
-                main.post(() -> { if (isFinishing() || isDestroyed()) return; busy = false; success.run(); });
+                main.post(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    busy = false;
+                    if (!foreground && !externalPicker) { vault.lock(); loginScreen(); return; }
+                    success.run();
+                });
             } catch (Exception e) {
                 main.post(() -> {
                     if (isFinishing() || isDestroyed()) return;
-                    busy = false; toast("عملیات ناموفق: " + e.getMessage());
+                    busy = false;
+                    if (!foreground && !externalPicker) { vault.lock(); loginScreen(); return; }
+                    toast("عملیات ناموفق: " + e.getMessage());
                 });
             }
         });
@@ -158,29 +174,70 @@ public final class VaultActivity extends Activity {
         addText(content, "فضای امن و رمزگذاری‌شدهٔ شما", 16, MUTED, false, 5);
         LinearLayout panel = card(content, 50);
         addText(panel, vault.isInitialized() ? "خوش برگشتی" : "شروع یک فضای خصوصی", 25, TEXT, true, 0);
-        addText(panel, vault.isInitialized() ? "رمز عبور گالری را وارد کن" :
-                "یک رمز حداقل ۱۰ نویسه‌ای بساز؛ بازیابی رمز وجود ندارد.", 14, MUTED, false, 10);
-        EditText password = new EditText(this);
-        password.setHint("رمز عبور"); password.setSingleLine(true);
-        password.setTextColor(TEXT); password.setHintTextColor(MUTED);
-        password.setBackground(surface(0xff25243c, 0x668e75c5, 14));
-        password.setPadding(dp(16), 0, dp(16), 0);
-        password.setInputType(0x81);
-        LinearLayout.LayoutParams input = new LinearLayout.LayoutParams(-1, dp(56));
-        input.topMargin = dp(24); panel.addView(password, input);
+        final boolean pinVault;
+        try { pinVault = vault.isPinVault(); }
+        catch (Exception e) { toast("اطلاعات رمز قابل خواندن نیست"); return; }
+        addText(panel, pinVault ? "پین ۴ رقمی را وارد کن" : "رمز قدیمی گالری را وارد کن",
+                17, TEXT, true, 12);
+        if (!vault.isInitialized()) addText(panel,
+                "پین کوتاه است. فقط روی دستگاه خودت تست کن؛ حذف برنامه یا از دست رفتن کلید دستگاه، عکس‌های رمزگذاری‌شده را غیرقابل‌بازیابی می‌کند.",
+                15, MUTED, false, 10);
+        EditText password = pinInput(pinVault, "پین ۴ رقمی", panel);
+        EditText confirmation = !vault.isInitialized() ? pinInput(true, "تکرار پین", panel) : null;
         action(panel, vault.isInitialized() ? "باز کردن گالری ←" : "ساخت گالری ←", () -> {
+            SharedPreferences prefs = getPreferences(MODE_PRIVATE);
+            long remaining = prefs.getLong("pin_locked_until", 0) - System.currentTimeMillis();
+            if (pinVault && remaining > 0) {
+                toast("چند تلاش ناموفق؛ " + ((remaining / 1000) + 1) + " ثانیه صبر کن");
+                return;
+            }
             char[] chars = password.getText().toString().toCharArray();
             password.setText("");
+            if (pinVault && (chars.length != 4 || !new String(chars).matches("[0-9]{4}"))) {
+                Arrays.fill(chars, '\0'); toast("پین باید دقیقاً ۴ رقم باشد"); return;
+            }
             if (chars.length == 0) { toast("رمز را وارد کن"); return; }
+            if (confirmation != null) {
+                char[] repeat = confirmation.getText().toString().toCharArray();
+                confirmation.setText("");
+                boolean matches = Arrays.equals(chars, repeat);
+                Arrays.fill(repeat, '\0');
+                if (!matches) { Arrays.fill(chars, '\0'); toast("پین‌ها یکسان نیستند"); return; }
+            }
             doWork(() -> {
                 try {
                     if (vault.isInitialized()) {
-                        if (!vault.unlock(chars)) throw new IllegalArgumentException("رمز نادرست است");
+                        if (!vault.unlock(chars)) {
+                            if (pinVault) {
+                                int failures = prefs.getInt("pin_failures", 0) + 1;
+                                long until = failures >= 5 ? System.currentTimeMillis() +
+                                        Math.min(3600_000L, 30_000L * (1L << Math.min(7, failures - 5))) : 0;
+                                prefs.edit().putInt("pin_failures", failures)
+                                        .putLong("pin_locked_until", until).commit();
+                            }
+                            throw new IllegalArgumentException("پین یا رمز نادرست است");
+                        }
+                        prefs.edit().remove("pin_failures").remove("pin_locked_until").commit();
                     } else vault.create(chars);
                 } finally { Arrays.fill(chars, '\0'); }
             }, this::galleryScreen);
         }, true);
         addText(content, "بدون اینترنت  •  بدون اثر انگشت  •  بدون تبلیغات", 14, MUTED, false, 40);
+    }
+
+    private EditText pinInput(boolean pin, String hint, LinearLayout panel) {
+        EditText field = new EditText(this);
+        field.setHint(hint); field.setSingleLine(true);
+        field.setTextColor(TEXT); field.setHintTextColor(MUTED);
+        field.setTextSize(22); field.setGravity(Gravity.CENTER);
+        field.setBackground(surface(0xff302b48, 0xffa591cf, 14));
+        field.setPadding(dp(16), 0, dp(16), 0);
+        field.setInputType(pin ? InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_VARIATION_PASSWORD
+                : InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        if (pin) field.setFilters(new InputFilter[]{new InputFilter.LengthFilter(4)});
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, dp(62));
+        lp.topMargin = dp(18); panel.addView(field, lp);
+        return field;
     }
 
     private void galleryScreen() {
@@ -220,6 +277,17 @@ public final class VaultActivity extends Activity {
         } else {
             List<String> ids = vault.list();
             addText(content, "تصاویر من   •   " + ids.size(), 20, TEXT, true, 27);
+            if (!ids.isEmpty()) addText(content, "برای انتخاب چند عکس، روی یکی نگه دار.", 14, MUTED, false, 5);
+            if (!marked.isEmpty()) action(content, marked.size() + " انتخاب شده • حذف گروهی", () ->
+                    new AlertDialog.Builder(this)
+                            .setMessage("عکس‌های انتخاب‌شده برای همیشه حذف شوند؟")
+                            .setNegativeButton("انصراف", null)
+                            .setPositiveButton("حذف", (dialog, which) -> {
+                                List<String> toDelete = new ArrayList<>(marked);
+                                doWork(() -> { for (String id : toDelete) vault.delete(id); }, () -> {
+                                    marked.clear(); galleryScreen();
+                                });
+                            }).show(), false);
             if (ids.isEmpty()) {
                 LinearLayout empty = card(content, 20);
                 addText(empty, "✧  اینجا هنوز خالی است", 22, TEXT, true, 8);
@@ -241,12 +309,20 @@ public final class VaultActivity extends Activity {
                         ImageView preview = new ImageView(this);
                         preview.setScaleType(ImageView.ScaleType.CENTER_CROP);
                         tile.addView(preview, new FrameLayout.LayoutParams(-1, -1));
-                        TextView label = text("🔒  عکس " + (col + 1), 13, TEXT, true);
+                        TextView label = text((marked.contains(id) ? "✓  انتخاب‌شده" : "🔒  عکس " + (col + 1)), 14, TEXT, true);
                         label.setPadding(dp(8), dp(4), dp(8), dp(4));
                         label.setBackgroundColor(0xaa10101f);
                         FrameLayout.LayoutParams badge = new FrameLayout.LayoutParams(-1, dp(30), Gravity.BOTTOM);
                         tile.addView(label, badge);
-                        tile.setOnClickListener(v -> imageScreen(id));
+                        if (marked.contains(id)) tile.setBackground(surface(0xff504177, accent, 17));
+                        tile.setOnLongClickListener(v -> {
+                            if (marked.contains(id)) marked.remove(id); else marked.add(id);
+                            galleryScreen(); return true;
+                        });
+                        tile.setOnClickListener(v -> {
+                            if (marked.isEmpty()) imageScreen(id);
+                            else { if (marked.contains(id)) marked.remove(id); else marked.add(id); galleryScreen(); }
+                        });
                         int token = screenToken;
                         worker.execute(() -> {
                             try {
@@ -274,6 +350,7 @@ public final class VaultActivity extends Activity {
         pick.setType("image/jpeg");
         pick.addCategory(Intent.CATEGORY_OPENABLE);
         pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
+        externalPicker = true; pickerStartedAt = System.currentTimeMillis();
         startActivityForResult(pick, PICK_JPEG);
     }
 
@@ -295,6 +372,7 @@ public final class VaultActivity extends Activity {
             Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT);
             create.setType("image/jpeg"); create.addCategory(Intent.CATEGORY_OPENABLE);
             create.putExtra(Intent.EXTRA_TITLE, "gallery-photo.jpg");
+            externalPicker = true; pickerStartedAt = System.currentTimeMillis();
             startActivityForResult(create, EXPORT_JPEG);
         }, true);
         action(content, "حذف قطعی عکس", () -> new AlertDialog.Builder(this)
@@ -311,6 +389,7 @@ public final class VaultActivity extends Activity {
         addText(security, "●  رمزگذاری روی دستگاه: فعال", 15, 0xff77eecf, true, 16);
         addText(security, "●  جلوگیری از اسکرین‌شات: فعال", 15, 0xff77eecf, true, 12);
         addText(security, "●  اینترنت و اثر انگشت: غیرفعال", 15, 0xff77eecf, true, 12);
+        addText(security, "●  پین ۴ رقمی برای گاوصندوق‌های تازه؛ گاوصندوق قبلی با رمز قبلی باز می‌شود.", 15, MUTED, false, 12);
         action(security, "قفل‌کردن فوری", () -> { vault.lock(); loginScreen(); }, false);
         LinearLayout appearance = card(content, 22);
         addText(appearance, "ظاهر برنامه", 21, TEXT, true, 0);
@@ -318,7 +397,7 @@ public final class VaultActivity extends Activity {
         action(appearance, "بنفش نئونی", () -> { accent = 0xffa45bff; settingsScreen(); }, false);
         action(appearance, "آبی الکتریکی", () -> { accent = 0xff19b6ec; settingsScreen(); }, false);
         LinearLayout about = card(content, 22);
-        addText(about, "گالری مخفی • نسخهٔ آزمایشی ۰.۲", 17, TEXT, true, 0);
+        addText(about, "گالری مخفی • نسخهٔ آزمایشی ۰.۳", 17, TEXT, true, 0);
         addText(about, "ساخته شده توسط @CACTUSNETT", 14, MUTED, false, 8);
         addText(about, "فقط تصاویر JPEG پشتیبانی می‌شوند. رمز فراموش‌شده قابل بازیابی نیست؛ نسخهٔ پشتیبان از عکس‌هایت نگه دار.", 14, MUTED, false, 12);
         action(content, "← بازگشت", this::galleryScreen, false);
@@ -326,6 +405,10 @@ public final class VaultActivity extends Activity {
 
     @Override protected void onActivityResult(int request, int result, Intent data) {
         super.onActivityResult(request, result, data);
+        externalPicker = false;
+        if (System.currentTimeMillis() - pickerStartedAt > 120_000L) {
+            vault.lock(); loginScreen(); return;
+        }
         if (result != RESULT_OK || data == null || !vault.isUnlocked()) return;
         if (request == PICK_JPEG) {
             List<Uri> uris = new ArrayList<>();
@@ -340,6 +423,15 @@ public final class VaultActivity extends Activity {
             doWork(() -> vault.exportJpeg(id, data.getData()),
                     () -> toast("نسخهٔ خروجی رمزگذاری‌نشده است"));
         }
+    }
+
+    @Override protected void onStart() { super.onStart(); foreground = true; }
+    @Override protected void onStop() {
+        foreground = false;
+        if (!externalPicker && !busy && vault != null && vault.isUnlocked()) {
+            vault.lock(); loginScreen();
+        }
+        super.onStop();
     }
 
     @Override public void onBackPressed() {

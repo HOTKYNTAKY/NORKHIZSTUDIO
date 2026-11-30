@@ -9,5 +9,7 @@ dist/
 *.zip
 # Downloaded third-party Android binaries are inputs, not repository source.
 google_drive/
+# Built APKs are delivered through Drive, not stored in Git.
+deliverables/
 # Shop backend runtime data (orders + secrets) — never commit
 server/data/

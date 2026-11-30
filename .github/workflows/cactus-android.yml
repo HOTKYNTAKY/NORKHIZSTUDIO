@@ -1,0 +1,84 @@
+name: Build CACTUS NET Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'android/v2rayNG/**'
+      - '.github/workflows/cactus-android.yml'
+
+permissions:
+  contents: read
+
+env:
+  JAVA_VERSION: '17'
+  ANDROID_COMPILE_SDK: '37'
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
+        run: sdkmanager "platforms;android-${ANDROID_COMPILE_SDK}" "build-tools;37.0.0"
+
+      - name: Build release APK
+        working-directory: android/v2rayNG
+        run: ./gradlew --no-daemon assemblePlaystoreRelease
+
+      - name: Prepare universal APK
+        run: |
+          apk=$(find android/v2rayNG/app/build/outputs/apk/playstore/release -maxdepth 1 -type f -name '*universal.apk' | head -n 1)
+          test -n "$apk"
+          cp "$apk" CACTUS-NET-universal.apk
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CACTUS-NET-APK
+          path: CACTUS-NET-universal.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload APK to Google Drive
+        if: ${{ secrets.DRIVE_UPLOAD_URL != '' }}
+        env:
+          DRIVE_UPLOAD_URL: ${{ secrets.DRIVE_UPLOAD_URL }}
+        run: |
+          python3 - <<'PY'
+          import os
+          import urllib.request
+          from pathlib import Path
+
+          path = Path("CACTUS-NET-universal.apk")
+          uri = os.environ["DRIVE_UPLOAD_URL"]
+          chunk_size = 256 * 1024
+          offset = 0
+          total = path.stat().st_size
+          with path.open("rb") as f:
+              while offset < total:
+                  chunk = f.read(chunk_size)
+                  final = offset + len(chunk) == total
+                  req = urllib.request.Request(uri, data=chunk, method="PUT", headers={
+                      "Content-Length": str(len(chunk)),
+                      "X-Goog-Upload-Offset": str(offset),
+                      "X-Goog-Upload-Command": "upload, finalize" if final else "upload",
+                  })
+                  with urllib.request.urlopen(req, timeout=90) as response:
+                      response.read()
+                      status = response.headers.get("X-Goog-Upload-Status", "")
+                  offset += len(chunk)
+                  print(f"Drive upload: {offset}/{total} bytes")
+          print("Google Drive upload complete.")
+          PY

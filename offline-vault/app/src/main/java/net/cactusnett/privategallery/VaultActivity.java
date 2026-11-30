@@ -27,6 +27,9 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.widget.VideoView;
+import android.widget.MediaController;
+import java.io.File;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -51,6 +54,8 @@ public final class VaultActivity extends Activity {
     private int screenToken;
     private boolean busy;
     private boolean videoTab;
+    private String currentAlbum;
+    private VideoView playingVideo;
     private int screen; // 0 login, 1 gallery, 2 image, 3 settings
     private int visibleCount = 24;
     private final Set<String> marked = new HashSet<>();
@@ -97,7 +102,7 @@ public final class VaultActivity extends Activity {
         drawable.setCornerRadius(dp(18));
         return drawable;
     }
-    private void reset() { screenToken++; selected = null; content.removeAllViews(); frame.removeViews(1, frame.getChildCount() - 1); }
+    private void reset() { stopVideo(); screenToken++; selected = null; content.removeAllViews(); frame.removeViews(1, frame.getChildCount() - 1); }
     private TextView text(String value, int size, int color, boolean bold) {
         TextView t = new TextView(this);
         t.setText(value); t.setTextSize(size); t.setTextColor(color);
@@ -157,6 +162,11 @@ public final class VaultActivity extends Activity {
         });
     }
     private interface Work { void run() throws Exception; }
+
+    private void stopVideo() {
+        if (playingVideo != null) { playingVideo.stopPlayback(); playingVideo = null; }
+        if (vault != null) vault.clearPlayback();
+    }
 
     private void showSplash() {
         reset(); content.setGravity(Gravity.CENTER);
@@ -270,28 +280,58 @@ public final class VaultActivity extends Activity {
             tabs.addView(tab, new LinearLayout.LayoutParams(0, -1, 1));
             tab.setOnClickListener(v -> { videoTab = videos; galleryScreen(); });
         }
-        if (videoTab) {
-            LinearLayout empty = card(content, 34);
-            addText(empty, "ویدیوها در نسخهٔ بعدی", 21, TEXT, true, 0);
-            addText(empty, "فعلاً فقط عکس JPEG را وارد کن. برای جلوگیری از ذخیرهٔ فایل ویدیوییِ رمزگشایی‌شده، پخش ویدیو را تا پیاده‌سازی امن آن غیرفعال گذاشته‌ایم.", 15, MUTED, false, 12);
-        } else {
-            List<String> ids = vault.list();
-            addText(content, "تصاویر من   •   " + ids.size(), 20, TEXT, true, 27);
-            if (!ids.isEmpty()) addText(content, "برای انتخاب چند عکس، روی یکی نگه دار.", 14, MUTED, false, 5);
-            if (!marked.isEmpty()) action(content, marked.size() + " انتخاب شده • حذف گروهی", () ->
-                    new AlertDialog.Builder(this)
-                            .setMessage("عکس‌های انتخاب‌شده برای همیشه حذف شوند؟")
-                            .setNegativeButton("انصراف", null)
-                            .setPositiveButton("حذف", (dialog, which) -> {
-                                List<String> toDelete = new ArrayList<>(marked);
-                                doWork(() -> { for (String id : toDelete) vault.delete(id); }, () -> {
-                                    marked.clear(); galleryScreen();
-                                });
-                            }).show(), false);
+        LinearLayout albumPanel = card(content, 14);
+        addText(albumPanel, "آلبوم‌ها", 19, TEXT, true, 0);
+        action(albumPanel, "همهٔ فایل‌ها" + (currentAlbum == null ? "  ✓" : ""), () -> {
+            currentAlbum = null; marked.clear(); galleryScreen();
+        }, false);
+        for (String album : vault.albums()) {
+            try {
+                String title = vault.albumName(album);
+                action(albumPanel, title + (album.equals(currentAlbum) ? "  ✓" : ""), () -> {
+                    currentAlbum = album; marked.clear(); galleryScreen();
+                }, false);
+            } catch (Exception e) { addText(albumPanel, "آلبوم آسیب‌دیده", 14, MUTED, false, 8); }
+        }
+        action(albumPanel, "+ آلبوم تازه", () -> {
+            EditText input = new EditText(this); input.setHint("نام آلبوم");
+            new AlertDialog.Builder(this).setTitle("ساخت آلبوم اختصاصی").setView(input)
+                .setNegativeButton("انصراف", null)
+                .setPositiveButton("ساخت", (d, w) -> doWork(() -> {
+                    currentAlbum = vault.createAlbum(input.getText().toString());
+                }, this::galleryScreen)).show();
+        }, false);
+        List<String> ids = vault.list(currentAlbum, videoTab);
+        addText(content, (videoTab ? "ویدئوهای من" : "تصاویر من") + "   •   " + ids.size(), 20, TEXT, true, 27);
+        if (!ids.isEmpty()) addText(content, "برای انتخاب چند فایل، روی یکی نگه دار.", 14, MUTED, false, 5);
+        if (!marked.isEmpty()) {
+            action(content, marked.size() + " انتخاب شده • انتقال به آلبوم", () -> {
+                List<String> choices = new ArrayList<>(); choices.add("همهٔ فایل‌ها");
+                List<String> albumIds = vault.albums();
+                for (String album : albumIds) {
+                    try { choices.add(vault.albumName(album)); } catch (Exception e) { choices.add("آلبوم آسیب‌دیده"); }
+                }
+                new AlertDialog.Builder(this).setTitle("انتقال فایل‌ها به")
+                    .setItems(choices.toArray(new String[0]), (d, which) -> {
+                        String target = which == 0 ? null : albumIds.get(which - 1);
+                        List<String> moving = new ArrayList<>(marked);
+                        doWork(() -> { for (String id : moving) vault.move(currentAlbum, id, target); },
+                            () -> { marked.clear(); galleryScreen(); });
+                    }).show();
+            }, false);
+            action(content, marked.size() + " انتخاب شده • حذف گروهی", () ->
+                new AlertDialog.Builder(this).setMessage("فایل‌های انتخاب‌شده برای همیشه حذف شوند؟")
+                    .setNegativeButton("انصراف", null)
+                    .setPositiveButton("حذف", (d, w) -> {
+                        List<String> deleting = new ArrayList<>(marked);
+                        doWork(() -> { for (String id : deleting) vault.deleteMedia(currentAlbum, id); },
+                            () -> { marked.clear(); galleryScreen(); });
+                    }).show(), false);
+        }
             if (ids.isEmpty()) {
                 LinearLayout empty = card(content, 20);
                 addText(empty, "✧  اینجا هنوز خالی است", 22, TEXT, true, 8);
-                addText(empty, "با دکمهٔ + اولین عکس JPEG را به گاوصندوق اضافه کن.", 15, MUTED, false, 12);
+                addText(empty, "با دکمهٔ + اولین فایل را به گاوصندوق اضافه کن.", 15, MUTED, false, 12);
             } else {
                 int shown = Math.min(visibleCount, ids.size());
                 for (int row = 0; row < shown; row += 2) {
@@ -309,7 +349,7 @@ public final class VaultActivity extends Activity {
                         ImageView preview = new ImageView(this);
                         preview.setScaleType(ImageView.ScaleType.CENTER_CROP);
                         tile.addView(preview, new FrameLayout.LayoutParams(-1, -1));
-                        TextView label = text((marked.contains(id) ? "✓  انتخاب‌شده" : "🔒  عکس " + (col + 1)), 14, TEXT, true);
+                        TextView label = text((marked.contains(id) ? "✓  انتخاب‌شده" : (videoTab ? "▶  ویدئو " : "🔒  عکس ") + (col + 1)), 14, TEXT, true);
                         label.setPadding(dp(8), dp(4), dp(8), dp(4));
                         label.setBackgroundColor(0xaa10101f);
                         FrameLayout.LayoutParams badge = new FrameLayout.LayoutParams(-1, dp(30), Gravity.BOTTOM);
@@ -320,23 +360,22 @@ public final class VaultActivity extends Activity {
                             galleryScreen(); return true;
                         });
                         tile.setOnClickListener(v -> {
-                            if (marked.isEmpty()) imageScreen(id);
+                            if (marked.isEmpty()) { if (videoTab) videoScreen(id); else imageScreen(id); }
                             else { if (marked.contains(id)) marked.remove(id); else marked.add(id); galleryScreen(); }
                         });
                         int token = screenToken;
-                        worker.execute(() -> {
+                        if (!videoTab) worker.execute(() -> {
                             try {
-                                Bitmap bitmap = vault.image(id, 380);
+                                Bitmap bitmap = vault.image(currentAlbum, id, 380);
                                 main.post(() -> { if (!isDestroyed() && token == screenToken) preview.setImageBitmap(bitmap); });
                             } catch (Exception ignored) { /* Corrupted images remain accessible for deletion. */ }
                         });
                     }
                 }
-                if (ids.size() > shown) action(content, "نمایش عکس‌های بیشتر", () -> {
+                if (ids.size() > shown) action(content, "نمایش فایل‌های بیشتر", () -> {
                     visibleCount += 24; galleryScreen();
                 }, false);
             }
-        }
         TextView add = text("+", 40, TEXT, false);
         add.setGravity(Gravity.CENTER);
         add.setBackground(neon()); add.setElevation(dp(12));
@@ -347,7 +386,7 @@ public final class VaultActivity extends Activity {
 
     private void pickImages() {
         Intent pick = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-        pick.setType("image/jpeg");
+        pick.setType(videoTab ? "video/mp4" : "image/jpeg");
         pick.addCategory(Intent.CATEGORY_OPENABLE);
         pick.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, true);
         externalPicker = true; pickerStartedAt = System.currentTimeMillis();
@@ -364,7 +403,7 @@ public final class VaultActivity extends Activity {
         int token = screenToken;
         worker.execute(() -> {
             try {
-                Bitmap bitmap = vault.image(id);
+                Bitmap bitmap = vault.image(currentAlbum, id, 2048);
                 main.post(() -> { if (!isDestroyed() && token == screenToken) image.setImageBitmap(bitmap); });
             } catch (Exception e) { main.post(() -> toast("عکس قابل نمایش نیست")); }
         });
@@ -378,8 +417,38 @@ public final class VaultActivity extends Activity {
         action(content, "حذف قطعی عکس", () -> new AlertDialog.Builder(this)
                 .setMessage("این عکس برای همیشه حذف شود؟")
                 .setNegativeButton("انصراف", null)
-                .setPositiveButton("حذف", (d, w) -> doWork(() -> vault.delete(id), this::galleryScreen)).show(), false);
+                .setPositiveButton("حذف", (d, w) -> doWork(() -> vault.deleteMedia(currentAlbum, id), this::galleryScreen)).show(), false);
         action(content, "← بازگشت به گالری", this::galleryScreen, false);
+    }
+
+    private void videoScreen(String id) {
+        reset(); screen = 2; selected = id;
+        addText(content, "نمایش ویدئو MP4", 23, TEXT, true, 18);
+        addText(content, "هنگام پخش، نسخهٔ موقت بدون رمز فقط در فضای خصوصی برنامه ساخته و با خروج از صفحه پاک می‌شود.", 15, MUTED, false, 12);
+        VideoView player = new VideoView(this); playingVideo = player;
+        LinearLayout panel = card(content, 20);
+        panel.addView(player, new LinearLayout.LayoutParams(-1, dp(280)));
+        String album = currentAlbum; int token = screenToken;
+        doWork(() -> vault.prepareVideo(album, id), () -> {
+            if (token != screenToken || !vault.isUnlocked()) { vault.clearPlayback(); return; }
+            player.setVideoPath(new File(getNoBackupFilesDir(), "playback.mp4").getAbsolutePath());
+            MediaController controls = new MediaController(this);
+            player.setMediaController(controls); player.setOnPreparedListener(mp -> player.start());
+            player.setOnErrorListener((mp, what, extra) -> { toast("ویدئو قابل پخش نیست"); return true; });
+        });
+        action(content, "خروجی بدون رمز MP4", () -> {
+            Intent create = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+            create.setType("video/mp4"); create.addCategory(Intent.CATEGORY_OPENABLE);
+            create.putExtra(Intent.EXTRA_TITLE, "private-video.mp4");
+            externalPicker = true; pickerStartedAt = System.currentTimeMillis();
+            startActivityForResult(create, EXPORT_JPEG);
+        }, true);
+        action(content, "حذف قطعی ویدئو", () -> new AlertDialog.Builder(this)
+            .setMessage("این ویدئو برای همیشه حذف شود؟")
+            .setNegativeButton("انصراف", null)
+            .setPositiveButton("حذف", (d, w) -> { stopVideo();
+                doWork(() -> vault.deleteMedia(album, id), this::galleryScreen); }).show(), false);
+        action(content, "← بازگشت", this::galleryScreen, false);
     }
 
     private void settingsScreen() {
@@ -397,9 +466,9 @@ public final class VaultActivity extends Activity {
         action(appearance, "بنفش نئونی", () -> { accent = 0xffa45bff; settingsScreen(); }, false);
         action(appearance, "آبی الکتریکی", () -> { accent = 0xff19b6ec; settingsScreen(); }, false);
         LinearLayout about = card(content, 22);
-        addText(about, "گالری مخفی • نسخهٔ آزمایشی ۰.۳", 17, TEXT, true, 0);
+        addText(about, "گالری مخفی • نسخهٔ آزمایشی ۰.۴", 17, TEXT, true, 0);
         addText(about, "ساخته شده توسط @CACTUSNETT", 14, MUTED, false, 8);
-        addText(about, "فقط تصاویر JPEG پشتیبانی می‌شوند. رمز فراموش‌شده قابل بازیابی نیست؛ نسخهٔ پشتیبان از عکس‌هایت نگه دار.", 14, MUTED, false, 12);
+        addText(about, "عکس JPEG و ویدئو MP4 پشتیبانی می‌شوند. هنگام پخش ویدئو فایل موقت در فضای خصوصی برنامه ساخته می‌شود. بازیابی رمز و پشتیبان‌گیری نداریم.", 14, MUTED, false, 12);
         action(content, "← بازگشت", this::galleryScreen, false);
     }
 
@@ -415,12 +484,19 @@ public final class VaultActivity extends Activity {
             ClipData clip = data.getClipData();
             if (clip != null) for (int i = 0; i < clip.getItemCount(); i++) uris.add(clip.getItemAt(i).getUri());
             else if (data.getData() != null) uris.add(data.getData());
-            if (!uris.isEmpty()) doWork(() -> {
-                for (Uri uri : uris) vault.importJpeg(uri);
-            }, () -> { toast(uris.size() + " عکس رمزگذاری شد"); galleryScreen(); });
+            if (!uris.isEmpty()) {
+                String album = currentAlbum; boolean videos = videoTab;
+                doWork(() -> {
+                    for (Uri uri : uris) {
+                        if (videos) vault.importVideo(uri, album);
+                        else vault.importPhoto(uri, album);
+                    }
+                }, () -> { toast(uris.size() + " فایل رمزگذاری شد"); galleryScreen(); });
+            }
         } else if (request == EXPORT_JPEG && selected != null && data.getData() != null) {
             String id = selected;
-            doWork(() -> vault.exportJpeg(id, data.getData()),
+            String album = currentAlbum;
+            doWork(() -> vault.exportMedia(album, id, data.getData()),
                     () -> toast("نسخهٔ خروجی رمزگذاری‌نشده است"));
         }
     }
@@ -428,6 +504,7 @@ public final class VaultActivity extends Activity {
     @Override protected void onStart() { super.onStart(); foreground = true; }
     @Override protected void onStop() {
         foreground = false;
+        stopVideo();
         if (!externalPicker && !busy && vault != null && vault.isUnlocked()) {
             vault.lock(); loginScreen();
         }

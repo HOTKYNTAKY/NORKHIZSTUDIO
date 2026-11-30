@@ -41,6 +41,7 @@ final class VaultStore {
     private static final int ITERATIONS = 240_000;
     private static final int SALT_SIZE = 16;
     private static final int IV_SIZE = 12;
+    private static final long MAX_VIDEO_BYTES = 500L * 1024 * 1024;
     private static final int MAX_IMAGE_BYTES = 20 * 1024 * 1024;
     private static final byte[] CHECK = "cactus-private-gallery-v1".getBytes(StandardCharsets.UTF_8);
     private static final byte[] PIN_HEADER = "PIN2".getBytes(StandardCharsets.US_ASCII);
@@ -56,6 +57,7 @@ final class VaultStore {
         directory = new File(context.getFilesDir(), "vault");
         header = new File(context.getFilesDir(), "vault.key");
         if (!directory.exists() && !directory.mkdirs()) throw new IllegalStateException("Vault directory unavailable");
+        clearPlayback();
     }
 
     boolean isInitialized() { return header.exists(); }
@@ -159,7 +161,7 @@ final class VaultStore {
         } catch (AEADBadTagException wrongPassword) { return false; }
     }
 
-    void lock() { key = null; }
+    void lock() { clearPlayback(); key = null; }
 
     private Cipher cipher(int mode, SecretKey secret, byte[] iv) throws GeneralSecurityException {
         Cipher c = Cipher.getInstance("AES/GCM/NoPadding");
@@ -182,6 +184,177 @@ final class VaultStore {
     private File named(String id) {
         if (!id.matches("[0-9a-f-]{36}\\.enc")) throw new IllegalArgumentException("Bad image ID");
         return new File(directory, id);
+    }
+
+    private File albumDirectory(String album) {
+        if (album == null || album.isEmpty()) return directory;
+        if (!album.matches("album-[0-9a-f-]{36}")) throw new IllegalArgumentException("Bad album ID");
+        File folder = new File(directory, album);
+        if (!folder.isDirectory()) throw new IllegalArgumentException("Album missing");
+        return folder;
+    }
+
+    List<String> albums() {
+        if (!isUnlocked()) throw new IllegalStateException("Locked");
+        List<String> result = new ArrayList<>();
+        File[] files = directory.listFiles();
+        if (files != null) for (File file : files)
+            if (file.isDirectory() && file.getName().matches("album-[0-9a-f-]{36}")) result.add(file.getName());
+        Collections.sort(result);
+        return result;
+    }
+
+    private void writeEncrypted(File file, byte[] bytes) throws Exception {
+        byte[] iv = new byte[IV_SIZE]; random.nextBytes(iv);
+        File temp = new File(file.getParentFile(), UUID.randomUUID() + ".tmp");
+        try {
+            try (FileOutputStream out = new FileOutputStream(temp)) {
+                out.write(iv); out.write(cipher(Cipher.ENCRYPT_MODE, key, iv).doFinal(bytes)); out.getFD().sync();
+            }
+            if (!temp.renameTo(file)) throw new IOException("Cannot save encrypted metadata");
+        } finally { if (temp.exists()) temp.delete(); }
+    }
+
+    String createAlbum(String title) throws Exception {
+        if (!isUnlocked()) throw new IllegalStateException("Locked");
+        title = title.trim();
+        if (title.isEmpty() || title.length() > 48) throw new IllegalArgumentException("Album name must have 1–48 characters");
+        String id = "album-" + UUID.randomUUID();
+        File folder = new File(directory, id);
+        if (!folder.mkdir()) throw new IOException("Cannot create album");
+        try { writeEncrypted(new File(folder, "name.enc"), title.getBytes(StandardCharsets.UTF_8)); }
+        catch (Exception e) { folder.delete(); throw e; }
+        return id;
+    }
+
+    String albumName(String album) throws Exception {
+        if (album == null || album.isEmpty()) return "همهٔ فایل‌ها";
+        File file = new File(albumDirectory(album), "name.enc");
+        byte[] bytes = Files.readAllBytes(file.toPath());
+        if (bytes.length < IV_SIZE + 16 || bytes.length > 256) throw new IOException("Invalid album name");
+        return new String(cipher(Cipher.DECRYPT_MODE, key, Arrays.copyOf(bytes, IV_SIZE))
+                .doFinal(bytes, IV_SIZE, bytes.length - IV_SIZE), StandardCharsets.UTF_8);
+    }
+
+    List<String> list(String album, boolean videos) {
+        if (!isUnlocked()) throw new IllegalStateException("Locked");
+        List<String> names = new ArrayList<>();
+        File[] files = albumDirectory(album).listFiles();
+        if (files != null) for (File file : files) {
+            String name = file.getName();
+            if (name.matches("[0-9a-f-]{36}\\." + (videos ? "vid" : "enc"))) names.add(name);
+        }
+        Collections.sort(names);
+        return names;
+    }
+
+    private File mediaFile(String album, String id) {
+        if (!id.matches("[0-9a-f-]{36}\\.(enc|vid)")) throw new IllegalArgumentException("Bad media ID");
+        return new File(albumDirectory(album), id);
+    }
+
+    void move(String sourceAlbum, String id, String targetAlbum) throws IOException {
+        if (!isUnlocked()) throw new IllegalStateException("Locked");
+        File source = mediaFile(sourceAlbum, id);
+        File target = mediaFile(targetAlbum, id);
+        if (target.exists() || !source.renameTo(target)) throw new IOException("Could not move media");
+    }
+
+    void importPhoto(Uri uri, String album) throws Exception { importMedia(uri, album, false); }
+
+    void importVideo(Uri uri, String album) throws Exception {
+        importMedia(uri, album, true);
+    }
+
+    private void importMedia(Uri uri, String album, boolean video) throws Exception {
+        if (!isUnlocked()) throw new IllegalStateException("Locked");
+        File folder = albumDirectory(album);
+        byte[] iv = new byte[IV_SIZE]; random.nextBytes(iv);
+        File temp = new File(folder, UUID.randomUUID() + ".tmp");
+        File output = new File(folder, UUID.randomUUID() + (video ? ".vid" : ".enc"));
+        try {
+            try (InputStream in = context.getContentResolver().openInputStream(uri);
+                 FileOutputStream raw = new FileOutputStream(temp)) {
+                if (in == null) throw new IOException("Cannot open media");
+                byte[] signature = new byte[12];
+                int n = in.read(signature);
+                if (video) {
+                    if (n < 12 || signature[4] != 'f' || signature[5] != 't' ||
+                            signature[6] != 'y' || signature[7] != 'p')
+                        throw new IOException("Only MP4 video is supported");
+                } else if (n < 3 || (signature[0] & 255) != 255 ||
+                        (signature[1] & 255) != 216 || (signature[2] & 255) != 255)
+                    throw new IOException("Only JPEG images are supported");
+                raw.write(iv);
+                try (CipherOutputStream encrypted = new CipherOutputStream(raw, cipher(Cipher.ENCRYPT_MODE, key, iv))) {
+                    encrypted.write(signature, 0, n);
+                    byte[] buf = new byte[32768]; long count = n; int read;
+                    while ((read = in.read(buf)) != -1) {
+                        count += read;
+                        if (count > (video ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES)) throw new IOException("Media too large");
+                        encrypted.write(buf, 0, read);
+                    }
+                }
+            }
+            if (!temp.renameTo(output)) throw new IOException("Cannot save media");
+        } finally { if (temp.exists()) temp.delete(); }
+    }
+
+    // Playback needs a seekable file. The temporary plaintext MP4 is in private no-backup
+    // storage only while playing; callers must delete it on lock, stop and destroy.
+    File prepareVideo(String album, String id) throws Exception {
+        if (!isUnlocked() || !id.endsWith(".vid")) throw new IllegalStateException("Locked");
+        File source = mediaFile(album, id);
+        File temp = new File(context.getNoBackupFilesDir(), "playback.mp4");
+        temp.delete();
+        try (FileInputStream raw = new FileInputStream(source)) {
+            byte[] iv = new byte[IV_SIZE];
+            if (raw.read(iv) != IV_SIZE) throw new IOException("Invalid video header");
+            try (CipherInputStream decrypted = new CipherInputStream(raw, cipher(Cipher.DECRYPT_MODE, key, iv));
+                 FileOutputStream out = new FileOutputStream(temp)) {
+                byte[] buf = new byte[32768]; long count = 0; int n;
+                while ((n = decrypted.read(buf)) != -1) {
+                    count += n;
+                    if (count > MAX_VIDEO_BYTES) throw new IOException("Video too large");
+                    out.write(buf, 0, n);
+                }
+                out.getFD().sync();
+            }
+            return temp;
+        } catch (Exception e) { temp.delete(); throw e; }
+    }
+
+    void clearPlayback() { new File(context.getNoBackupFilesDir(), "playback.mp4").delete(); }
+
+    void exportMedia(String album, String id, Uri target) throws Exception {
+        if (!isUnlocked()) throw new IllegalStateException("Locked");
+        try (FileInputStream raw = new FileInputStream(mediaFile(album, id))) {
+            byte[] iv = new byte[IV_SIZE];
+            if (raw.read(iv) != IV_SIZE) throw new IOException("Invalid media header");
+            // Authenticate into a private temp file before writing any unencrypted bytes to target.
+            File temp = new File(context.getNoBackupFilesDir(), "export.tmp");
+            try {
+                try (CipherInputStream input = new CipherInputStream(raw, cipher(Cipher.DECRYPT_MODE, key, iv));
+                     FileOutputStream out = new FileOutputStream(temp)) {
+                    byte[] buf = new byte[32768]; long count = 0; int n;
+                    while ((n = input.read(buf)) != -1) {
+                        count += n;
+                        if (count > (id.endsWith(".vid") ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES)) throw new IOException("Media too large");
+                        out.write(buf, 0, n);
+                    }
+                }
+                try (InputStream input = new FileInputStream(temp);
+                     OutputStream out = context.getContentResolver().openOutputStream(target, "wt")) {
+                    if (out == null) throw new IOException("Cannot export");
+                    byte[] buf = new byte[32768]; int n;
+                    while ((n = input.read(buf)) != -1) out.write(buf, 0, n);
+                }
+            } finally { temp.delete(); }
+        }
+    }
+
+    void deleteMedia(String album, String id) throws IOException {
+        if (!isUnlocked() || !mediaFile(album, id).delete()) throw new IOException("Cannot delete media");
     }
 
     void importJpeg(Uri uri) throws Exception {
@@ -214,9 +387,11 @@ final class VaultStore {
         } finally { if (temp.exists()) temp.delete(); }
     }
 
-    private byte[] decrypt(String id) throws Exception {
+    private byte[] decrypt(String id) throws Exception { return decrypt(null, id); }
+
+    private byte[] decrypt(String album, String id) throws Exception {
         if (!isUnlocked()) throw new IllegalStateException("Locked");
-        try (FileInputStream raw = new FileInputStream(named(id))) {
+        try (FileInputStream raw = new FileInputStream(mediaFile(album, id))) {
             byte[] iv = new byte[IV_SIZE];
             if (raw.read(iv) != IV_SIZE) throw new IOException("Invalid image header");
             try (CipherInputStream decrypted = new CipherInputStream(raw, cipher(Cipher.DECRYPT_MODE, key, iv));
@@ -233,8 +408,10 @@ final class VaultStore {
 
     Bitmap image(String id) throws Exception { return image(id, 2048); }
 
-    Bitmap image(String id, int maxDimension) throws Exception {
-        byte[] bytes = decrypt(id);
+    Bitmap image(String id, int maxDimension) throws Exception { return image(null, id, maxDimension); }
+
+    Bitmap image(String album, String id, int maxDimension) throws Exception {
+        byte[] bytes = decrypt(album, id);
         try {
             BitmapFactory.Options options = new BitmapFactory.Options();
             options.inJustDecodeBounds = true;

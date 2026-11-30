@@ -1,23 +1,20 @@
-# گالری مخفی — original Android prototype
+# گالری مخفی — independent Android prototype
 
-A small, independent Java Android app inspired by the idea of a private photo vault. **No third-party gallery source code is included here.** No Internet, biometric, billing, ad, analytics, cloud, or storage permissions are requested. Requires Android 8.0+.
+An original Persian RTL local vault (Android 8+) with no INTERNET, biometric, store, analytics or storage permissions. Data is local AES-256-GCM encrypted with a per-vault key. New vaults use four-digit PIN plus device-bound Android Keystore secret; old password vaults remain readable using their original password. Screenshot blocking and disabled backup are enabled. **Not audited; never use as the only copy of irreplaceable media.**
 
-## Implemented in 0.3
+## 0.4 features
 
-- Persian RTL dark glass/neon UI with higher-contrast login fields, 4-digit numeric PIN entry and confirmation for **new vaults**, settings, two accent colors, encrypted photo grid and incremental paging.
-- Encrypted multi-JPEG import through Android's document picker, full-image viewing, single export (unencrypted), individual and long-press multi-selection deletion. Original files are never deleted by import.
-- AES-256-GCM per image with unique random IVs and PBKDF2-HMAC-SHA256. New PIN vaults additionally use a random device-bound Android Keystore secret (pepper), making copied vault data alone insufficient to guess a 4-digit PIN. The app itself imposes increasing delays after five failed PINs. **A four-digit PIN is weak** against someone who controls an unlocked/compromised device; these measures are not a security guarantee.
-- Existing v0.1/v0.2 password vaults still use their original long password; the app does **not** silently convert them to a weak PIN or re-encrypt their images.
-- Screenshot blocking, disabled Android backup and automatic lock when leaving the app, except while the system document picker is open (a picker session older than two minutes is locked when returning).
+- Separate photo and video tabs; multi-select JPEG and MP4 via Android document picker; up to 20 MB/image and 500 MB/video. Imports do not remove originals. Encrypted video files are streamed to private storage.
+- Create named albums (album names are encrypted), browse each album's photos/videos, move selected media between albums. Existing 0.1–0.3 files stay at the root, under “همهٔ فایل‌ها”. This label means the root folder, **not an aggregate view** of all albums.
+- Photo thumbnails and full-size viewer; MP4 playback with Android's VideoView. Video cards have text labels, not thumbnails. MP4 codec support depends on the phone.
+- Explicit unencrypted image/video export and permanent per-item/group deletion. The app locks on background, except for a short document picker session.
 
-## Important limitations
+## Privacy and limitations
 
-**Experimental: do not put irreplaceable media into this app.** No video playback/import, PNG, albums, encrypted backups, forgotten-PIN recovery, or security audit. Video is explicitly marked unavailable. The viewer reads at most 20 MB of decrypted JPEG into memory and does not write previews to disk. Exports through the Android document picker are **unencrypted**. Keep original photos until import and export work on your phone. Removing/reinstalling the app destroys the device Keystore key; new PIN vaults become unreadable. In particular, CI-generated debug APKs can be signed with a *different debug key on each build*, so installing an update over a previous test APK can fail. Export your test photos before uninstalling; never rely on a test APK as a backup.
+Android video playback requires seeking and cannot play a GCM CipherInputStream directly. A **plaintext temporary MP4** is written to the app's private no-backup directory while preparing/playing and deleted on leaving the screen, backgrounding, locking or restarting. If Android/device crashes, it remains until the app is next launched; forensic/device-level access may recover it. Export also uses a short-lived private plaintext temp file. Original media selected through the system picker remains in its original location, and export destinations are unencrypted. No PNG, video thumbnails, album rename/delete, recycle bin, recovery, backup, or independent security/device testing. Album names cannot be restored without the vault key.
 
-## Build
+A four-digit PIN remains weak against a compromised device. Uninstalling or clearing app data destroys the vault/Keystore secret. Keep external backups; do **not uninstall** to install a new version.
 
-With Android SDK platform 35, JDK 17 and access to Google Maven / Gradle: `./gradlew :app:assembleDebug` in this directory. Output: `app/build/outputs/apk/debug/app-debug.apk`. The CI artifact is a debug-signed test build, not a production release. The earlier third-party-based prototype in `../android-gallery` is unrelated and not used by this app.
+## Signing / upgrades
 
-### Update signing
-
-Android updates require the SAME application ID AND the SAME signing certificate, plus a higher version code. The CI debug signing key used for 0.3 was ephemeral and its private key was not retained: **0.3.1 cannot update 0.3 in place**. Do not uninstall an existing vault just to install a new test build. To distribute updatable builds, configure a durable, privately backed-up release keystore and CI secrets (never commit a private signing key); until this is done, the test APK must not be presented as an in-place update. The Keystore PIN secret itself is only lost on uninstall/app-data removal, not on a correctly signed in-place update.
+Android in-place updates require the same application ID, a higher versionCode **and the same signing key**. CI debug signing keys from earlier builds were ephemeral and not retained, so this build CANNOT update 0.3/0.3.1 in place. Configure durable private release signing credentials and preserve them before promising future upgrades. Do not commit signing private keys. Debug APKs are test builds, not production releases.

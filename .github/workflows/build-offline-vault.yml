@@ -30,7 +30,7 @@ jobs:
         run: |
           ./gradlew --no-daemon --stacktrace :app:assembleDebug > /tmp/vault-build.log 2>&1 || {
             tail -60 /tmp/vault-build.log
-            while IFS= read -r line; do echo "::error::$line"; done < <(tail -20 /tmp/vault-build.log)
+            grep -E -A 14 'What went wrong|^FAILURE:|^\* Exception is:|^> ' /tmp/vault-build.log | head -35 | while IFS= read -r line; do echo "::error::$line"; done
             exit 1
           }
           tail -20 /tmp/vault-build.log

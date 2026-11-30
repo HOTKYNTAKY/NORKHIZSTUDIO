@@ -27,7 +27,13 @@ jobs:
           "$HOME/android-sdk/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$HOME/android-sdk" 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build debug APK
         working-directory: offline-vault
-        run: ./gradlew --no-daemon :app:assembleDebug
+        run: |
+          ./gradlew --no-daemon --stacktrace :app:assembleDebug > /tmp/vault-build.log 2>&1 || {
+            tail -60 /tmp/vault-build.log
+            while IFS= read -r line; do echo "::error::$line"; done < <(tail -20 /tmp/vault-build.log)
+            exit 1
+          }
+          tail -20 /tmp/vault-build.log
       - uses: actions/upload-artifact@v4
         with:
           name: original-offline-gallery-debug

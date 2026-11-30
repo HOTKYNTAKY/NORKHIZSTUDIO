@@ -268,6 +268,7 @@ public final class VaultActivity extends Activity {
                     EditText active = repeat != null && pin.length() == 4 ? repeat : pin;
                     if (digit == -2) {
                         if (repeat != null && repeat.length() > 0) active = repeat;
+                        else active = pin;
                         if (active.length() > 0) active.setText(active.getText().subSequence(0, active.length() - 1));
                     } else if (digit >= 0 && active.length() < 4) active.append(String.valueOf(digit));
                     int count = active.length();
@@ -300,7 +301,7 @@ public final class VaultActivity extends Activity {
         LinearLayout top = new LinearLayout(this);
         top.setGravity(Gravity.CENTER_VERTICAL);
         content.addView(top, new LinearLayout.LayoutParams(-1, dp(65)));
-        TextView heading = text("تصاویر     ویدئوها", 23, 0xffffffff, true);
+        TextView heading = text("گالری مخفی", 23, 0xffffffff, true);
         top.addView(heading, new LinearLayout.LayoutParams(0, -1, 1));
         top.setBackground(surface(PURPLE, PURPLE, 18));
         top.setPadding(dp(14), 0, dp(8), 0);
@@ -328,7 +329,7 @@ public final class VaultActivity extends Activity {
         albumRow.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout.LayoutParams albumLp = new LinearLayout.LayoutParams(-1, dp(58));
         albumLp.topMargin = dp(8); content.addView(albumRow, albumLp);
-        String albumLabel = "همهٔ فایل‌ها";
+        String albumLabel = "فایل‌های اصلی";
         if (currentAlbum != null) try { albumLabel = vault.albumName(currentAlbum); }
         catch (Exception ignored) { currentAlbum = null; }
         TextView albumButton = text("⌄  " + albumLabel, 17, PURPLE, true);
@@ -388,7 +389,8 @@ public final class VaultActivity extends Activity {
                         tile.addView(preview, new FrameLayout.LayoutParams(-1, -1));
                         TextView label = text(marked.contains(id) ? "✓" : (videoTab ? "▶  ویدئو" : ""), 13, 0xffffffff, true);
                         label.setPadding(dp(8), dp(4), dp(8), dp(4));
-                        label.setBackgroundColor(0xaa351961);
+                        label.setBackgroundColor(0x88351961);
+                        label.setVisibility(videoTab || marked.contains(id) ? View.VISIBLE : View.GONE);
                         FrameLayout.LayoutParams badge = new FrameLayout.LayoutParams(-1, dp(25), Gravity.BOTTOM);
                         tile.addView(label, badge);
                         if (marked.contains(id)) tile.setBackground(surface(0xffe8dcff, accent, 10));
@@ -425,7 +427,7 @@ public final class VaultActivity extends Activity {
 
     private void chooseAlbum() {
         List<String> albums = vault.albums();
-        List<String> titles = new ArrayList<>(); titles.add("همهٔ فایل‌ها (ریشه)");
+        List<String> titles = new ArrayList<>(); titles.add("فایل‌های اصلی");
         for (String id : albums) try { titles.add(vault.albumName(id)); }
         catch (Exception e) { titles.add("آلبوم آسیب‌دیده"); }
         titles.add("＋ ساخت آلبوم تازه");
@@ -582,9 +584,9 @@ public final class VaultActivity extends Activity {
         reset(); screen = 3; addText(content, "تنظیمات", 27, TEXT, true, 18);
         LinearLayout security = card(content, 28);
         addText(security, "حریم خصوصی", 21, TEXT, true, 0);
-        addText(security, "●  رمزگذاری روی دستگاه: فعال", 15, 0xff77eecf, true, 16);
-        addText(security, "●  جلوگیری از اسکرین‌شات: فعال", 15, 0xff77eecf, true, 12);
-        addText(security, "●  اینترنت و اثر انگشت: غیرفعال", 15, 0xff77eecf, true, 12);
+        addText(security, "●  رمزگذاری روی دستگاه: فعال", 15, PURPLE, true, 16);
+        addText(security, "●  جلوگیری از اسکرین‌شات: فعال", 15, PURPLE, true, 12);
+        addText(security, "●  اینترنت و اثر انگشت: غیرفعال", 15, PURPLE, true, 12);
         addText(security, "●  پین ۴ رقمی برای گاوصندوق‌های تازه؛ گاوصندوق قبلی با رمز قبلی باز می‌شود.", 15, MUTED, false, 12);
         action(security, "قفل‌کردن فوری", () -> { vault.lock(); loginScreen(); }, false);
         LinearLayout appearance = card(content, 22);

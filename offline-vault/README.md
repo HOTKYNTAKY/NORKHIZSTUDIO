@@ -17,3 +17,7 @@ A small, independent Java Android app inspired by the idea of a private photo va
 ## Build
 
 With Android SDK platform 35, JDK 17 and access to Google Maven / Gradle: `./gradlew :app:assembleDebug` in this directory. Output: `app/build/outputs/apk/debug/app-debug.apk`. The CI artifact is a debug-signed test build, not a production release. The earlier third-party-based prototype in `../android-gallery` is unrelated and not used by this app.
+
+### Update signing
+
+Android updates require the SAME application ID AND the SAME signing certificate, plus a higher version code. The CI debug signing key used for 0.3 was ephemeral and its private key was not retained: **0.3.1 cannot update 0.3 in place**. Do not uninstall an existing vault just to install a new test build. To distribute updatable builds, configure a durable, privately backed-up release keystore and CI secrets (never commit a private signing key); until this is done, the test APK must not be presented as an in-place update. The Keystore PIN secret itself is only lost on uninstall/app-data removal, not on a correctly signed in-place update.

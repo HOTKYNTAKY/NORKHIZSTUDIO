@@ -89,8 +89,10 @@ final class VaultStore {
         if (!pepperFile.exists()) {
             if (!create) throw new IOException("Device secret missing; vault cannot be recovered");
             byte[] secret = new byte[32]; random.nextBytes(secret);
-            byte[] iv = new byte[IV_SIZE]; random.nextBytes(iv);
-            byte[] encrypted = cipher(Cipher.ENCRYPT_MODE, deviceKey, iv).doFinal(secret);
+            Cipher encryptor = Cipher.getInstance("AES/GCM/NoPadding");
+            encryptor.init(Cipher.ENCRYPT_MODE, deviceKey); // Android Keystore must generate its own IV.
+            byte[] iv = encryptor.getIV();
+            byte[] encrypted = encryptor.doFinal(secret);
             try (FileOutputStream out = new FileOutputStream(pepperFile)) {
                 out.write(iv); out.write(encrypted); out.getFD().sync();
             }
